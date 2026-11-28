@@ -496,9 +496,12 @@ value stays at the default, and a larger one is capped at 30 so a bad value
 cannot stall the listener.
 
 The daemon listens on `$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock`.
-The request is one JSON line and the transcript is the only content: `v`,
-`normalized`, and `raw`. Window titles, player names, and durations are not
-sent; there is no network call. If `XDG_RUNTIME_DIR` is unset, the socket is
+The request is one JSON line, version 1: `normalized`, optional `raw`, and
+`active_window` when `hyprctl activewindow -j` answers. That object is
+`class`, `initialClass`, and `title`. If hyprctl is missing or does not
+answer, the field is left out and the daemon reads the focused window
+itself. The open-window list, player names, and durations are not sent, and
+there is no network call. If `XDG_RUNTIME_DIR` is unset, the socket is
 missing, the daemon does not answer in time, or the line is not a decision,
 the miss is written to the journal (`voice-nav:`) and the utterance
 continues to the planner. Nothing is announced for that miss.
@@ -510,9 +513,13 @@ daemon's `confirm` as the title, and the sentence you said. An `act` with
 `"table": "navigator"` was taken from the daemon's own table, so it is
 started without `vet()`. That table is not added to the allowlist.
 
-Any other `handoff` goes to the planner. A handoff whose reason is `vet`,
-or an argv `vet()` refuses, is declined in the notification and spoken, and
-is not given to the planner to try again.
+`abstain`, `low_confidence`, `unbound_slot`, `unsupported`, `timeout`, and
+`engine` go to the planner. A handoff whose reason is `vet`, or an argv
+`vet()` refuses, is declined in the notification and spoken, and is not
+given to the planner to try again. `target_not_focused` and
+`too_many_presses` stop the same way: "Netflix isn't in front" and "That's
+too far to skip". Those two already refused a focused-window key, so the
+planner is not asked to inject it.
 
 A command that started is filed in the learned cache under the normalized
 phrase, with `confirm` as the short title. Replaying that entry still goes

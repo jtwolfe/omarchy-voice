@@ -93,9 +93,11 @@ one covers *changing* a binding and never tells an agent to read the live ones.
   `omarchy-voice-help` unless it is plainly about the world. The manual leads
   with the key to press, because on a desktop that is the answer.
 - **The navigator is optional and local.** It runs only after the phrase
-  table misses, and only when enabled. The transcript is the only request
-  field, over the Unix socket. An argv still goes through `vet()` unless the
-  reply's table is `navigator`.
+  table misses, and only when enabled. The request is the transcript plus
+  the focused window (`class`, `initialClass`, `title`) when `hyprctl` has
+  one, over the Unix socket. An argv still goes through `vet()` unless the
+  reply's table is `navigator`. `target_not_focused` and `too_many_presses`
+  are spoken and do not reach the planner.
 
 ## Before you claim something works
 

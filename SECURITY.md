@@ -114,9 +114,12 @@ The exception is an action marked `"table": "navigator"`: that argv is
 started as given, because that table is the daemon's own allowlist, and it
 is not added to `vet()`. A refusal from `vet()`, including a handoff the
 daemon already marked `vet`, stops there and is not sent on to the planner.
-The socket is local. The transcript is the only request field; window
-titles are not sent. The argv is a list passed to a new process, never a
-shell string. A command that started is written to the learned cache and
+The socket is local. The request is the transcript, plus `active_window`
+(`class`, `initialClass`, `title`) when `hyprctl activewindow -j` answers.
+That title is not copied into the planner prompt. A handoff of
+`target_not_focused` or `too_many_presses` is spoken and is not sent on to
+the planner. The argv is a list passed to a new process, never a shell
+string. A command that started is written to the learned cache and
 re-vetted on replay, so a navigator-table argv the allowlist would refuse
 does not run later from the cache.
 

@@ -151,6 +151,29 @@ class Request(unittest.TestCase):
         self.assertNotIn("windows", body)
         self.assertNotIn("players", body)
         self.assertNotIn("duration_seconds", body)
+        self.assertNotIn("active_window", body)
+
+    def test_the_active_window_is_sent_when_hyprctl_has_one(self):
+        window = nav.active_window_from_payload(
+            '{"class":"firefox","initialClass":"firefox","title":"Netflix","workspace":{"id":1}}'
+        )
+        self.assertEqual(window, {
+            "class": "firefox",
+            "initialClass": "firefox",
+            "title": "Netflix",
+        })
+        body = nav.request_body("skip 30 seconds", "skip 30 seconds", active_window=window)
+        self.assertEqual(body["v"], 1)
+        self.assertEqual(body["normalized"], "skip 30 seconds")
+        self.assertEqual(body["active_window"], window)
+        self.assertNotIn("windows", body)
+
+    def test_a_missing_hyprctl_omits_the_window(self):
+        self.assertIsNone(nav.active_window_from_payload("not json"))
+        self.assertIsNone(nav.active_window_from_payload("[]"))
+        self.assertIsNone(nav.read_active_window(command=lambda: (1, "")))
+        body = nav.request_body("volume up", "volume up", active_window=None)
+        self.assertNotIn("active_window", body)
 
     def test_a_raw_transcript_past_the_limit_is_omitted(self):
         body = nav.request_body("volume up", "x" * 501)
@@ -210,6 +233,47 @@ class Socket(unittest.TestCase):
         }))
         self.assertEqual(refused.kind, "refuse")
         self.assertFalse(refused.pre_vetted)
+
+    def test_the_request_includes_the_active_window(self):
+        window = {
+            "class": "firefox",
+            "initialClass": "firefox",
+            "title": "Netflix",
+        }
+        self.daemon = FakeDaemon(line({
+            "v": 1, "disposition": "handoff", "reason": "abstain", "trace": [],
+        }))
+        nav.consult(
+            "skip 30 seconds", "skip 30 seconds",
+            settings=enabled(), socket_path=self.daemon.path, active_window=window,
+        )
+        sent = json.loads(self.daemon.requests[0])
+        self.assertEqual(sent["active_window"], window)
+        self.assertEqual(sent["v"], 1)
+        self.assertEqual(sent["normalized"], "skip 30 seconds")
+        self.assertNotIn("windows", sent)
+
+    def test_target_not_focused_stops_here(self):
+        outcome = self.ask(line({
+            "v": 1, "disposition": "handoff", "reason": "target_not_focused", "trace": [],
+        }))
+        self.assertEqual(outcome.kind, "refuse")
+        self.assertEqual(outcome.confirm, "Netflix isn't in front")
+        self.assertIsNone(outcome.argv)
+
+    def test_too_many_presses_stops_here(self):
+        outcome = self.ask(line({
+            "v": 1, "disposition": "handoff", "reason": "too_many_presses", "trace": [],
+        }))
+        self.assertEqual(outcome.kind, "refuse")
+        self.assertEqual(outcome.confirm, "That's too far to skip")
+        self.assertIsNone(outcome.argv)
+
+    def test_other_handoff_reasons_still_continue(self):
+        for reason in ("abstain", "low_confidence", "unbound_slot", "unsupported", "timeout", "engine"):
+            with self.subTest(reason=reason):
+                outcome = nav.interpret({"v": 1, "disposition": "handoff", "reason": reason, "trace": []})
+                self.assertEqual(outcome.kind, "handoff")
 
     def test_handoff_lets_the_planner_continue(self):
         outcome = self.ask(line({
@@ -344,6 +408,31 @@ class Perform(unittest.TestCase):
         self.assertEqual(stored["play some jazz"]["commands"], [["wtype", "-k", "Right"]])
         # The planner re-vets on replay, so this entry cannot run from the cache.
         self.assertIsNotNone(vetting.vet(stored["play some jazz"]["commands"][0]))
+
+    def test_a_focused_window_refusal_is_spoken_and_not_started(self):
+        for reason, message in (
+            ("target_not_focused", "Netflix isn't in front"),
+            ("too_many_presses", "That's too far to skip"),
+        ):
+            with self.subTest(reason=reason):
+                self.spawned.clear()
+                self.notes.clear()
+                self.said.clear()
+                outcome = nav.interpret({
+                    "v": 1, "disposition": "handoff", "reason": reason, "trace": [],
+                })
+                nav.perform(
+                    outcome, "skip 30 seconds", "skip 30 seconds",
+                    spawn=lambda argv: self.spawned.append(list(argv)) or None,
+                    notify=lambda title, body, icon, timeout: self.notes.append((title, body, icon, timeout)),
+                    speak=lambda text: self.said.append(text),
+                    learned_path=self.learned,
+                )
+                self.assertEqual(self.spawned, [])
+                self.assertEqual(self.notes[0][0], message)
+                self.assertIn("skip 30 seconds", self.notes[0][1])
+                self.assertEqual(self.said, [message])
+                self.assertFalse(self.learned.exists())
 
     def test_a_refusal_is_spoken_and_not_started_or_learned(self):
         outcome = self.act({
@@ -517,6 +606,45 @@ class Dispatch(unittest.TestCase):
         self.assertFalse(self.called("omarchy-voice-plan"))
         self.assertFalse(self.called("rm"))
         self.assertIn("Not allowed", self.record("omarchy-notification-send"))
+
+    def test_the_dispatcher_sends_the_active_window(self):
+        hypr = self.stubs / "hyprctl"
+        hypr.write_text(
+            "#!/bin/sh\n"
+            "printf '%s\\n' '{\"class\":\"firefox\",\"initialClass\":\"firefox\",\"title\":\"Netflix\"}'\n"
+        )
+        hypr.chmod(0o755)
+        self.listen(line({"v": 1, "disposition": "handoff", "reason": "abstain", "trace": []}))
+        out = self.say("Play some jazz", OMARCHY_VOICE_NAVIGATOR="1")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        sent = json.loads(self.daemon.requests[0])
+        self.assertEqual(sent["active_window"], {
+            "class": "firefox",
+            "initialClass": "firefox",
+            "title": "Netflix",
+        })
+        self.assertEqual(sent["v"], 1)
+        self.assertIn("normalized", sent)
+
+    def test_target_not_focused_does_not_reach_the_planner(self):
+        self.listen(line({
+            "v": 1, "disposition": "handoff", "reason": "target_not_focused", "trace": [],
+        }))
+        out = self.say("skip 30 seconds", OMARCHY_VOICE_NAVIGATOR="1")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertFalse(self.called("omarchy-voice-plan"))
+        self.assertIn("Netflix isn't in front", self.record("omarchy-notification-send"))
+        self.assertIn("Netflix isn't in front", self.record("omarchy-voice-say"))
+
+    def test_too_many_presses_does_not_reach_the_planner(self):
+        self.listen(line({
+            "v": 1, "disposition": "handoff", "reason": "too_many_presses", "trace": [],
+        }))
+        out = self.say("skip ten minutes", OMARCHY_VOICE_NAVIGATOR="1")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertFalse(self.called("omarchy-voice-plan"))
+        self.assertIn("That's too far to skip", self.record("omarchy-notification-send"))
+        self.assertIn("That's too far to skip", self.record("omarchy-voice-say"))
 
     def test_a_vet_handoff_does_not_reach_the_planner(self):
         self.listen(line({

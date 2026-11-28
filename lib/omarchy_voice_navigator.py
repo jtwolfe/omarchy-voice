@@ -5,10 +5,12 @@ Off unless ``navigator.enabled`` is set in voice-wake.json, or
 turns the config back off.
 
 The daemon listens on ``$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock``
-and speaks one JSON line each way. The request carries the transcript and
-nothing else: no window list, no player list, no network. A missing socket,
-a timeout, or a line that is not a decision falls through to the planner.
-``handoff`` does too, except ``reason: vet``, which is a refusal.
+and speaks one JSON line each way. The request is version 1: ``normalized``,
+optional ``raw``, and ``active_window`` (class, initialClass, title) when
+``hyprctl activewindow -j`` answers. No window list, no player list, no
+network. A missing socket, a timeout, or a line that is not a decision
+falls through to the planner. ``handoff`` does too, except ``vet``,
+``target_not_focused``, and ``too_many_presses``, which are refusals.
 
 ``act`` runs through ``omarchy_voice_vet.vet`` and then ``harden``, and the
 notification is the phrase table's: the daemon's ``confirm`` as the title
@@ -37,6 +39,12 @@ MAX_TIMEOUT = 30.0
 CHECK = "\uf012c"
 REFUSED_ICON = "\uf0026"
 _ON = {"1", "true", "yes", "on"}
+# These two already refused a focused-window key. The planner must not be
+# asked to inject that key anyway.
+HANDOFF_STOP = {
+    "target_not_focused": "Netflix isn't in front",
+    "too_many_presses": "That's too far to skip",
+}
 
 
 class Settings:
@@ -103,11 +111,63 @@ def socket_path(environ):
     return str(pathlib.Path(runtime) / "omarchy-voice-navigator" / "nav.sock")
 
 
-def request_body(normalized, raw):
-    """The one line the daemon documents. Transcript fields only."""
+def _window_field(value):
+    if not isinstance(value, str):
+        return ""
+    return _clean(value.replace("\x00", ""), 500)
+
+
+def active_window_from_payload(text):
+    """class, initialClass, and title from ``hyprctl activewindow -j``.
+
+    None when the text is not an object, so the daemon can query the
+    compositor itself. Extra fields in that object are dropped.
+    """
+    try:
+        data = json.loads(text)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    return {
+        "class": _window_field(data.get("class", "")),
+        "initialClass": _window_field(data.get("initialClass", "")),
+        "title": _window_field(data.get("title", "")),
+    }
+
+
+def read_active_window(command=None):
+    """The focused window, or None when hyprctl is missing or unusable."""
+    if command is None:
+        try:
+            proc = subprocess.run(
+                ["hyprctl", "activewindow", "-j"],
+                capture_output=True, text=True, timeout=0.5,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        code, out = proc.returncode, proc.stdout
+    else:
+        try:
+            code, out = command()
+        except OSError:
+            return None
+    if code != 0:
+        return None
+    return active_window_from_payload(out)
+
+
+def request_body(normalized, raw, active_window=None):
+    """Version 1: the transcript, plus the focused window when we have it."""
     body = {"v": 1, "normalized": normalized}
     if isinstance(raw, str) and raw and len(raw) <= 500:
         body["raw"] = raw
+    if isinstance(active_window, dict):
+        body["active_window"] = {
+            "class": _window_field(active_window.get("class", "")),
+            "initialClass": _window_field(active_window.get("initialClass", "")),
+            "title": _window_field(active_window.get("title", "")),
+        }
     return body
 
 
@@ -141,8 +201,11 @@ def _handoff(reason):
     return Outcome("handoff", reason=reason or "", logs=[f"voice-nav: handoff ({label})"])
 
 
-def _refuse(reason):
-    return Outcome("refuse", reason=reason, logs=[f"voice-nav: refused: {reason}"])
+def _refuse(reason, confirm=""):
+    return Outcome(
+        "refuse", reason=reason, confirm=confirm,
+        logs=[f"voice-nav: refused: {confirm or reason}"],
+    )
 
 
 def _act(argv, confirm, pre_vetted):
@@ -166,6 +229,10 @@ def interpret(data):
             # Agreed with the daemon: this argv is outside the allowlist.
             # Do not run it, and do not ask the planner to try again.
             return _refuse(detail or "not allowed")
+        if reason in HANDOFF_STOP:
+            # The navigator already refused the focused-window key. Speaking
+            # it here stops the planner from being asked to inject that key.
+            return _refuse(reason, confirm=HANDOFF_STOP[reason])
         return _handoff(reason)
     if disposition != "act":
         return _fallthrough("voice-nav: response was not a decision, falling through")
@@ -221,7 +288,7 @@ def _exchange(path, payload, timeout):
         sock.close()
 
 
-def consult(normalized, raw, *, settings, socket_path):
+def consult(normalized, raw, *, settings, socket_path, active_window=None):
     """Ask the daemon, or decide not to. Does not spawn anything."""
     if not settings.enabled:
         return _fallthrough()
@@ -229,7 +296,9 @@ def consult(normalized, raw, *, settings, socket_path):
         return _fallthrough("voice-nav: transcript is outside the navigator's limit, falling through")
     if not socket_path:
         return _fallthrough("voice-nav: socket unavailable, falling through")
-    payload = json.dumps(request_body(normalized, raw), ensure_ascii=False).encode("utf-8") + b"\n"
+    payload = json.dumps(
+        request_body(normalized, raw, active_window), ensure_ascii=False,
+    ).encode("utf-8") + b"\n"
     try:
         text = _exchange(socket_path, payload, settings.timeout)
     except TimeoutError:
@@ -353,8 +422,12 @@ def perform(outcome, raw, normalized, *, spawn=None, notify=None, speak=None,
     speak = default_speak if speak is None else speak
     if outcome.kind == "refuse":
         reason = outcome.reason or "not allowed"
-        notify("Not allowed", f"{reason} — “{_clean(raw, 300)}”", REFUSED_ICON, 6000)
-        speak(reason)
+        if outcome.confirm:
+            notify(outcome.confirm, f"“{_clean(raw, 300)}”", REFUSED_ICON, 6000)
+            speak(outcome.confirm)
+        else:
+            notify("Not allowed", f"{reason} — “{_clean(raw, 300)}”", REFUSED_ICON, 6000)
+            speak(reason)
         return False
     if outcome.kind != "act" or not outcome.argv:
         return False
@@ -398,6 +471,7 @@ def handle(raw, normalized, environ=None):
         normalized, raw,
         settings=settings,
         socket_path=socket_path(environ),
+        active_window=read_active_window(),
     )
     for item in outcome.logs:
         print(item, file=sys.stderr, flush=True)
