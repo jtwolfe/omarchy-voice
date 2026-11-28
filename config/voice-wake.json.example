@@ -26,5 +26,10 @@
   "wake_threshold": 0.5,
   "wake_refractory_secs": 2.0,
   "followup_secs": 6.0,
-  "wake_frames": 3
+  "wake_frames": 3,
+  "navigator": {
+    "enabled": false,
+    "timeout_secs": 2.5,
+    "learn": false
+  }
 }

@@ -66,6 +66,7 @@ one covers *changing* a binding and never tells an agent to read the live ones.
     bin/omarchy-voice-reference    builds the reference the two above answer from
     lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
+    lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
     lib/omarchy_voice_transcribe.py which engine transcribes, and how its stdout is read
     lib/omarchy_voice_rundir.py    the private runtime directory, established or refused (and .sh)
     tests/                         python3 -m unittest discover -s tests
@@ -91,6 +92,14 @@ one covers *changing* a binding and never tells an agent to read the live ones.
 - **Questions default to the manual.** A "how do I" question goes to
   `omarchy-voice-help` unless it is plainly about the world. The manual leads
   with the key to press, because on a desktop that is the answer.
+- **The navigator is optional and local.** It runs only after the phrase
+  table misses, and only when enabled. The request is the transcript plus
+  the focused window (`class`, `initialClass`, `title`) when `hyprctl` has
+  one, over the Unix socket. An argv still goes through `vet()` unless the
+  reply's table is `navigator`. `target_not_focused` and `too_many_presses`
+  are spoken and do not reach the planner. A non-zero exit is a failure and
+  is not learned. Learning navigator acts is off unless `navigator.learn`
+  is set.
 
 ## Before you claim something works
 

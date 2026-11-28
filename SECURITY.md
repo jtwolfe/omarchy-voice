@@ -68,7 +68,8 @@ format characters before it reaches a notification.
 
 | Endpoint | When |
 |---|---|
-| the backend of the user's own `claude` CLI | every request the phrase table does not cover, every question about Omarchy, every diagnosis: the transcript text and the prompt go to the account the user is logged into. Audio never leaves the machine |
+| the backend of the user's own `claude` CLI | every request the phrase table does not cover, every question about Omarchy, every diagnosis: the transcript text and the prompt go to the account the user is logged into. Audio never leaves the machine. A navigator `act` does not call it; a handoff, a missing socket, or a timeout still does |
+| `$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock` | only when `navigator.enabled` is true or `OMARCHY_VOICE_NAVIGATOR` is on. One JSON line, the transcript, over a local Unix socket. No network. A missing socket or a timeout skips it |
 | whatever endpoint the user's superwhisper model uses, when that model is not local | only if `transcriber` is `superwhisper`, or `auto` and `voxtype` is not installed. This project does not contact it. It runs `superwhisper transcribe FILE` with no other arguments, then `read` and `status` for that session. A cloud model is superwhisper's own network call |
 | `wttr.in` over HTTPS | only when the planner answers "what's the weather" with the one `curl` shape it may use |
 | `omarchy.org/manual/hotkeys` over HTTPS | once a week, to refresh the list of keys bound inside programs rather than by the compositor; cached in `~/.config/omarchy/hotkeys.txt` |
@@ -107,6 +108,21 @@ shape-based boundary (`lib/omarchy_voice_vet.py`, cases in
 cache. The boundary is a table of exact command shapes, not a list of
 program names; `curl` additionally runs with `-q --proto =http,https
 --proto-redir =http,https`.
+
+When the navigator is enabled, an argv it returns takes the same path.
+The exception is an action marked `"table": "navigator"`: that argv is
+started as given, because that table is the daemon's own allowlist, and it
+is not added to `vet()`. A refusal from `vet()`, including a handoff the
+daemon already marked `vet`, stops there and is not sent on to the planner.
+The socket is local. The request is the transcript, plus `active_window`
+(`class`, `initialClass`, `title`) when `hyprctl activewindow -j` answers.
+That title is not copied into the planner prompt. A handoff of
+`target_not_focused` or `too_many_presses` is spoken and is not sent on to
+the planner. The argv is a list passed to a new process, never a shell
+string. A non-zero exit is logged and is not written to the learned cache.
+A success is written there only when `navigator.learn` is set, and replay
+still goes through `vet()`, so a navigator-table argv the allowlist would
+refuse does not run later from the cache.
 
 ## Tests
 
