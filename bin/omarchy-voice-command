@@ -12,7 +12,9 @@
 #
 # Anything the table does not cover goes to omarchy-voice-plan, which asks a
 # model which tool to use and with which arguments, and vets the answer against
-# an allowlist before running it. "ask claude to ..." still opens a full agent
+# an allowlist before running it. When the navigator is enabled it is asked
+# after the table (and after a complaint or an Omarchy question) and a handoff
+# is what reaches the planner. "ask claude to ..." still opens a full agent
 # session for work that needs one.
 
 set -uo pipefail
@@ -29,6 +31,7 @@ CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/voice-wake.json"
 # engine is a config choice, and the reading of its stdout is the part a test
 # can pin without a microphone. See lib/omarchy_voice_transcribe.py.
 TRANSCRIBE="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../lib/omarchy_voice_transcribe.py"
+NAVIGATOR_PY="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../lib/omarchy_voice_navigator.py"
 
 # The assistant's name is read from the config, never written down here.
 #
@@ -343,9 +346,10 @@ is_omarchy_question() {
   return 0
 }
 
-# Nothing in the table matched, so work out the intent with a model: it picks
-# the tool and the arguments, and its plan is vetted before anything runs.
-# Falls back to reporting the phrase if the planner itself is unavailable.
+# Nothing in the table matched. A complaint or an Omarchy question has already
+# been sent to its own tool. When the navigator is enabled it is next, and a
+# handoff is what reaches the planner. Falls back to reporting the phrase if
+# the planner itself is unavailable.
 unrecognized() {
   local raw=$1 normalized=${2:-}
   # Complaints first: "why won't bluetooth connect" is both a question and a
@@ -357,6 +361,14 @@ unrecognized() {
   if is_omarchy_question "$normalized" && command -v omarchy-voice-help >/dev/null; then
     detach omarchy-voice-help "$raw"
     return
+  fi
+  # Off unless the config or OMARCHY_VOICE_NAVIGATOR says otherwise. Exit 0
+  # means the helper acted or refused; anything else, including a missing
+  # socket or a timeout, continues into the planner below.
+  if [[ -f $NAVIGATOR_PY ]]; then
+    if python3 "$NAVIGATOR_PY" handle -- "$raw" "$normalized"; then
+      return
+    fi
   fi
   if command -v omarchy-voice-plan >/dev/null && have_coding_agent; then
     # The normalized form travels with the sentence so the planner can file what
