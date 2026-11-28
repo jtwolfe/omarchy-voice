@@ -481,6 +481,22 @@ After the phrase table misses, a complaint still goes to
 daemon before `omarchy-voice-plan`. This is off unless you turn it on, and
 an existing config that never mentions it stays off.
 
+The phrase table's own `hyprctl dispatch` follows the same dialect. On
+Hyprland 0.56 a Lua config rejects the classic spelling: `hyprctl dispatch
+workspace 2` exits non-zero with `')' expected near '2'`, and so does
+`killactive`. The table probes once per utterance. `hyprctl dispatch
+hl.dsp.no_op()` exiting 0 selects Lua. Otherwise a working `hyprctl version
+-j` keeps the classic argv, unchanged. A `*.lua` file directly in the Hypr
+config directory, and `configProvider` from `hyprctl systeminfo`, are
+signals only. A failed self-test stays classic. On Lua the table sends one
+`hl.dsp` expression: workspace 2 is `hl.dsp.focus({ workspace = "2" })`,
+and closing the focused window is `hl.dsp.window.close()`. A non-zero exit
+is not announced as success. The journal gets `phrase-table: failed:` with
+the argv and the status. When the navigator is enabled, that sentence is
+offered to it. If the navigator does not take it, the notification and the
+spoken line are "That didn't work", and the planner is not asked to invent
+another command for a sentence the table already understood.
+
 ```json
 "navigator": {
   "enabled": true,
@@ -648,6 +664,7 @@ places - one is a room full of people, the other is a meeting.
     lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
     lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
+    lib/omarchy_voice_hypr.py      Hyprland dispatch dialect, classic or Lua
     lib/omarchy_voice_transcribe.py which engine transcribes, and how its stdout is read
     lib/omarchy_voice_rundir.py    the private runtime directory, established or refused
     lib/omarchy-voice-rundir.sh    the same, for the shell scripts

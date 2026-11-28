@@ -537,9 +537,17 @@ def handle(raw, normalized, environ=None):
     return 0
 
 
+def navigator_enabled(environ=None):
+    """Whether this process should offer a sentence to the navigator."""
+    environ = os.environ if environ is None else environ
+    return resolve_settings(load_config(config_path(environ)), environ).enabled
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     try:
+        if argv and argv[0] == "enabled":
+            return 0 if navigator_enabled() else 1
         if not argv or argv[0] != "handle":
             print("usage: omarchy_voice_navigator.py handle -- <raw> <normalized>", file=sys.stderr)
             return 10
