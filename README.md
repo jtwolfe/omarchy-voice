@@ -484,7 +484,8 @@ an existing config that never mentions it stays off.
 ```json
 "navigator": {
   "enabled": true,
-  "timeout_secs": 2.5
+  "timeout_secs": 2.5,
+  "learn": false
 }
 ```
 
@@ -508,8 +509,13 @@ continues to the planner. Nothing is announced for that miss.
 
 An `act` that names an argv is checked with `vet()` and then started in its
 own session, the way a planner step is, so a window cannot pin the
-listener. The notification is the phrase table's: the check mark, the
-daemon's `confirm` as the title, and the sentence you said. An `act` with
+listener. The hook waits up to 3 seconds for that command to exit. When it
+exits 0, or is still running after the wait, the notification is the
+phrase table's: the check mark, the daemon's `confirm` as the title, and
+the sentence you said. When it exits non-zero, the notification and the
+spoken line are "That didn't work", and the journal gets
+`voice-nav: failed:` with the argv, the status, and the first line of
+stderr (or of stdout, when stderr is empty). An `act` with
 `"table": "navigator"` was taken from the daemon's own table, so it is
 started without `vet()`. That table is not added to the allowlist.
 
@@ -521,11 +527,14 @@ given to the planner to try again. `target_not_focused` and
 too far to skip". Those two already refused a focused-window key, so the
 planner is not asked to inject it.
 
-A command that started is filed in the learned cache under the normalized
-phrase, with `confirm` as the short title. Replaying that entry still goes
-through `vet()`, including when the navigator is later turned off. A
-navigator-table argv that `vet()` would refuse stays in the file and does
-not run from the cache.
+A navigator act is not written to the learned cache unless `navigator.learn`
+is true. The daemon answers the same phrase the same way, so the cache
+would only duplicate it, and a command that failed must not be replayed as
+a success. With `learn` on, a command that exited 0 is filed under the
+normalized phrase, with `confirm` as the short title. Replaying that entry
+still goes through `vet()`, including when the navigator is later turned
+off. A navigator-table argv that `vet()` would refuse stays in the file and
+does not run from the cache. A non-zero exit is never filed.
 
 The dispatcher reads the config on every utterance. Saving it is enough;
 the listener does not need a restart. The socket has to exist, which means

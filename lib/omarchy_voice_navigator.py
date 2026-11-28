@@ -18,8 +18,10 @@ and the spoken sentence under the check mark. ``"table": "navigator"`` is
 the daemon's own allowlist, so that argv is started without ``vet``. It is
 still hardened, and it is still not a shell string.
 
-A command that actually started is filed in the learned cache under the
-normalized phrase. The planner re-vets that entry on every replay.
+A non-zero exit is a failure: the check mark is not shown, the line is
+logged, and nothing is written to the learned cache. Learning a navigator
+act is off unless ``navigator.learn`` is set. The navigator already decides
+the same phrase the same way, so the cache would only duplicate it.
 """
 
 import datetime
@@ -36,6 +38,10 @@ import omarchy_voice_vet as vetting
 
 DEFAULT_TIMEOUT = 2.5
 MAX_TIMEOUT = 30.0
+# Long enough to see hyprctl fail after a Lua config error. A program still
+# running after this is a start: waiting it out would pin the listener to a
+# window. 0.25s was short enough to call that same failure a success.
+RUN_GRACE = 3.0
 CHECK = "\uf012c"
 REFUSED_ICON = "\uf0026"
 _ON = {"1", "true", "yes", "on"}
@@ -48,9 +54,21 @@ HANDOFF_STOP = {
 
 
 class Settings:
-    def __init__(self, enabled, timeout):
+    def __init__(self, enabled, timeout, learn=False):
         self.enabled = bool(enabled)
         self.timeout = float(timeout)
+        self.learn = bool(learn)
+
+
+class CommandFailure:
+    """A navigator argv that exited non-zero."""
+
+    def __init__(self, rc, line):
+        self.rc = rc
+        self.line = line or ""
+
+    def __bool__(self):
+        return True
 
 
 class Outcome:
@@ -101,7 +119,8 @@ def resolve_settings(config, environ):
         enabled = _flag(environ.get("OMARCHY_VOICE_NAVIGATOR"))
     if environ and "OMARCHY_VOICE_NAVIGATOR_TIMEOUT" in environ:
         timeout = _timeout(environ.get("OMARCHY_VOICE_NAVIGATOR_TIMEOUT"), timeout)
-    return Settings(enabled, timeout)
+    learn = _flag(block.get("learn", False))
+    return Settings(enabled, timeout, learn)
 
 
 def socket_path(environ):
@@ -315,31 +334,62 @@ def consult(normalized, raw, *, settings, socket_path, active_window=None):
     return interpret(data)
 
 
-def default_spawn(argv, grace=0.25):
-    """Start argv in its own session. None if it stayed up or exited 0.
+def _first_line(blob):
+    text = blob.decode("utf-8", "replace") if isinstance(blob, (bytes, bytearray)) else str(blob)
+    for raw in text.splitlines():
+        line = _clean(raw, 200).strip()
+        if line:
+            return line
+    return ""
 
-    Waiting out a window would pin the dispatcher and the listener to that
-    window. The grace period only catches a command that fails immediately.
+
+def default_spawn(argv, grace=RUN_GRACE):
+    """Run argv and wait until it exits, or until ``grace`` seconds pass.
+
+    None if it exited 0, or if it is still running. A window must not pin
+    the listener, so a program that stays up is a start. A non-zero exit is
+    a ``CommandFailure`` carrying the status and the first stderr line, or
+    the first stdout line when stderr is empty. hyprctl prints its reply on
+    stdout, which is where a Lua syntax error shows up.
     """
-    with tempfile.TemporaryFile(mode="w+") as errfile:
+    err = tempfile.TemporaryFile()
+    out = tempfile.TemporaryFile()
+    try:
         try:
             proc = subprocess.Popen(
                 argv, start_new_session=True,
                 stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=errfile,
+                stdout=out,
+                stderr=err,
             )
         except (OSError, ValueError) as exc:
-            return str(exc)[:120]
+            return CommandFailure(127, _clean(str(exc), 200))
         try:
             proc.wait(timeout=grace)
         except subprocess.TimeoutExpired:
             return None
-        if proc.returncode != 0:
-            errfile.seek(0)
-            tail = errfile.read().strip().splitlines()
-            return tail[-1][:120] if tail else f"exited {proc.returncode}"
-    return None
+        if proc.returncode == 0:
+            return None
+        err.seek(0)
+        out.seek(0)
+        line = _first_line(err.read()) or _first_line(out.read())
+        return CommandFailure(proc.returncode, line)
+    finally:
+        err.close()
+        out.close()
+
+
+def _failure_log(argv, failure):
+    if isinstance(failure, CommandFailure):
+        rc = failure.rc
+        line = failure.line or ""
+    else:
+        rc = "?"
+        line = _clean(failure, 200).strip()
+    text = f"voice-nav: failed: {' '.join(argv)} rc={rc}"
+    if line:
+        text = f"{text} {line}"
+    return text, line
 
 
 def default_notify(title, body, icon, timeout):
@@ -438,9 +488,11 @@ def perform(outcome, raw, normalized, *, spawn=None, notify=None, speak=None,
     try:
         failure = spawn(argv)
     except Exception as exc:  # a stand-in spawn, or a start error, must not escape
-        failure = str(exc)[:120]
+        failure = CommandFailure(127, str(exc)[:200])
     if failure:
-        notify("That didn't work", _clean(failure, 160), REFUSED_ICON, 6000)
+        log, line = _failure_log(argv, failure)
+        print(log, file=sys.stderr, flush=True)
+        notify("That didn't work", line or "That didn't work.", REFUSED_ICON, 6000)
         speak("That didn't work.")
         return False
     title = outcome.confirm or "Done"
@@ -479,7 +531,7 @@ def handle(raw, normalized, environ=None):
         return 10
     perform(
         outcome, raw, normalized,
-        learned_path=learned_file(),
+        learned_path=learned_file() if settings.learn else None,
         dry=environ.get("OMARCHY_VOICE_DRY") == "1",
     )
     return 0

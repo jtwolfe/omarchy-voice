@@ -119,9 +119,10 @@ The socket is local. The request is the transcript, plus `active_window`
 That title is not copied into the planner prompt. A handoff of
 `target_not_focused` or `too_many_presses` is spoken and is not sent on to
 the planner. The argv is a list passed to a new process, never a shell
-string. A command that started is written to the learned cache and
-re-vetted on replay, so a navigator-table argv the allowlist would refuse
-does not run later from the cache.
+string. A non-zero exit is logged and is not written to the learned cache.
+A success is written there only when `navigator.learn` is set, and replay
+still goes through `vet()`, so a navigator-table argv the allowlist would
+refuse does not run later from the cache.
 
 ## Tests
 

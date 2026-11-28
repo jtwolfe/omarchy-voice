@@ -29,6 +29,7 @@
   "wake_frames": 3,
   "navigator": {
     "enabled": false,
-    "timeout_secs": 2.5
+    "timeout_secs": 2.5,
+    "learn": false
   }
 }

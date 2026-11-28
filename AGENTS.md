@@ -97,7 +97,9 @@ one covers *changing* a binding and never tells an agent to read the live ones.
   the focused window (`class`, `initialClass`, `title`) when `hyprctl` has
   one, over the Unix socket. An argv still goes through `vet()` unless the
   reply's table is `navigator`. `target_not_focused` and `too_many_presses`
-  are spoken and do not reach the planner.
+  are spoken and do not reach the planner. A non-zero exit is a failure and
+  is not learned. Learning navigator acts is off unless `navigator.learn`
+  is set.
 
 ## Before you claim something works
 

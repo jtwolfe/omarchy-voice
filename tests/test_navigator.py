@@ -9,9 +9,12 @@ socket or a timeout falls through to the planner. An argv is vetted unless
 the daemon marks it as its own table.
 """
 
+import contextlib
+import io
 import json
 import os
 import pathlib
+import signal
 import socket
 import subprocess
 import tempfile
@@ -131,6 +134,12 @@ class Settings(unittest.TestCase):
         self.assertEqual(nav.resolve_settings({"navigator": {"timeout_secs": 0}}, {}).timeout, 2.5)
         self.assertEqual(nav.resolve_settings({"navigator": {"timeout_secs": -3}}, {}).timeout, 2.5)
         self.assertEqual(nav.resolve_settings({"navigator": {"timeout_secs": 9999}}, {}).timeout, 30.0)
+
+    def test_learning_is_off_unless_the_config_asks(self):
+        self.assertFalse(nav.resolve_settings({}, {}).learn)
+        self.assertFalse(nav.resolve_settings({"navigator": {"enabled": True}}, {}).learn)
+        self.assertTrue(nav.resolve_settings({"navigator": {"learn": True}}, {}).learn)
+        self.assertFalse(nav.resolve_settings({"navigator": {"learn": "no"}}, {}).learn)
 
     def test_socket_path_follows_the_runtime_directory(self):
         self.assertIsNone(nav.socket_path({}))
@@ -461,6 +470,65 @@ class Perform(unittest.TestCase):
         self.assertEqual(self.notes[0][0], "That didn't work")
         self.assertFalse(self.learned.exists())
 
+    def test_a_program_that_stays_open_is_not_a_failure(self):
+        pidfile = pathlib.Path(tempfile.mkdtemp()) / "pid"
+        script = (
+            "import os, time, pathlib; "
+            f"pathlib.Path({str(pidfile)!r}).write_text(str(os.getpid())); "
+            "time.sleep(30)"
+        )
+        try:
+            failure = nav.default_spawn([sys.executable, "-c", script], grace=0.3)
+            self.assertIsNone(failure)
+        finally:
+            deadline = time.monotonic() + 1
+            while time.monotonic() < deadline and not pidfile.exists():
+                time.sleep(0.02)
+            if pidfile.exists():
+                os.kill(int(pidfile.read_text()), signal.SIGTERM)
+
+    def test_stdout_carries_the_failure_line_when_stderr_is_empty(self):
+        failure = nav.default_spawn([
+            sys.executable, "-c",
+            "import sys; sys.stdout.write('lua syntax error\\n'); raise SystemExit(1)",
+        ])
+        self.assertEqual(failure.rc, 1)
+        self.assertEqual(failure.line, "lua syntax error")
+
+    def test_a_nonzero_exit_is_a_failure_and_is_not_learned(self):
+        self.daemon = FakeDaemon(line({
+            "v": 1, "disposition": "act",
+            "argv": ["hyprctl", "dispatch", "workspace", "2"], "confirm": "Workspace 2",
+        }))
+        outcome = nav.consult(
+            "workspace 2", "go to workspace 2",
+            settings=enabled(), socket_path=self.daemon.path,
+        )
+        failure = nav.default_spawn([
+            sys.executable, "-c",
+            "import sys, time; time.sleep(0.4); sys.stderr.write('lua syntax error\\n'); raise SystemExit(1)",
+        ])
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            nav.perform(
+                outcome, "go to workspace 2", "workspace 2",
+                spawn=lambda argv: failure,
+                notify=lambda title, body, icon, timeout: self.notes.append((title, body, icon, timeout)),
+                speak=lambda text: self.said.append(text),
+                learned_path=self.learned,
+            )
+        self.assertEqual(failure.rc, 1)
+        self.assertEqual(failure.line, "lua syntax error")
+        self.assertEqual(self.notes[0][0], "That didn't work")
+        self.assertEqual(self.notes[0][2], REFUSED)
+        self.assertNotEqual(self.notes[0][2], CHECK)
+        self.assertEqual(self.said, ["That didn't work."])
+        self.assertIn(
+            "voice-nav: failed: hyprctl dispatch workspace 2 rc=1 lua syntax error",
+            stderr.getvalue(),
+        )
+        self.assertFalse(self.learned.exists())
+
 
 class Dispatch(unittest.TestCase):
     """The real dispatcher: phrase table, then this hook, then the planner."""
@@ -583,9 +651,47 @@ class Dispatch(unittest.TestCase):
         note = self.record("omarchy-notification-send")
         self.assertIn("The date", note)
         self.assertIn("Play some jazz", note)
+        learned_path = self.home / ".local/share/omarchy/voice-learned.json"
+        self.assertFalse(learned_path.exists())
+
+    def test_learning_is_a_config_option_and_off_by_default(self):
+        (self.config_home / "omarchy" / "voice-wake.json").write_text(
+            json.dumps({"navigator": {"enabled": True, "learn": True}}) + "\n"
+        )
+        self.listen(line({
+            "v": 1, "disposition": "act", "argv": ["date"], "confirm": "The date",
+        }))
+        out = self.say("Play some jazz")
+        self.assertEqual(out.returncode, 0, out.stderr)
         learned = json.loads((self.home / ".local/share/omarchy/voice-learned.json").read_text())
         self.assertEqual(learned["play some jazz"]["commands"], [["date"]])
         self.assertIsNone(vetting.vet(learned["play some jazz"]["commands"][0]))
+
+    def test_a_failing_command_is_not_announced_as_success(self):
+        hypr = self.stubs / "hyprctl"
+        hypr.write_text(
+            "#!/bin/sh\n"
+            "echo 'lua syntax error' >&2\n"
+            "exit 1\n"
+        )
+        hypr.chmod(0o755)
+        self.listen(line({
+            "v": 1, "disposition": "act",
+            "argv": ["hyprctl", "dispatch", "workspace", "2"],
+            "confirm": "Workspace 2",
+        }))
+        out = self.say("Play some jazz", OMARCHY_VOICE_NAVIGATOR="1")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertFalse(self.called("omarchy-voice-plan"))
+        note = self.record("omarchy-notification-send")
+        self.assertIn("That didn't work", note)
+        self.assertNotIn("Workspace 2", note)
+        self.assertIn("That didn't work", self.record("omarchy-voice-say"))
+        self.assertIn(
+            "voice-nav: failed: hyprctl dispatch workspace 2 rc=1 lua syntax error",
+            out.stderr,
+        )
+        self.assertFalse((self.home / ".local/share/omarchy/voice-learned.json").exists())
 
     def test_a_navigator_table_action_runs_without_vet(self):
         self.listen(line({
