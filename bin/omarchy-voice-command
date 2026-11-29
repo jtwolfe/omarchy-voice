@@ -92,12 +92,31 @@ coding_agent_label() {
   echo "$a" | sed -E 's/^(.)/\U\1/'
 }
 
-# The planner and the manual need an agent that can answer one question without
-# a terminal. Which agents can is omarchy_voice_agent.py's business; here it is
-# enough that something is configured, or that claude is installed to fall back
-# on.
+# The planner asks the configured agent. claude being on PATH is not a
+# substitute, so this is true only when a choice is actually set: the env
+# override, planner.agent in voice-wake.json, the default-agent command, or
+# the defaults file that command reads.
 have_coding_agent() {
-  command -v claude >/dev/null 2>&1 || [[ -n $(omarchy-default-agent 2>/dev/null) ]]
+  [[ -n ${OMARCHY_VOICE_AGENT:-} ]] && return 0
+  local base="${XDG_CONFIG_HOME:-$HOME/.config}"
+  local agent_line=""
+  if [[ -f $base/omarchy/voice-wake.json ]]; then
+    agent_line=$(python3 -c '
+import json, sys
+try:
+    data = json.load(open(sys.argv[1], encoding="utf-8"))
+    block = data.get("planner") if isinstance(data, dict) else None
+    value = block.get("agent") if isinstance(block, dict) else ""
+    print(value.strip() if isinstance(value, str) else "")
+except (OSError, json.JSONDecodeError, UnicodeError):
+    print("")
+' "$base/omarchy/voice-wake.json")
+    [[ -n $agent_line ]] && return 0
+  fi
+  agent_line=$(omarchy-default-agent 2>/dev/null) || agent_line=""
+  [[ -n $agent_line ]] && return 0
+  [[ -f $base/omarchy/defaults/agent ]] || return 1
+  [[ -n $(head -n 1 "$base/omarchy/defaults/agent" 2>/dev/null) ]]
 }
 
 notify() { omarchy-notification-send -g "${3:-󰍬}" "$1" "$2" -t "${4:-4000}" >/dev/null 2>&1 || true; }

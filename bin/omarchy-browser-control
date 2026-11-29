@@ -40,8 +40,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib"))
 import omarchy_voice_agent as agent  # noqa: E402
 
 PORT = int(os.environ.get("OMARCHY_CDP_PORT", "9222"))
-MODEL = os.environ.get("OMARCHY_VOICE_MODEL", "haiku")
-
 # Collect what a person could actually interact with, in document order, and keep
 # a handle to each so the chosen one can be acted on without re-querying.
 COLLECT_JS = r"""
@@ -155,7 +153,7 @@ def ask_model(page, elements, text):
         for e in elements
     )
     prompt = PROMPT.format(title=page["title"], url=page["url"], elements=listing, text=text)
-    result, error = agent.ask(prompt, model=MODEL, timeout=60)
+    result, error = agent.ask(prompt, timeout=60)
     if error:
         return None
     result = re.sub(r"^```(?:json)?|```$", "", result.strip(), flags=re.M).strip()

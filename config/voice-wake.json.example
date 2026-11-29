@@ -31,5 +31,10 @@
     "enabled": false,
     "timeout_secs": 2.5,
     "learn": false
+  },
+  "planner": {
+    "agent": "",
+    "model": "",
+    "reasoning": ""
   }
 }

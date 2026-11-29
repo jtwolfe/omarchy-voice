@@ -64,7 +64,7 @@ one covers *changing* a binding and never tells an agent to read the live ones.
     bin/omarchy-voice-help         answers questions about Omarchy itself
     bin/omarchy-voice-diagnose     probes the machine, then explains what broke
     bin/omarchy-voice-reference    builds the reference the two above answer from
-    lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
+    lib/omarchy_voice_agent.py     which coding agent answers, and how it is asked
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
     lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
     lib/omarchy_voice_hypr.py      Hyprland dispatch dialect, classic or Lua
@@ -88,8 +88,12 @@ one covers *changing* a binding and never tells an agent to read the live ones.
 - **The assistant's name comes from config**, never from a literal in the
   source. `wake_words` and `wake_aliases` in `~/.config/omarchy/voice-wake.json`
   drive every regex that matches it.
-- **Which agent answers comes from `omarchy-default-agent`**, not from a
-  hardcoded binary. `lib/omarchy_voice_agent.py` owns the per-agent invocation.
+- **Which agent answers** is `OMARCHY_VOICE_AGENT`, then `planner.agent` in
+  `voice-wake.json`, then `omarchy-default-agent` or the first line of
+  `~/.config/omarchy/defaults/agent`. The source names no vendor.
+  `lib/omarchy_voice_agent.py` owns the invocation. `planner.model` /
+  `OMARCHY_VOICE_MODEL` and `planner.reasoning` /
+  `OMARCHY_VOICE_REASONING` are passed through only when set.
 - **Questions default to the manual.** A "how do I" question goes to
   `omarchy-voice-help` unless it is plainly about the world. The manual leads
   with the key to press, because on a desktop that is the answer.

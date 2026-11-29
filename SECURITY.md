@@ -68,7 +68,7 @@ format characters before it reaches a notification.
 
 | Endpoint | When |
 |---|---|
-| the backend of the user's own `claude` CLI | every request the phrase table does not cover, every question about Omarchy, every diagnosis: the transcript text and the prompt go to the account the user is logged into. Audio never leaves the machine. A navigator `act` does not call it; a handoff, a missing socket, or a timeout still does |
+| the backend of the configured coding agent | every request the phrase table does not cover, every question about Omarchy, every diagnosis: the transcript text and the prompt go to the account that agent is logged into. Which program that is follows `OMARCHY_VOICE_AGENT`, then `planner.agent`, then Omarchy's default agent. Audio never leaves the machine. A navigator `act` does not call it; a handoff, a missing socket, or a timeout still does |
 | `$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock` | only when `navigator.enabled` is true or `OMARCHY_VOICE_NAVIGATOR` is on. One JSON line, the transcript, over a local Unix socket. No network. A missing socket or a timeout skips it |
 | whatever endpoint the user's superwhisper model uses, when that model is not local | only if `transcriber` is `superwhisper`, or `auto` and `voxtype` is not installed. This project does not contact it. It runs `superwhisper transcribe FILE` with no other arguments, then `read` and `status` for that session. A cloud model is superwhisper's own network call |
 | `wttr.in` over HTTPS | only when the planner answers "what's the weather" with the one `curl` shape it may use |
@@ -89,18 +89,25 @@ the machine through superwhisper.
 
 ## Model machine access
 
-The model is asked for words and nothing else. `claude` is invoked with
-`--restricted --tools "" --strict-mcp-config --setting-sources ""
---permission-mode manual --max-turns 1 --no-session-persistence`, from an
-empty runtime directory: no built-in tool, no MCP server, no hook, no
-settings file, no project instructions. If the installed CLI's `--help`
-does not list every one of those flags, it is not asked at all - never
-asked in a looser form. No other agent is used as the engine, because
-none of the others could be shown to meet the same bar (the README's
-Safety section says which fell where). The deliberate "ask the agent to
-..." handoff opens the user's agent interactively, through `omarchy
-agent`, only on a sentence the user spoke; nothing a model composes can
-start it.
+The model is asked for words. When the resolved agent is `claude`, it is
+invoked with `--restricted --tools "" --strict-mcp-config
+--setting-sources "" --permission-mode manual --max-turns 1
+--no-session-persistence`, from an empty runtime directory: no built-in
+tool, no MCP server, no hook, no settings file, no project instructions.
+If the installed CLI's `--help` does not list every one of those flags,
+it is not asked at all - never asked in a looser form. When the resolved
+agent is `grok`, the invocation is the documented headless one-shot
+`grok --no-auto-update --no-plan --single <prompt>`, plus `--model` and
+`--effort` only when those are configured, from the same empty directory.
+The CLI docs do not name a flag that withholds every grok tool, and none
+is invented here; `--always-approve` is not passed, and the reply still
+goes through `vet()`. Any other installed program that is not on the
+refused list is a stdin/stdout one-shot in that same directory. A refused
+or missing agent is a logged error and the spoken line "I couldn't reach
+the assistant", not a switch to another vendor. The deliberate "ask the
+agent to ..." handoff opens the user's agent interactively, through
+`omarchy agent`, only on a sentence the user spoke; nothing a model
+composes can start it.
 
 What the model returns is an argv array, checked whole against one
 shape-based boundary (`lib/omarchy_voice_vet.py`, cases in
