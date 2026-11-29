@@ -543,6 +543,41 @@ given to the planner to try again. `target_not_focused` and
 too far to skip". Those two already refused a focused-window key, so the
 planner is not asked to inject it.
 
+`confirm` is a destructive action the daemon did not run. The hook speaks
+the `prompt` (or `Confirm: …?`) and stores the offer under the private
+runtime directory. It does not start the argv. The next utterance, within
+12 seconds, is the answer, and it is not a new command. `yes` (also yeah,
+yep, ok, okay, confirm, or "do it") runs that argv, and only when the reply
+is not also a no. `no` (also nope, cancel, or `dont`) drops it. Anything else
+is "I didn't understand that", and the argv is not started. A late answer
+is an ordinary utterance, and the stored argv is gone. "yes" and "no" are
+otherwise thrown away as silence, so this check happens before that filter.
+The phrase table's own close ("close this", "close it") still runs
+directly. It does not ask the daemon for a confirm.
+
+`clarify` speaks `Did you mean X or Y?`. The next utterance may be an
+option's label, `first` or `yes` for the first, or `second` for the second.
+A yes beside a no still selects the first option, which is the daemon's
+rule. A confirm does not treat that mix as a yes.
+A pick that names an argv is started, unless that argv is destructive, in
+which case it becomes a confirm and is not started. A pick that names only
+a graph `target` is sent back to the daemon with `pending` (`kind` and
+`options`) echoed from the question. The hook does not walk the graph. If
+that reply is not an `act`, nothing is started.
+
+`not_understood`, and a handoff whose reason is `didnt_understand`, are
+spoken and do not reach the planner. The prompt is used when it is a
+sentence, and otherwise the line is "I didn't understand that". A
+`cancelled` handoff is spoken as "Cancelled" and does not run. A
+disposition the hook does not know is the same stop: nothing is started,
+and "I didn't understand that" is spoken. The follow-up is offered to the
+daemon first, so its yes/no list stays the source of truth when it is up.
+If it is down, or the line is not one of these decisions, the hook applies
+the same rules locally. A local yes honours `"table": "navigator"` from
+the stored confirm. The daemon's own yes returns `act` with no table, so
+that path goes through `vet()`. A follow-up is not written to the learned
+cache.
+
 A navigator act is not written to the learned cache unless `navigator.learn`
 is true. The daemon answers the same phrase the same way, so the cache
 would only duplicate it, and a command that failed must not be replayed as

@@ -15,9 +15,10 @@
 # an allowlist before running it. When the navigator is enabled it is asked
 # after the table misses (and after a complaint or an Omarchy question), and
 # again when a phrase-table hyprctl dispatch exits non-zero. A handoff is what
-# reaches the planner. A dispatch the navigator does not take ends as
-# "That didn't work". "ask claude to ..." still opens a full agent session
-# for work that needs one.
+# reaches the planner. A confirm or a clarify does not run: the next utterance
+# answers it, and only a clear yes runs a confirm. A dispatch the navigator
+# does not take ends as "That didn't work". "ask claude to ..." still opens a
+# full agent session for work that needs one.
 
 set -uo pipefail
 
@@ -447,6 +448,29 @@ dispatch() {
     return
   fi
 
+  # Checked against the raw sentence, before normalization strips a leading
+  # misheard name: telling it to stop must work whichever side the name falls
+  # on, and must never be mistaken for the "stop" that cancels a recording.
+  # Ahead of a pending confirm, so "stop listening" still sleeps the listener
+  # instead of being read as the answer to that question.
+  local spoken
+  spoken=$(echo "$raw" | tr '[:upper:]' '[:lower:]' | sed -E 's/[.,!?]//g')
+  local stop_re="(stop|sleep|quiet|shut ?up).*(${NAME_RE}|listening)|(${NAME_RE}).*(stop|sleep|be quiet)|^(go to sleep|stop listening|stand down)\$"
+  if [[ $spoken =~ $stop_re ]]; then
+    systemctl --user stop omarchy-voice-wake 2>/dev/null
+    notify "$AGENT_NAME is asleep" "SUPER+ALT+Z to wake, or hold F10" 󰍭 6000
+    return
+  fi
+
+  # A confirm or a clarify is waiting on this utterance. "yes" and "no" are
+  # otherwise thrown away as silence below, and the argv from that reply must
+  # not run until this turn answers it. The helper speaks the result and
+  # returns; this utterance is the answer, not a new command.
+  if [[ -f $NAVIGATOR_PY ]] && python3 "$NAVIGATOR_PY" pending; then
+    python3 "$NAVIGATOR_PY" handle -- "$raw" "$t" || true
+    return
+  fi
+
   # Whisper hallucinates stock phrases when handed near-silence - the sign-off at
   # the end of a subtitled video is well represented in its training data, and it
   # reaches for that when there is nothing to transcribe. "Thank you. I'll see
@@ -456,18 +480,6 @@ dispatch() {
   noise_re+='|(thanks for watching|thank you for watching|see you in next video|see you next time|please subscribe|subscribe to)'
   if [[ $t =~ $noise_re ]]; then
     notify "Nothing heard" "That sounded like silence" 󰍭
-    return
-  fi
-
-  # Checked against the raw sentence, before normalization strips a leading
-  # misheard name: telling it to stop must work whichever side the name falls
-  # on, and must never be mistaken for the "stop" that cancels a recording.
-  local spoken
-  spoken=$(echo "$raw" | tr '[:upper:]' '[:lower:]' | sed -E 's/[.,!?]//g')
-  local stop_re="(stop|sleep|quiet|shut ?up).*(${NAME_RE}|listening)|(${NAME_RE}).*(stop|sleep|be quiet)|^(go to sleep|stop listening|stand down)\$"
-  if [[ $spoken =~ $stop_re ]]; then
-    systemctl --user stop omarchy-voice-wake 2>/dev/null
-    notify "$AGENT_NAME is asleep" "SUPER+ALT+Z to wake, or hold F10" 󰍭 6000
     return
   fi
 

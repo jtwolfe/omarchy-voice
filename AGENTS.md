@@ -100,10 +100,14 @@ one covers *changing* a binding and never tells an agent to read the live ones.
   is not asked again. The request is the transcript plus the focused
   window (`class`, `initialClass`, `title`) when `hyprctl` has one, over
   the Unix socket. An argv still goes through `vet()` unless the reply's
-  table is `navigator`. `target_not_focused` and `too_many_presses` are
-  spoken and do not reach the planner. A non-zero exit is a failure and
-  is not learned. Learning navigator acts is off unless `navigator.learn`
-  is set.
+  table is `navigator`. `confirm` is spoken and not started; only a clear
+  yes on the next utterance runs it, and a no drops it. `clarify` is spoken
+  and the next utterance picks. `not_understood`, a `didnt_understand`
+  handoff, and any unknown disposition are spoken as "I didn't understand
+  that" and do not reach the planner. `target_not_focused` and
+  `too_many_presses` are spoken and do not reach the planner. A non-zero
+  exit is a failure and is not learned. Learning navigator acts is off
+  unless `navigator.learn` is set, and a follow-up answer is never learned.
 
 ## Before you claim something works
 
