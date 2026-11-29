@@ -10,10 +10,12 @@
 #   omarchy-voice-command text "zoom in"   # dispatch a typed phrase, for testing
 #   omarchy-voice-command file speech.wav  # transcribe a WAV and dispatch it
 #
-# Anything the table does not cover goes to omarchy-voice-plan, which asks a
-# model which tool to use and with which arguments, and vets the answer against
-# an allowlist before running it. "ask claude to ..." still opens a full agent
-# session for work that needs one.
+# When omarchy-voice-navigator is on PATH and its socket is present, it is
+# the only decider: this speaks `say` and does not run the action. On
+# handoff it stops, and does not call the planner. If the navigator is
+# missing or the ask fails, the phrase table is unchanged. Anything the
+# table does not cover goes to omarchy-voice-plan. "ask claude to ..."
+# still opens a full agent session for work that needs one.
 
 set -uo pipefail
 
@@ -356,6 +358,42 @@ unrecognized() {
   fi
 }
 
+# docs/ASK.md in omarchy-voice-navigator. Stdout is one JSON line. Progress
+# stays on stderr. This speaks `say` and never runs the action.
+navigator_ready() {
+  command -v omarchy-voice-navigator >/dev/null 2>&1 || return 1
+  [[ -n ${XDG_RUNTIME_DIR:-} && -S $XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock ]]
+}
+
+ask_navigator() {
+  local text=$1 out disposition say
+  out=$(timeout 60 omarchy-voice-navigator ask "$text" | python3 -c '
+import json, sys
+lines = [line for line in sys.stdin.read().splitlines() if line.strip()]
+if not lines:
+    raise SystemExit(1)
+try:
+    data = json.loads(lines[-1])
+except json.JSONDecodeError:
+    raise SystemExit(1)
+disposition = data.get("disposition") if isinstance(data, dict) else None
+if disposition not in ("act", "confirm", "clarify", "handoff"):
+    raise SystemExit(1)
+say = data.get("say") if isinstance(data.get("say"), str) else ""
+sys.stdout.write(disposition + "\n" + say)
+') || return 1
+  disposition=${out%%$'\n'*}
+  say=${out#*$'\n'}
+  # act already ran there. confirm and clarify are remembered for 12s.
+  # handoff stops here, so the planner is not called.
+  case $disposition in
+    act|confirm|clarify|handoff) ;;
+    *) return 1 ;;
+  esac
+  [[ -n $say ]] && omarchy-voice-say "$say" >/dev/null 2>&1 || true
+  return 0
+}
+
 dispatch() {
   local raw=$1 t
   t=$(strip_wake_debris "$(normalize "$raw")")
@@ -376,9 +414,11 @@ dispatch() {
   # it should not reach the planner and cost a model call to be told so.
   local noise_re='^(thank you|thanks|you|bye|bye bye|goodbye|oh|hmm|uh|um|mm|ah|yeah|yep|yes|no|nope|okay|ok|so|well|right|all right|alright)$'
   noise_re+='|(thanks for watching|thank you for watching|see you in next video|see you next time|please subscribe|subscribe to)'
+  # Held until after the navigator. "yes" is on this list, and it is also
+  # the reply to a confirm. While the navigator is up, that reply is asked.
+  local quiet=0
   if [[ $t =~ $noise_re ]]; then
-    notify "Nothing heard" "That sounded like silence" 󰍭
-    return
+    quiet=1
   fi
 
   # Checked against the raw sentence, before normalization strips a leading
@@ -390,6 +430,16 @@ dispatch() {
   if [[ $spoken =~ $stop_re ]]; then
     systemctl --user stop omarchy-voice-wake 2>/dev/null
     notify "$AGENT_NAME is asleep" "SUPER+ALT+Z to wake, or hold F10" 󰍭 6000
+    return
+  fi
+
+  # After the stop and silence checks. The navigator decides, speaks, and
+  # (on act) has already run the action. A failure leaves the table below.
+  if navigator_ready && ask_navigator "$t"; then
+    return
+  fi
+  if [[ $quiet -eq 1 ]]; then
+    notify "Nothing heard" "That sounded like silence" 󰍭
     return
   fi
 
