@@ -5,7 +5,8 @@ Run: python3 -m unittest discover -s tests
 `hyprctl dispatch hl.dsp.no_op()` exiting 0 selects Lua. A working
 `hyprctl version -j` keeps the classic argv. A `.lua` file in the Hypr
 config directory is a signal, not a selector. On Lua the phrase table
-sends one `hl.dsp` expression. A non-zero exit is "That didn't work",
+sends one `hl.dsp` expression. Closing the window is a confirm: the argv
+is stored and a clear yes runs it. A non-zero exit is "That didn't work",
 not a check mark, and the planner is not asked to try a different command.
 """
 
@@ -365,7 +366,6 @@ class PhraseTable(unittest.TestCase):
         for phrase, tail, title in (
             ("go to workspace 2", ["dispatch", "workspace", "2"], "Workspace 2"),
             ("open workspace 2", ["dispatch", "workspace", "2"], "Workspace 2"),
-            ("close this", ["dispatch", "killactive"], "Closed window"),
             ("make it fullscreen", ["dispatch", "fullscreen"], "Fullscreen"),
         ):
             self.records.joinpath("hyprctl").write_text("")
@@ -389,7 +389,6 @@ class PhraseTable(unittest.TestCase):
         phrases = (
             ("go to workspace 2", ["dispatch", FOCUS], "Workspace 2"),
             ("go to workspace two", ["dispatch", FOCUS], "Workspace 2"),
-            ("close this", ["dispatch", CLOSE], "Closed window"),
             ("make it fullscreen", ["dispatch", FULLSCREEN], "Fullscreen"),
         )
         for phrase, tail, title in phrases:
@@ -460,13 +459,52 @@ class PhraseTable(unittest.TestCase):
     def test_a_navigator_handoff_still_ends_as_a_failure(self):
         self.install_hyprctl(noop=1, fail=True)
         self.listen(line({"v": 1, "disposition": "handoff", "reason": "abstain", "trace": []}))
-        out = self.say("close this", OMARCHY_VOICE_NAVIGATOR="1")
+        out = self.say("go to workspace 2", OMARCHY_VOICE_NAVIGATOR="1")
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("That didn't work", self.record("omarchy-notification-send"))
-        self.assertNotIn("Closed window", self.record("omarchy-notification-send"))
+        self.assertNotIn("Workspace 2", self.record("omarchy-notification-send"))
         self.assertIn("That didn't work.", self.record("omarchy-voice-say"))
         self.assertFalse(self.called("omarchy-voice-plan"))
         self.assertEqual(len(self.daemon.requests), 1)
+
+    def test_close_waits_for_a_yes_on_both_dialects(self):
+        pending = self.runtime / "omarchy-voice" / "navigator-pending.json"
+        for noop, token, phrase in (
+            (1, "killactive", "close this"),
+            (0, CLOSE, "close it"),
+        ):
+            with self.subTest(dialect="lua" if noop == 0 else "classic", phrase=phrase):
+                self.install_hyprctl(noop=noop)
+                for name in ("hyprctl", "omarchy-notification-send", "omarchy-voice-say"):
+                    self.records.joinpath(name).unlink(missing_ok=True)
+                    (self.records / f"{name}.called").unlink(missing_ok=True)
+                pending.unlink(missing_ok=True)
+                out = self.say(phrase)
+                self.assertEqual(out.returncode, 0, out.stderr)
+                self.assertNotIn(token, self.hypr_lines())
+                self.assertIn("Confirm: Closed window?", self.record("omarchy-voice-say"))
+                stored = json.loads(pending.read_text())
+                self.assertEqual(stored["kind"], "confirm")
+                self.assertEqual(stored["action"], "killactive")
+                self.assertEqual(stored["options"][0]["action"], "killactive")
+                self.assertEqual(stored["options"][0]["argv"][-1], token)
+                self.records.joinpath("hyprctl").write_text("")
+                declined = self.say("no")
+                self.assertEqual(declined.returncode, 0, declined.stderr)
+                self.assertNotIn(token, self.hypr_lines())
+                self.assertFalse(pending.exists())
+                self.records.joinpath("hyprctl").write_text("")
+                self.say(phrase)
+                self.assertNotIn(token, self.hypr_lines())
+                self.records.joinpath("hyprctl").write_text("")
+                accepted = self.say("yes")
+                self.assertEqual(accepted.returncode, 0, accepted.stderr)
+                self.assertIn(token, self.hypr_lines())
+                self.assertFalse(pending.exists())
+                self.records.joinpath("hyprctl").write_text("")
+                replay = self.say("yes")
+                self.assertEqual(replay.returncode, 0, replay.stderr)
+                self.assertNotIn(token, self.hypr_lines())
 
     def test_volume_does_not_probe_hyprctl(self):
         self.install_hyprctl(noop=1, fail=True)

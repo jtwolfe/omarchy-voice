@@ -101,7 +101,14 @@ one covers *changing* a binding and never tells an agent to read the live ones.
   window (`class`, `initialClass`, `title`) when `hyprctl` has one, over
   the Unix socket. An argv still goes through `vet()` unless the reply's
   table is `navigator`. `confirm` is spoken and not started; only a clear
-  yes on the next utterance runs it, and a no drops it. `clarify` is spoken
+  yes on the next utterance runs it, and a no drops it. The phrase table's
+  own close is that same confirm: the action is `killactive`, and on Lua
+  the argv is `hl.dsp.window.close()`. A local answer uses the fast wait.
+  Silence past it, or a progress line (`event: progress`, `reason: outside`),
+  is an outside-model handoff: speak that line's prompt and wait up to its
+  `timeout_ms`, capped by `outside_timeout_secs` (default 30, well above 12). A
+  clarify pick that names only a graph target is sent back with `pending`
+  so the daemon can walk it. `clarify` is spoken
   and the next utterance picks. `not_understood`, a `didnt_understand`
   handoff, and any unknown disposition are spoken as "I didn't understand
   that" and do not reach the planner. `target_not_focused` and

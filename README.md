@@ -501,16 +501,32 @@ another command for a sentence the table already understood.
 "navigator": {
   "enabled": true,
   "timeout_secs": 2.5,
+  "outside_timeout_secs": 30,
   "learn": false
 }
 ```
 
 `OMARCHY_VOICE_NAVIGATOR=1` enables it for that process and overrides the
 file. `0`, `false`, `no`, or `off` turns it off again.
-`OMARCHY_VOICE_NAVIGATOR_TIMEOUT` is the wait in seconds and overrides
-`navigator.timeout_secs`. The default is 2.5. A non-positive or unreadable
-value stays at the default, and a larger one is capped at 30 so a bad value
-cannot stall the listener.
+`OMARCHY_VOICE_NAVIGATOR_TIMEOUT` is the fast wait in seconds and overrides
+`navigator.timeout_secs`. The default is 2.5. A local answer that arrives
+inside it is used immediately.
+`OMARCHY_VOICE_NAVIGATOR_OUTSIDE_TIMEOUT` overrides
+`navigator.outside_timeout_secs`. The default is 30, and it is never shorter
+than the fast wait. Before an outside-model call the daemon flushes one
+line and keeps the socket open:
+
+```json
+{"v":1,"event":"progress","reason":"outside","prompt":"One moment","expect_ms":12000,"timeout_ms":60000}
+```
+
+That line is not a decision. The hook speaks `prompt` and keeps reading
+until a line has `disposition`. The wait is the line's `timeout_ms`, capped
+by `outside_timeout_secs`. The cap is lower than the daemon's 60 seconds
+and well above the 12 seconds a handoff usually takes. A non-positive or
+unreadable value stays at the default, and a larger one is capped at 60.
+If no line arrives inside the fast wait, the hook says "One moment" and
+uses that same cap, so a late progress line is not required to keep waiting.
 
 The daemon listens on `$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock`.
 The request is one JSON line, version 1: `normalized`, optional `raw`, and
@@ -538,10 +554,10 @@ started without `vet()`. That table is not added to the allowlist.
 `abstain`, `low_confidence`, `unbound_slot`, `unsupported`, `timeout`, and
 `engine` go to the planner. A handoff whose reason is `vet`, or an argv
 `vet()` refuses, is declined in the notification and spoken, and is not
-given to the planner to try again. `target_not_focused` and
-`too_many_presses` stop the same way: "Netflix isn't in front" and "That's
-too far to skip". Those two already refused a focused-window key, so the
-planner is not asked to inject it.
+given to the planner to try again. `target_not_focused` is a focused-window key for the wrong app. The reply
+has no argv. It is spoken as "I didn't understand that" and nothing is
+started. `too_many_presses` stops the same way, spoken as "That's too far
+to skip". The planner is not asked to inject either key.
 
 `confirm` is a destructive action the daemon did not run. The hook speaks
 the `prompt` (or `Confirm: …?`) and stores the offer under the private
@@ -552,8 +568,15 @@ is not also a no. `no` (also nope, cancel, or `dont`) drops it. Anything else
 is "I didn't understand that", and the argv is not started. A late answer
 is an ordinary utterance, and the stored argv is gone. "yes" and "no" are
 otherwise thrown away as silence, so this check happens before that filter.
-The phrase table's own close ("close this", "close it") still runs
-directly. It does not ask the daemon for a confirm.
+`no` also includes `don't` and "do not". The phrase table's own close
+("close this", "close it", "close window", "close this window") is the same
+gate. The action is `killactive`, which on Lua is `hl.dsp.window.close()`.
+That question is answered locally: the daemon is not asked, because a
+`didnt_understand` from it would swallow the yes. A clear yes runs the
+stored argv. A Lua close in a daemon `act` is treated as destructive too,
+the same as `killactive` and `closewindow`, and so is an action id whose
+last segment is one of those. The classification is the action, then the
+argv. A follow-up that is already the yes is not asked a second time.
 
 `clarify` speaks `Did you mean X or Y?`. The next utterance may be an
 option's label, `first` or `yes` for the first, or `second` for the second.
@@ -562,8 +585,12 @@ rule. A confirm does not treat that mix as a yes.
 A pick that names an argv is started, unless that argv is destructive, in
 which case it becomes a confirm and is not started. A pick that names only
 a graph `target` is sent back to the daemon with `pending` (`kind` and
-`options`) echoed from the question. The hook does not walk the graph. If
-that reply is not an `act`, nothing is started.
+`options`) echoed from the question, including when that walk is the slow
+outside call. The hook does not walk the graph. Until the daemon answers,
+the pick is not "I didn't understand that". If the daemon is down or the
+outside wait expires, nothing is started. A handoff the daemon returns
+from that walk goes to the planner, except `didnt_understand`, which is
+spoken here.
 
 `not_understood`, and a handoff whose reason is `didnt_understand`, are
 spoken and do not reach the planner. The prompt is used when it is a

@@ -16,7 +16,8 @@
 # after the table misses (and after a complaint or an Omarchy question), and
 # again when a phrase-table hyprctl dispatch exits non-zero. A handoff is what
 # reaches the planner. A confirm or a clarify does not run: the next utterance
-# answers it, and only a clear yes runs a confirm. A dispatch the navigator
+# answers it, and only a clear yes runs a confirm. "close this" is one of
+# those confirms. A dispatch the navigator
 # does not take ends as "That didn't work". "ask claude to ..." still opens a
 # full agent session for work that needs one.
 
@@ -297,6 +298,18 @@ hypr_phrase() {
   return 0
 }
 
+# A destructive phrase-table action is classified by the verb, then asked.
+# The dialect argv is stored with the question and is not started here.
+# "close this" is killactive, which on Lua is hl.dsp.window.close().
+confirm_phrase() {
+  local title=$1 raw=$2 normalized=$3 verb=$4 arg=${5:-}
+  if [[ -n $arg ]]; then
+    python3 "$NAVIGATOR_PY" confirm-phrase -- "$title" "$raw" "$normalized" "$verb" "$arg" || true
+  else
+    python3 "$NAVIGATOR_PY" confirm-phrase -- "$title" "$raw" "$normalized" "$verb" || true
+  fi
+}
+
 # Anything that opens a window and then stays open must not be waited on. The
 # wake listener runs this script as a subprocess, so a terminal left in the
 # foreground here pins the whole chain - this script, and the listener above it -
@@ -574,7 +587,7 @@ dispatch() {
     "zoom out"|"make it smaller") ran "Zoomed to $(zoom_step -1)" "$raw"; return ;;
     "reset zoom"|"zoom reset"|"normal zoom") hyprctl eval "hl.config({ cursor = { zoom_factor = 1 } })" >/dev/null; ran "Zoom reset" "$raw"; return ;;
     screenshot|"take screenshot"|"take screen shot"|"capture screen") omarchy capture screenshot; ran "Screenshot" "$raw"; return ;;
-    "close window"|"close this"|"close it"|"close this window") hypr_phrase "Closed window" "$raw" "$t" killactive; return ;;
+    "close window"|"close this"|"close it"|"close this window") confirm_phrase "Closed window" "$raw" "$t" killactive; return ;;
     fullscreen|"full screen"|"make it fullscreen"|"maximize") hypr_phrase "Fullscreen" "$raw" "$t" fullscreen; return ;;
     "bluetooth on"|"turn on bluetooth"|"enable bluetooth") omarchy bluetooth power on; ran "Bluetooth on" "$raw"; return ;;
     "bluetooth off"|"turn off bluetooth"|"disable bluetooth") omarchy bluetooth power off; ran "Bluetooth off" "$raw"; return ;;
