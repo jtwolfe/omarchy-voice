@@ -258,6 +258,13 @@ def _hyprctl(argv):
         return "hyprctl needs a command"
     if rest[0] in HYPRCTL_QUERIES and len(rest) == 1:
         return None
+    if rest[0] == "dispatch" and len(rest) == 2 and re.fullmatch(
+            r"hl\.dsp\.window\.close\(\s*(?:\{\s*window\s*=\s*\"[^\"\\]{1,200}\"\s*\})?\s*\)",
+            rest[1],
+    ):
+        # Lua killactive: the focused window, or one named window. A confirmed
+        # close is the only place the window form is built.
+        return None
     if rest[0] == "dispatch":
         if len(rest) < 2 or rest[1] not in HYPRCTL_DISPATCH:
             return f"hyprctl dispatch {rest[1] if len(rest) > 1 else ''} is not available to voice".replace("  ", " ")

@@ -13,9 +13,13 @@
 # Anything the table does not cover goes to omarchy-voice-plan, which asks a
 # model which tool to use and with which arguments, and vets the answer against
 # an allowlist before running it. When the navigator is enabled it is asked
-# after the table (and after a complaint or an Omarchy question) and a handoff
-# is what reaches the planner. "ask claude to ..." still opens a full agent
-# session for work that needs one.
+# after the table misses (and after a complaint or an Omarchy question), and
+# again when a phrase-table hyprctl dispatch exits non-zero. A handoff is what
+# reaches the planner. A confirm or a clarify does not run: the next utterance
+# answers it, and only a clear yes runs a confirm. "close this" is one of
+# those confirms. A dispatch the navigator
+# does not take ends as "That didn't work". "ask claude to ..." still opens a
+# full agent session for work that needs one.
 
 set -uo pipefail
 
@@ -32,6 +36,11 @@ CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/voice-wake.json"
 # can pin without a microphone. See lib/omarchy_voice_transcribe.py.
 TRANSCRIBE="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../lib/omarchy_voice_transcribe.py"
 NAVIGATOR_PY="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../lib/omarchy_voice_navigator.py"
+# Classic `hyprctl dispatch workspace 2` is a Lua syntax error on Hyprland 0.56
+# when the config is Lua. The dialect and the translated argv live in one
+# module, probed once per utterance. See lib/omarchy_voice_hypr.py.
+HYPR_PY="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../lib/omarchy_voice_hypr.py"
+HYPR_DIALECT=""
 
 # The assistant's name is read from the config, never written down here.
 #
@@ -249,6 +258,58 @@ zoom_step() {
 
 ran() { notify "$1" "“$2”" 󰄬; }
 
+# Lua when `hyprctl dispatch hl.dsp.no_op()` exits 0, otherwise classic.
+# Cached for this process: one utterance probes once.
+hypr_dialect() {
+  if [[ -z ${HYPR_DIALECT:-} ]]; then
+    HYPR_DIALECT=$(python3 "$HYPR_PY" dialect 2>/dev/null) || HYPR_DIALECT=classic
+    [[ $HYPR_DIALECT == lua || $HYPR_DIALECT == classic ]] || HYPR_DIALECT=classic
+  fi
+  printf '%s' "$HYPR_DIALECT"
+}
+
+# Run one phrase-table hyprctl dispatch in this machine's dialect.
+#
+# Exit 0 is the check mark. A non-zero exit is not announced as success. When
+# the navigator is enabled the same sentence is offered to it; if it does not
+# take the utterance, the notification and the spoken line are "That didn't
+# work". The planner is not asked. The table already understood the request.
+hypr_phrase() {
+  local title=$1 raw=$2 normalized=$3 verb=$4 arg=${5:-} dialect rc=0
+  dialect=$(hypr_dialect)
+  if [[ -n $arg ]]; then
+    python3 "$HYPR_PY" run --dialect "$dialect" -- "$verb" "$arg" || rc=$?
+  else
+    python3 "$HYPR_PY" run --dialect "$dialect" -- "$verb" || rc=$?
+  fi
+  if [[ $rc -eq 0 ]]; then
+    ran "$title" "$raw"
+    return 0
+  fi
+  if [[ -f $NAVIGATOR_PY ]] && python3 "$NAVIGATOR_PY" enabled; then
+    if python3 "$NAVIGATOR_PY" handle -- "$raw" "$normalized"; then
+      return 0
+    fi
+  fi
+  notify "That didn't work" "“$raw”" 󰀦 6000
+  if command -v omarchy-voice-say >/dev/null 2>&1; then
+    omarchy-voice-say "That didn't work." >/dev/null 2>&1 || true
+  fi
+  return 0
+}
+
+# A destructive phrase-table action is classified by the verb, then asked.
+# The dialect argv is stored with the question and is not started here.
+# "close this" is killactive, which on Lua is hl.dsp.window.close().
+confirm_phrase() {
+  local title=$1 raw=$2 normalized=$3 verb=$4 arg=${5:-}
+  if [[ -n $arg ]]; then
+    python3 "$NAVIGATOR_PY" confirm-phrase -- "$title" "$raw" "$normalized" "$verb" "$arg" || true
+  else
+    python3 "$NAVIGATOR_PY" confirm-phrase -- "$title" "$raw" "$normalized" "$verb" || true
+  fi
+}
+
 # Anything that opens a window and then stays open must not be waited on. The
 # wake listener runs this script as a subprocess, so a terminal left in the
 # foreground here pins the whole chain - this script, and the listener above it -
@@ -400,6 +461,29 @@ dispatch() {
     return
   fi
 
+  # Checked against the raw sentence, before normalization strips a leading
+  # misheard name: telling it to stop must work whichever side the name falls
+  # on, and must never be mistaken for the "stop" that cancels a recording.
+  # Ahead of a pending confirm, so "stop listening" still sleeps the listener
+  # instead of being read as the answer to that question.
+  local spoken
+  spoken=$(echo "$raw" | tr '[:upper:]' '[:lower:]' | sed -E 's/[.,!?]//g')
+  local stop_re="(stop|sleep|quiet|shut ?up).*(${NAME_RE}|listening)|(${NAME_RE}).*(stop|sleep|be quiet)|^(go to sleep|stop listening|stand down)\$"
+  if [[ $spoken =~ $stop_re ]]; then
+    systemctl --user stop omarchy-voice-wake 2>/dev/null
+    notify "$AGENT_NAME is asleep" "SUPER+ALT+Z to wake, or hold F10" 󰍭 6000
+    return
+  fi
+
+  # A confirm or a clarify is waiting on this utterance. "yes" and "no" are
+  # otherwise thrown away as silence below, and the argv from that reply must
+  # not run until this turn answers it. The helper speaks the result and
+  # returns; this utterance is the answer, not a new command.
+  if [[ -f $NAVIGATOR_PY ]] && python3 "$NAVIGATOR_PY" pending; then
+    python3 "$NAVIGATOR_PY" handle -- "$raw" "$t" || true
+    return
+  fi
+
   # Whisper hallucinates stock phrases when handed near-silence - the sign-off at
   # the end of a subtitled video is well represented in its training data, and it
   # reaches for that when there is nothing to transcribe. "Thank you. I'll see
@@ -409,18 +493,6 @@ dispatch() {
   noise_re+='|(thanks for watching|thank you for watching|see you in next video|see you next time|please subscribe|subscribe to)'
   if [[ $t =~ $noise_re ]]; then
     notify "Nothing heard" "That sounded like silence" 󰍭
-    return
-  fi
-
-  # Checked against the raw sentence, before normalization strips a leading
-  # misheard name: telling it to stop must work whichever side the name falls
-  # on, and must never be mistaken for the "stop" that cancels a recording.
-  local spoken
-  spoken=$(echo "$raw" | tr '[:upper:]' '[:lower:]' | sed -E 's/[.,!?]//g')
-  local stop_re="(stop|sleep|quiet|shut ?up).*(${NAME_RE}|listening)|(${NAME_RE}).*(stop|sleep|be quiet)|^(go to sleep|stop listening|stand down)\$"
-  if [[ $spoken =~ $stop_re ]]; then
-    systemctl --user stop omarchy-voice-wake 2>/dev/null
-    notify "$AGENT_NAME is asleep" "SUPER+ALT+Z to wake, or hold F10" 󰍭 6000
     return
   fi
 
@@ -497,7 +569,7 @@ dispatch() {
     if [[ $target =~ $ws_re ]]; then
       local ws
       ws=$(word_to_digit "${BASH_REMATCH[1]}")
-      if [[ $ws =~ ^[0-9]+$ ]]; then hyprctl dispatch workspace "$ws" >/dev/null; ran "Workspace $ws" "$raw"; return; fi
+      if [[ $ws =~ ^[0-9]+$ ]]; then hypr_phrase "Workspace $ws" "$raw" "$t" workspace "$ws"; return; fi
     fi
   fi
 
@@ -505,7 +577,7 @@ dispatch() {
   if [[ $t =~ $bare_ws_re ]]; then
     local ws
     ws=$(word_to_digit "${BASH_REMATCH[1]}")
-    if [[ $ws =~ ^[0-9]+$ ]]; then hyprctl dispatch workspace "$ws" >/dev/null; ran "Workspace $ws" "$raw"; return; fi
+    if [[ $ws =~ ^[0-9]+$ ]]; then hypr_phrase "Workspace $ws" "$raw" "$t" workspace "$ws"; return; fi
   fi
 
   case "$t" in
@@ -515,8 +587,8 @@ dispatch() {
     "zoom out"|"make it smaller") ran "Zoomed to $(zoom_step -1)" "$raw"; return ;;
     "reset zoom"|"zoom reset"|"normal zoom") hyprctl eval "hl.config({ cursor = { zoom_factor = 1 } })" >/dev/null; ran "Zoom reset" "$raw"; return ;;
     screenshot|"take screenshot"|"take screen shot"|"capture screen") omarchy capture screenshot; ran "Screenshot" "$raw"; return ;;
-    "close window"|"close this"|"close it"|"close this window") hyprctl dispatch killactive >/dev/null; ran "Closed window" "$raw"; return ;;
-    fullscreen|"full screen"|"make it fullscreen"|"maximize") hyprctl dispatch fullscreen >/dev/null; ran "Fullscreen" "$raw"; return ;;
+    "close window"|"close this"|"close it"|"close this window") confirm_phrase "Closed window" "$raw" "$t" killactive; return ;;
+    fullscreen|"full screen"|"make it fullscreen"|"maximize") hypr_phrase "Fullscreen" "$raw" "$t" fullscreen; return ;;
     "bluetooth on"|"turn on bluetooth"|"enable bluetooth") omarchy bluetooth power on; ran "Bluetooth on" "$raw"; return ;;
     "bluetooth off"|"turn off bluetooth"|"disable bluetooth") omarchy bluetooth power off; ran "Bluetooth off" "$raw"; return ;;
     "wake word off"|"stop listening") systemctl --user stop omarchy-voice-wake; ran "Wake word off" "$raw"; return ;;

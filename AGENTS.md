@@ -67,6 +67,7 @@ one covers *changing* a binding and never tells an agent to read the live ones.
     lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
     lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
+    lib/omarchy_voice_hypr.py      Hyprland dispatch dialect, classic or Lua
     lib/omarchy_voice_transcribe.py which engine transcribes, and how its stdout is read
     lib/omarchy_voice_rundir.py    the private runtime directory, established or refused (and .sh)
     tests/                         python3 -m unittest discover -s tests
@@ -92,14 +93,28 @@ one covers *changing* a binding and never tells an agent to read the live ones.
 - **Questions default to the manual.** A "how do I" question goes to
   `omarchy-voice-help` unless it is plainly about the world. The manual leads
   with the key to press, because on a desktop that is the answer.
-- **The navigator is optional and local.** It runs only after the phrase
-  table misses, and only when enabled. The request is the transcript plus
-  the focused window (`class`, `initialClass`, `title`) when `hyprctl` has
-  one, over the Unix socket. An argv still goes through `vet()` unless the
-  reply's table is `navigator`. `target_not_focused` and `too_many_presses`
-  are spoken and do not reach the planner. A non-zero exit is a failure and
-  is not learned. Learning navigator acts is off unless `navigator.learn`
-  is set.
+- **The navigator is optional and local.** It runs only when enabled. A
+  miss goes there after the phrase table, and so does a phrase-table
+  `hyprctl` dispatch that exits non-zero. If the navigator does not take
+  that failure, the utterance ends as "That didn't work" and the planner
+  is not asked again. The request is the transcript plus the focused
+  window (`class`, `initialClass`, `title`) when `hyprctl` has one, over
+  the Unix socket. An argv still goes through `vet()` unless the reply's
+  table is `navigator`. `confirm` is spoken and not started; only a clear
+  yes on the next utterance runs it, and a no drops it. The phrase table's
+  own close is that same confirm: the action is `killactive`, and on Lua
+  the argv is `hl.dsp.window.close()`. A local answer uses the fast wait.
+  Silence past it, or a progress line (`event: progress`, `reason: outside`),
+  is an outside-model handoff: speak that line's prompt and wait up to its
+  `timeout_ms`, capped by `outside_timeout_secs` (default 30, well above 12). A
+  clarify pick that names only a graph target is sent back with `pending`
+  so the daemon can walk it. `clarify` is spoken
+  and the next utterance picks. `not_understood`, a `didnt_understand`
+  handoff, and any unknown disposition are spoken as "I didn't understand
+  that" and do not reach the planner. `target_not_focused` and
+  `too_many_presses` are spoken and do not reach the planner. A non-zero
+  exit is a failure and is not learned. Learning navigator acts is off
+  unless `navigator.learn` is set, and a follow-up answer is never learned.
 
 ## Before you claim something works
 

@@ -481,20 +481,52 @@ After the phrase table misses, a complaint still goes to
 daemon before `omarchy-voice-plan`. This is off unless you turn it on, and
 an existing config that never mentions it stays off.
 
+The phrase table's own `hyprctl dispatch` follows the same dialect. On
+Hyprland 0.56 a Lua config rejects the classic spelling: `hyprctl dispatch
+workspace 2` exits non-zero with `')' expected near '2'`, and so does
+`killactive`. The table probes once per utterance. `hyprctl dispatch
+hl.dsp.no_op()` exiting 0 selects Lua. Otherwise a working `hyprctl version
+-j` keeps the classic argv, unchanged. A `*.lua` file directly in the Hypr
+config directory, and `configProvider` from `hyprctl systeminfo`, are
+signals only. A failed self-test stays classic. On Lua the table sends one
+`hl.dsp` expression: workspace 2 is `hl.dsp.focus({ workspace = "2" })`,
+and closing the focused window is `hl.dsp.window.close()`. A non-zero exit
+is not announced as success. The journal gets `phrase-table: failed:` with
+the argv and the status. When the navigator is enabled, that sentence is
+offered to it. If the navigator does not take it, the notification and the
+spoken line are "That didn't work", and the planner is not asked to invent
+another command for a sentence the table already understood.
+
 ```json
 "navigator": {
   "enabled": true,
   "timeout_secs": 2.5,
+  "outside_timeout_secs": 30,
   "learn": false
 }
 ```
 
 `OMARCHY_VOICE_NAVIGATOR=1` enables it for that process and overrides the
 file. `0`, `false`, `no`, or `off` turns it off again.
-`OMARCHY_VOICE_NAVIGATOR_TIMEOUT` is the wait in seconds and overrides
-`navigator.timeout_secs`. The default is 2.5. A non-positive or unreadable
-value stays at the default, and a larger one is capped at 30 so a bad value
-cannot stall the listener.
+`OMARCHY_VOICE_NAVIGATOR_TIMEOUT` is the fast wait in seconds and overrides
+`navigator.timeout_secs`. The default is 2.5. A local answer that arrives
+inside it is used immediately.
+`OMARCHY_VOICE_NAVIGATOR_OUTSIDE_TIMEOUT` overrides
+`navigator.outside_timeout_secs`. The default is 30, and it is never shorter
+than the fast wait. Before an outside-model call the daemon flushes one
+line and keeps the socket open:
+
+```json
+{"v":1,"event":"progress","reason":"outside","prompt":"One moment","expect_ms":12000,"timeout_ms":60000}
+```
+
+That line is not a decision. The hook speaks `prompt` and keeps reading
+until a line has `disposition`. The wait is the line's `timeout_ms`, capped
+by `outside_timeout_secs`. The cap is lower than the daemon's 60 seconds
+and well above the 12 seconds a handoff usually takes. A non-positive or
+unreadable value stays at the default, and a larger one is capped at 60.
+If no line arrives inside the fast wait, the hook says "One moment" and
+uses that same cap, so a late progress line is not required to keep waiting.
 
 The daemon listens on `$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock`.
 The request is one JSON line, version 1: `normalized`, optional `raw`, and
@@ -522,10 +554,56 @@ started without `vet()`. That table is not added to the allowlist.
 `abstain`, `low_confidence`, `unbound_slot`, `unsupported`, `timeout`, and
 `engine` go to the planner. A handoff whose reason is `vet`, or an argv
 `vet()` refuses, is declined in the notification and spoken, and is not
-given to the planner to try again. `target_not_focused` and
-`too_many_presses` stop the same way: "Netflix isn't in front" and "That's
-too far to skip". Those two already refused a focused-window key, so the
-planner is not asked to inject it.
+given to the planner to try again. `target_not_focused` is a focused-window key for the wrong app. The reply
+has no argv. It is spoken as "I didn't understand that" and nothing is
+started. `too_many_presses` stops the same way, spoken as "That's too far
+to skip". The planner is not asked to inject either key.
+
+`confirm` is a destructive action the daemon did not run. The hook speaks
+the `prompt` (or `Confirm: …?`) and stores the offer under the private
+runtime directory. It does not start the argv. The next utterance, within
+12 seconds, is the answer, and it is not a new command. `yes` (also yeah,
+yep, ok, okay, confirm, or "do it") runs that argv, and only when the reply
+is not also a no. `no` (also nope, cancel, or `dont`) drops it. Anything else
+is "I didn't understand that", and the argv is not started. A late answer
+is an ordinary utterance, and the stored argv is gone. "yes" and "no" are
+otherwise thrown away as silence, so this check happens before that filter.
+`no` also includes `don't` and "do not". The phrase table's own close
+("close this", "close it", "close window", "close this window") is the same
+gate. The action is `killactive`, which on Lua is `hl.dsp.window.close()`.
+That question is answered locally: the daemon is not asked, because a
+`didnt_understand` from it would swallow the yes. A clear yes runs the
+stored argv. A Lua close in a daemon `act` is treated as destructive too,
+the same as `killactive` and `closewindow`, and so is an action id whose
+last segment is one of those. The classification is the action, then the
+argv. A follow-up that is already the yes is not asked a second time.
+
+`clarify` speaks `Did you mean X or Y?`. The next utterance may be an
+option's label, `first` or `yes` for the first, or `second` for the second.
+A yes beside a no still selects the first option, which is the daemon's
+rule. A confirm does not treat that mix as a yes.
+A pick that names an argv is started, unless that argv is destructive, in
+which case it becomes a confirm and is not started. A pick that names only
+a graph `target` is sent back to the daemon with `pending` (`kind` and
+`options`) echoed from the question, including when that walk is the slow
+outside call. The hook does not walk the graph. Until the daemon answers,
+the pick is not "I didn't understand that". If the daemon is down or the
+outside wait expires, nothing is started. A handoff the daemon returns
+from that walk goes to the planner, except `didnt_understand`, which is
+spoken here.
+
+`not_understood`, and a handoff whose reason is `didnt_understand`, are
+spoken and do not reach the planner. The prompt is used when it is a
+sentence, and otherwise the line is "I didn't understand that". A
+`cancelled` handoff is spoken as "Cancelled" and does not run. A
+disposition the hook does not know is the same stop: nothing is started,
+and "I didn't understand that" is spoken. The follow-up is offered to the
+daemon first, so its yes/no list stays the source of truth when it is up.
+If it is down, or the line is not one of these decisions, the hook applies
+the same rules locally. A local yes honours `"table": "navigator"` from
+the stored confirm. The daemon's own yes returns `act` with no table, so
+that path goes through `vet()`. A follow-up is not written to the learned
+cache.
 
 A navigator act is not written to the learned cache unless `navigator.learn`
 is true. The daemon answers the same phrase the same way, so the cache
@@ -648,6 +726,7 @@ places - one is a room full of people, the other is a meeting.
     lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
     lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
+    lib/omarchy_voice_hypr.py      Hyprland dispatch dialect, classic or Lua
     lib/omarchy_voice_transcribe.py which engine transcribes, and how its stdout is read
     lib/omarchy_voice_rundir.py    the private runtime directory, established or refused
     lib/omarchy-voice-rundir.sh    the same, for the shell scripts
