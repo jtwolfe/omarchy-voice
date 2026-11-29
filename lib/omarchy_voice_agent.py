@@ -10,12 +10,13 @@ Two adapters know a documented one-shot:
 
   claude   the tool-free form (`--tools ""` and the flags around it). It is
            used only when the resolved agent is claude.
-  grok     the headless one-shot from the CLI docs (`--single`, `--no-plan`,
-           `--no-auto-update`). `--model` and `--effort` are added only when
-           a model or a reasoning effort is configured. This is not plan mode
-           and not the interactive TUI. The docs do not name a flag that
-           withholds every tool the way claude's `--tools ""` does, so this
-           row is the invocation, not a tool-free check.
+  grok     the headless one-shot (`--single`, `--no-plan`). `--model` and
+           `--effort` are added only when a model or a reasoning effort is
+           configured. `--no-auto-update` is added only when that install's
+           `--help` lists it. This is not plan mode and not the interactive
+           TUI. The docs do not name a flag that withholds every tool the way
+           claude's `--tools ""` does, so this row is the invocation, not a
+           tool-free check.
 
 Any other name that is not on the refused list is a generic one-shot: the
 prompt on stdin, the answer on stdout, the same empty runtime directory and
@@ -70,12 +71,13 @@ def grok_argv(prompt, model=None, reasoning=None):
     """The documented headless one-shot.
 
     From the CLI reference and the headless page: `--single` (`-p`) sends one
-    prompt, `--no-plan` turns plan mode off, and `--no-auto-update` is what
-    that page tells a script to pass with `-p`. `--model` (`-m`) and
-    `--effort` are appended only when the caller set them. `--always-approve`
-    is not used.
+    prompt and `--no-plan` turns plan mode off. Both are required. `--model`
+    (`-m`) and `--effort` are appended only when the caller set them.
+    `--no-auto-update` is not in this argv: some installed CLIs do not list
+    it, and `ask()` adds it only when `--help` does. `--always-approve` is
+    not used.
     """
-    argv = ["grok", "--no-auto-update", "--no-plan", "--single", prompt]
+    argv = ["grok", "--no-plan", "--single", prompt]
     if model:
         argv += ["--model", model]
     if reasoning:
@@ -100,7 +102,7 @@ ADAPTERS = {
     "grok": {
         "argv": grok_argv,
         "binary": "grok",
-        "required_flags": ("--single", "--no-plan", "--no-auto-update"),
+        "required_flags": ("--single", "--no-plan"),
         "optional_flags": {"model": "--model", "reasoning": "--effort"},
         "envelope": "text",
         "stdin": "closed",
@@ -289,6 +291,10 @@ def ask(prompt, model=None, timeout=60, reasoning=None, environ=None, config=Non
             return None, (f"{name} is installed but does not offer "
                           + ", ".join(missing) + "; not asking")
         argv = spec["argv"](prompt, model or None, reasoning or None)
+        # Documented for scripts, and absent from some installed --help
+        # texts. The safety-relevant flags stay required above.
+        if name == "grok" and "--no-auto-update" in help_text("grok"):
+            argv.insert(1, "--no-auto-update")
         feed = None
         envelope = spec["envelope"]
     else:
