@@ -121,26 +121,65 @@ Two more:
     sudo pacman -S jq
 
 and a coding agent, which the two fallback tiers and the Omarchy manual call.
-Whichever one Omarchy is set to use is the one that answers:
+The planner asks whichever agent is configured, in this order:
+`OMARCHY_VOICE_AGENT`, then `planner.agent` in `voice-wake.json`, then
+`omarchy-default-agent` (or the first line of
+`~/.config/omarchy/defaults/agent` when that command is absent). It does not
+substitute a different vendor when that agent is missing.
 
-    omarchy default agent claude       # any other choice falls back to claude here
+Claude is asked with its tool-free flags when it is the agent that resolved.
+Grok is asked with the documented headless one-shot. Any other installed
+program that is not on the refused list is asked with the prompt on stdin
+and the answer on stdout, from an empty directory. pi, omp, openclaw, hermes,
+muse, crush, opencode, gemini, copilot, codex and cursor-agent stay refused:
+the planner logs the reason and says "I couldn't reach the assistant".
+Handing work off with "ask the agent to ..." is unchanged. That is a
+deliberate, interactive launch through `omarchy agent`.
 
-One of the agents Omarchy supports can answer a single question without a
-terminal *and without its tools*, and is used directly: **claude**. The agent
-is only ever asked for words; see [The agent has no hands](#the-agent-has-no-hands).
-The other twelve cannot be the engine here - pi, omp, openclaw, hermes and
-muse have no one-shot mode; codex, cursor-agent and grok keep file reads in
-their most restricted modes; crush has no restricted mode; copilot could not
-be shown to lose the network; gemini's deny-all policy could not be checked;
-opencode merges per-agent tool permissions from your own config over any
-catch-all - so with any of those as your default the planner and the manual
-use `claude` when it is installed, and say so. Handing work off with "ask the
-agent to ..." works with all thirteen either way, because that is a
-deliberate, interactive launch through `omarchy agent`, which Omarchy maps
-itself.
+`OMARCHY_VOICE_AGENT` overrides the choice for one run.
 
-`OMARCHY_VOICE_AGENT=opencode` overrides the choice for one run, which is the
-quickest way to try another one.
+### Grok 4.6 at low reasoning
+
+The source does not name a vendor or a model. To ask Grok at low reasoning,
+set the model id and the effort. The model id is whatever `grok models`
+lists for 4.6 on that machine; this repo does not pick one. On LuxTactus
+that value is set in the machine's own `voice-wake.json` once the id is
+confirmed.
+
+```json
+"planner": {
+  "model": "<id from grok models>",
+  "reasoning": "low"
+}
+```
+
+The same two settings as environment variables, which win over the file
+when they are non-empty:
+
+    OMARCHY_VOICE_MODEL=<id from grok models>
+    OMARCHY_VOICE_REASONING=low
+
+`planner.agent` (or `OMARCHY_VOICE_AGENT=grok`) selects Grok when it is not
+already the Omarchy default. An empty `model` or `reasoning` omits that
+flag, and Grok then uses its own default. The CLI docs say an omitted
+reasoning effort is `high`, so low reasoning has to be set here.
+
+With both set, the argv is:
+
+    grok --no-auto-update --no-plan --single <prompt> --model <id> --effort low
+
+With neither set, it is:
+
+    grok --no-auto-update --no-plan --single <prompt>
+
+`--single` is the headless one-shot (`-p`). `--no-plan` turns plan mode off.
+`--no-auto-update` is what the headless docs tell a script to pass with
+`-p`. `--model` and `--effort` are the CLI reference names for the model and
+the reasoning effort. Those spellings are checked against the installed
+`grok --help` before the process is started; a CLI that does not list one
+of them is not asked. `--always-approve` is not passed. The prompt is the
+`--single` argument and stdin is closed. The process runs in an empty
+runtime directory with a timeout.
 
 The phrase table works with no agent at all; anything it does not recognise
 will not.
@@ -723,7 +762,7 @@ places - one is a room full of people, the other is a meeting.
     bin/omarchy-voice-wake-check   post-boot health check
     bin/omarchy-voice-wake-toggle  start/stop, for a keybinding
     lib/omarchy_voice_ui.py        the animated progress notification, shared
-    lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
+    lib/omarchy_voice_agent.py     which coding agent answers, and how it is asked
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
     lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
     lib/omarchy_voice_hypr.py      Hyprland dispatch dialect, classic or Lua
@@ -849,15 +888,17 @@ titles of open windows, the elements on a web page, lines out of the journal.
 A model can be talked into things by text it is shown, and a coding agent
 with its tools available would be talked into *doing* them - reading a file,
 running a command, fetching a URL - inside the agent, before anything here
-sees the reply. So every agent is invoked in the form that withholds its
-tools, and runs from an empty runtime directory so it picks up no project
-instructions either. The reply is the only thing it can produce.
+sees the reply. Claude, when it is the agent that resolved, is invoked in the form that
+withholds its tools. Every agent runs from an empty runtime directory so it
+picks up no project instructions. The reply is still an argv array, and
+`vet()` is what decides whether it runs.
 
 | agent | how | leaves it able to | checked |
 |---|---|---|---|
 | claude | `--tools ""`, `--strict-mcp-config`, `--setting-sources ""` | nothing | asked to run `id` and to read a file: "NO TOOLS" to both |
+| grok | `--single`, `--no-plan`, `--no-auto-update`; `--model` and `--effort` only when set | the headless one-shot. The docs do not name a flag that withholds every tool | flag names from the CLI docs, then from the installed `grok --help` |
 
-Those flags were read out of the CLI's own documentation and confirmed by
+Those claude flags were read out of the CLI's own documentation and confirmed by
 asking claude to use a tool and watching it say it could not. `--setting-
 sources ""` matters as much as `--tools ""`: it is what stops a settings file
 of your own from putting a tool, a hook or an MCP server back.
@@ -866,15 +907,17 @@ Bash* - which is what the review of this project caught, and why the table
 exists. "Read-only" does not qualify: a sandbox that still reads files lets a
 forged title pull a private file into the model's context, and the reply is
 spoken and cached. So codex (read-only sandbox keeps reads and a shell),
-cursor-agent and grok (plan mode keeps reads), crush (no restricted mode),
+cursor-agent (plan mode keeps reads), crush (no restricted mode),
 copilot (with every tool it lists excluded and url access denied, it still
 fetched a web page when asked), gemini (its policy engine documents a
 deny-all rule, but it could not be checked here) and opencode (a catch-all
 deny holds at the wire, read off the requests it sent to a local stand-in
 endpoint, but per-agent permission rules from your own config merge over it)
-are not engines here. An
-agent joins the table when its tool-free form has been checked, and
-`tests/test_agent.py` keeps it that way.
+are refused. The planner does not switch to claude in their place. Grok's
+plan mode is the form that kept file reads; the row above is the headless
+`--single` one-shot with `--no-plan`, which is a different invocation.
+An agent joins the claude row when its tool-free form has been checked, and
+`tests/test_agent.py` keeps the flags in place.
 
 ### One boundary, by shape
 

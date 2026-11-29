@@ -2,8 +2,9 @@
 """Turn an arbitrary spoken sentence into actions on this machine.
 
 The phrase table in omarchy-voice-command handles the common commands with no
-model in the loop. This is what runs when nothing matched: it asks Claude which
-tool to use and with which arguments, then runs the result.
+model in the loop. This is what runs when nothing matched: it asks the
+configured coding agent which tool to use and with which arguments, then runs
+the result.
 
 Two rules make that safe enough to run unattended:
 
@@ -38,7 +39,6 @@ import omarchy_voice_agent as agent  # noqa: E402
 import omarchy_voice_vet as vetting  # noqa: E402
 from omarchy_voice_rundir import run_dir  # noqa: E402
 
-MODEL = os.environ.get("OMARCHY_VOICE_MODEL", "haiku")
 TIMEOUT = int(os.environ.get("OMARCHY_VOICE_TIMEOUT", "60"))
 
 CONFIG = pathlib.Path.home() / ".config/omarchy/voice-wake.json"
@@ -479,19 +479,28 @@ def ask_model(text, history=()):
         block = HISTORY_BLOCK.format(turns=turns)
     prompt = PROMPT.format(catalogue=CATALOGUE, windows=open_windows(),
                            history=block, text=text)
-    result, error = agent.ask(prompt, model=MODEL, timeout=TIMEOUT)
+    result, error = agent.ask(prompt, timeout=TIMEOUT)
     if error:
-        return None, error
+        return None, error, True
 
     # Fenced JSON is common even when asked for bare JSON.
     result = re.sub(r"^```(?:json)?|```$", "", result.strip(), flags=re.M).strip()
     match = re.search(r"\{.*\}", result, re.S)
     if not match:
-        return None, "the model did not return a plan"
+        return None, "the model did not return a plan", False
     try:
-        return json.loads(match.group(0)), None
+        return json.loads(match.group(0)), None, False
     except json.JSONDecodeError:
-        return None, "the model's plan was not valid JSON"
+        return None, "the model's plan was not valid JSON", False
+
+
+def give_up(error, text, *, dry, reached):
+    """Log the failure. Speak the fixed sentence only when the agent itself
+    could not be asked. A reply that is not a plan is a different failure."""
+    log("no plan: %s", error)
+    notify("Couldn't work that out", f"{error} — “{text}”", "󰀦")
+    if reached and not dry:
+        speak(agent.UNREACHABLE)
 
 
 def run(argv, capture=False):
@@ -663,10 +672,9 @@ def main():
 
     if not dry:
         notify("Working on it", f"“{text}”", "󰚩", 4000)
-    plan, error = ask_model(text, history)
+    plan, error, reached = ask_model(text, history)
     if plan is None:
-        log("no plan: %s", error)
-        notify("Couldn't work that out", f"{error} — “{text}”", "󰀦")
+        give_up(error, text, dry=dry, reached=reached)
         return
 
     kind = plan.get("kind")
