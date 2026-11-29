@@ -97,8 +97,9 @@ tool, no MCP server, no hook, no settings file, no project instructions.
 If the installed CLI's `--help` does not list every one of those flags,
 it is not asked at all - never asked in a looser form. When the resolved
 agent is `grok`, the invocation is the documented headless one-shot
-`grok --no-auto-update --no-plan --single <prompt>`, plus `--model` and
-`--effort` only when those are configured, from the same empty directory.
+`grok --no-plan --single <prompt>`, plus `--model` and `--effort` only
+when those are configured, and plus `--no-auto-update` only when that
+install's `--help` lists it, from the same empty directory.
 The CLI docs do not name a flag that withholds every grok tool, and none
 is invented here; `--always-approve` is not passed, and the reply still
 goes through `vet()`. Any other installed program that is not on the

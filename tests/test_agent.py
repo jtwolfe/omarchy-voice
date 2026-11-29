@@ -3,7 +3,8 @@
 Claude's tool-free flags were chosen against that CLI's documentation and
 confirmed by asking it to run a command and watching it say it could not.
 Grok's flags are the documented headless one-shot (`--single`, `--no-plan`,
-`--no-auto-update`, and `--model` / `--effort` only when set). These cases
+and `--model` / `--effort` only when set). `--no-auto-update` is passed only
+when that install's `--help` lists it. These cases
 keep a later edit from substituting a vendor, from inventing a model, or
 from handing the tools back.
 """
@@ -25,7 +26,7 @@ REQUIRED = {
     "claude": [("--tools", ""), ("--restricted",), ("--strict-mcp-config",),
                ("--setting-sources", ""), ("--permission-mode", "manual"),
                ("--max-turns", "1")],
-    "grok": [("--single",), ("--no-plan",), ("--no-auto-update",)],
+    "grok": [("--single",), ("--no-plan",)],
 }
 
 GROK_HELP = " ".join([
@@ -93,7 +94,7 @@ class ToolFree(unittest.TestCase):
     def test_grok_is_the_headless_one_shot(self):
         self.assertNotIn("grok", agent.UNSUPPORTED)
         argv = agent.grok_argv("hello")
-        self.assertEqual(argv, ["grok", "--no-auto-update", "--no-plan", "--single", "hello"])
+        self.assertEqual(argv, ["grok", "--no-plan", "--single", "hello"])
         self.assertNotIn("--always-approve", argv)
         self.assertNotIn("haiku", argv)
 
@@ -129,7 +130,7 @@ class Choice(unittest.TestCase):
         self.assertEqual((name, model, reasoning), ("grok", "from-file", "low"))
         argv = agent.grok_argv("hello", model, reasoning)
         self.assertEqual(argv, [
-            "grok", "--no-auto-update", "--no-plan", "--single", "hello",
+            "grok", "--no-plan", "--single", "hello",
             "--model", "from-file", "--effort", "low",
         ])
         self.assertNotIn("grok-4.6", argv)
@@ -237,8 +238,41 @@ class Choice(unittest.TestCase):
                 "hello", environ={}, config={"planner": {"reasoning": "low"}},
             )
         self.assertIsNone(text)
-        self.assertIn("--no-auto-update", error)
         self.assertIn("--effort", error)
+        self.assertNotIn("--no-auto-update", error)
+        agent._help.pop("grok", None)
+
+    def test_grok_omits_no_auto_update_when_help_lacks_it(self):
+        # The installed CLI on LuxTactus lists the one-shot, plan, model and
+        # effort flags, and does not list --no-auto-update.
+        captured = {}
+        agent._help["grok"] = " ".join([
+            "--single", "-p", "--no-plan", "--model", "-m", "--effort",
+            "xhigh", "high", "medium", "low",
+            "grok-4.7", "grok-4.6", "grok-4.5",
+        ])
+
+        def fake_run(argv, **kwargs):
+            captured["argv"] = list(argv)
+            captured["cwd"] = kwargs.get("cwd")
+            return Completed(stdout="ok")
+
+        with mock.patch.object(agent, "machine_default", return_value="grok"), \
+             mock.patch.object(agent.shutil, "which", return_value="/bin/grok"), \
+             mock.patch.object(agent, "workdir", return_value="/tmp/empty-agent"), \
+             mock.patch.object(agent.subprocess, "run", side_effect=fake_run):
+            text, error = agent.ask(
+                "the prompt",
+                environ={},
+                config={"planner": {"model": "grok-4.6", "reasoning": "low"}},
+            )
+        self.assertIsNone(error)
+        self.assertEqual(text, "ok")
+        self.assertEqual(captured["argv"], [
+            "grok", "--no-plan", "--single", "the prompt",
+            "--model", "grok-4.6", "--effort", "low",
+        ])
+        self.assertEqual(captured["cwd"], "/tmp/empty-agent")
         agent._help.pop("grok", None)
 
     def test_generic_one_shot_is_stdin_and_stdout(self):

@@ -166,20 +166,21 @@ reasoning effort is `high`, so low reasoning has to be set here.
 
 With both set, the argv is:
 
-    grok --no-auto-update --no-plan --single <prompt> --model <id> --effort low
+    grok --no-plan --single <prompt> --model <id> --effort low
 
-With neither set, it is:
+`--no-auto-update` is added in front of `--no-plan` only when that install's
+`grok --help` lists it. An install that does not advertise the flag is still
+asked. With neither a model nor an effort set, and without that flag, it is:
 
-    grok --no-auto-update --no-plan --single <prompt>
+    grok --no-plan --single <prompt>
 
 `--single` is the headless one-shot (`-p`). `--no-plan` turns plan mode off.
-`--no-auto-update` is what the headless docs tell a script to pass with
-`-p`. `--model` and `--effort` are the CLI reference names for the model and
-the reasoning effort. Those spellings are checked against the installed
-`grok --help` before the process is started; a CLI that does not list one
-of them is not asked. `--always-approve` is not passed. The prompt is the
-`--single` argument and stdin is closed. The process runs in an empty
-runtime directory with a timeout.
+Both are required: a CLI whose `--help` lacks either one is not asked.
+`--model` and `--effort` are the CLI reference names for the model and the
+reasoning effort, and they are required only when a value is set.
+`--always-approve` is not passed. The prompt is the `--single` argument and
+stdin is closed. The process runs in an empty runtime directory with a
+timeout.
 
 The phrase table works with no agent at all; anything it does not recognise
 will not.
@@ -896,7 +897,7 @@ picks up no project instructions. The reply is still an argv array, and
 | agent | how | leaves it able to | checked |
 |---|---|---|---|
 | claude | `--tools ""`, `--strict-mcp-config`, `--setting-sources ""` | nothing | asked to run `id` and to read a file: "NO TOOLS" to both |
-| grok | `--single`, `--no-plan`, `--no-auto-update`; `--model` and `--effort` only when set | the headless one-shot. The docs do not name a flag that withholds every tool | flag names from the CLI docs, then from the installed `grok --help` |
+| grok | `--single`, `--no-plan`; `--model` and `--effort` only when set; `--no-auto-update` only when `--help` lists it | the headless one-shot. The docs do not name a flag that withholds every tool | flag names from the CLI docs, then from the installed `grok --help` |
 
 Those claude flags were read out of the CLI's own documentation and confirmed by
 asking claude to use a tool and watching it say it could not. `--setting-
