@@ -18,6 +18,10 @@ wrong along the way:
                                                      a coding agent
 ```
 
+Transcription in that picture is voxtype, which runs whisper locally. It stays
+that way until `transcriber` in the config names something else; see
+[Choosing the transcriber](#choosing-the-transcriber).
+
 Three tiers, cheapest first:
 
 | tier | latency | when |
@@ -25,6 +29,9 @@ Three tiers, cheapest first:
 | phrase table | 0.07s | "open the browser", "workspace two" |
 | learned cache | ~4.5s | anything asked before, or a paraphrase of it |
 | model | ~13s | genuinely novel |
+
+An optional local navigator can sit in front of the learned cache and the
+model. It is off unless you enable it; see [Navigator](#navigator).
 
 Questions *about Omarchy* ("how do I change the theme", "why won't my webapp
 launch") take a fourth path: `omarchy-voice-help`, which answers from a
@@ -104,8 +111,10 @@ version of them.
 ### What it needs
 
 Omarchy, on Arch with Hyprland and PipeWire. Three pieces come with it already:
-`voxtype` for whisper transcription, `pw-record` / `pw-play` from PipeWire, and
-the `omarchy-*` commands the phrase table drives.
+`voxtype` for whisper transcription (the default engine; `superwhisper` is an
+optional alternative, see [Choosing the transcriber](#choosing-the-transcriber)),
+`pw-record` / `pw-play` from PipeWire, and the `omarchy-*` commands the phrase
+table drives.
 
 Two more:
 
@@ -390,6 +399,147 @@ margin is one quiet room away from misfiring.
 Those get stripped off the front of a command exactly as the name is; take them
 from your own journal once you have used it for a while.
 
+### Choosing the transcriber
+
+`transcriber` in `~/.config/omarchy/voice-wake.json` chooses what turns the
+recording into text. It is read on each utterance, so changing it does not
+need a restart of the listener.
+
+```json
+"transcriber": "voxtype"
+```
+
+| value | what runs |
+|---|---|
+| `voxtype` | `voxtype transcribe FILE`. This is the default when the key is absent, when the file will not parse, and when the value is not one of these three, so a typo does not switch engines. |
+| `superwhisper` | `superwhisper transcribe FILE`, with no `--insert`, then the words for that session from `read` / `status`. |
+| `auto` | voxtype if that command is on `PATH`, otherwise superwhisper. A machine that has both stays on voxtype. |
+
+To use superwhisper:
+
+```json
+"transcriber": "superwhisper"
+```
+
+On Omarchy that binary is `superwhisper` from the `superwhisper-bin` package.
+The model it uses is the one already selected in superwhisper; this project
+does not choose a model and does not pass any other flag.
+
+`transcribe FILE` does not print the transcript. On superwhisper-bin 1.3.1 it
+returns at once with `{"ok":true,"session_id":N}` and exit 0, or, while the
+worker is loading, exit 1 and `{"error":"Not ready: warming"}`. The words
+arrive on `superwhisper read`, which prints one JSON object for the latest
+dictation: `session_id` (an int), `text`, `raw`, `prepared`, `delivery`,
+`createdAt`, `warning`. `superwhisper status` prints `ready`, `phase`
+(`idle`, `recording`, and others), a top-level `session_id`, and `last` set
+to that same object.
+
+This waits up to 15 seconds. It polls `read` and `status` until
+`read.session_id` or `last.session_id` is the N from `transcribe`, and until
+`phase` is `idle` when status reports a phase. The words are `text`, or
+`raw` when `text` is blank. The acknowledgement is not a command. Neither is
+`last` from an earlier session: the envelope's `session_id` can already be N
+while `last` is still the previous dictation, and nested `text` / `id`
+fields (acoustic vocabulary, silence removal) are not the transcript.
+Warming is retried for a couple of seconds and then reported as
+"Superwhisper not ready". A wait that produces nothing for that session is
+"Superwhisper timed out". An `error` on that session is shown and not
+dispatched — including `audio must be mono 16kHz, at least 0.1 seconds`,
+which superwhisper reports after it has already said `ok`. `warning: null`
+is a successful dictation.
+
+The listener and push-to-talk already record mono 16 kHz. A file that is not
+that shape, or not 16-bit PCM, is resampled with ffmpeg first. Under a tenth
+of a second is refused before it is sent. voxtype is still read as its last
+line, including when that line is empty.
+
+`--insert` is not passed. That is the flag the CLI documents as pasting the
+result. Without it, a file transcription comes back `delivery: "none"` and
+does not type into the focused window. `inserted_text` is filled in even
+then, so that field is not a paste. `autoPasteEnabled` is the dictation
+setting (`false` copies to the clipboard only). `textCommit` is not in the
+1.3.1 skill. This project does not change either one, because that would
+change dictation.
+
+Superwhisper punctuates. "Hey Marvin, volume up." and "Hey, Marvin. Volume
+up." are stripped back to the command before the phrase table sees them, and
+a line break between those two sentences is too. The wake word on its own
+("Hey, Marvin.") is still not a command.
+
+A local superwhisper model keeps the audio on the machine. A cloud model
+sends the recording where superwhisper sends it. That is superwhisper's
+network, not this project's, and it is off unless you select that engine.
+
+`install.sh` and `omarchy-voice-wake-check` require whichever engine the
+config names. `auto` is satisfied by either command.
+
+### Navigator
+
+After the phrase table misses, a complaint still goes to
+`omarchy-voice-diagnose` and a question about Omarchy still goes to
+`omarchy-voice-help`. Anything left can be offered to a local navigator
+daemon before `omarchy-voice-plan`. This is off unless you turn it on, and
+an existing config that never mentions it stays off.
+
+```json
+"navigator": {
+  "enabled": true,
+  "timeout_secs": 2.5,
+  "learn": false
+}
+```
+
+`OMARCHY_VOICE_NAVIGATOR=1` enables it for that process and overrides the
+file. `0`, `false`, `no`, or `off` turns it off again.
+`OMARCHY_VOICE_NAVIGATOR_TIMEOUT` is the wait in seconds and overrides
+`navigator.timeout_secs`. The default is 2.5. A non-positive or unreadable
+value stays at the default, and a larger one is capped at 30 so a bad value
+cannot stall the listener.
+
+The daemon listens on `$XDG_RUNTIME_DIR/omarchy-voice-navigator/nav.sock`.
+The request is one JSON line, version 1: `normalized`, optional `raw`, and
+`active_window` when `hyprctl activewindow -j` answers. That object is
+`class`, `initialClass`, and `title`. If hyprctl is missing or does not
+answer, the field is left out and the daemon reads the focused window
+itself. The open-window list, player names, and durations are not sent, and
+there is no network call. If `XDG_RUNTIME_DIR` is unset, the socket is
+missing, the daemon does not answer in time, or the line is not a decision,
+the miss is written to the journal (`voice-nav:`) and the utterance
+continues to the planner. Nothing is announced for that miss.
+
+An `act` that names an argv is checked with `vet()` and then started in its
+own session, the way a planner step is, so a window cannot pin the
+listener. The hook waits up to 3 seconds for that command to exit. When it
+exits 0, or is still running after the wait, the notification is the
+phrase table's: the check mark, the daemon's `confirm` as the title, and
+the sentence you said. When it exits non-zero, the notification and the
+spoken line are "That didn't work", and the journal gets
+`voice-nav: failed:` with the argv, the status, and the first line of
+stderr (or of stdout, when stderr is empty). An `act` with
+`"table": "navigator"` was taken from the daemon's own table, so it is
+started without `vet()`. That table is not added to the allowlist.
+
+`abstain`, `low_confidence`, `unbound_slot`, `unsupported`, `timeout`, and
+`engine` go to the planner. A handoff whose reason is `vet`, or an argv
+`vet()` refuses, is declined in the notification and spoken, and is not
+given to the planner to try again. `target_not_focused` and
+`too_many_presses` stop the same way: "Netflix isn't in front" and "That's
+too far to skip". Those two already refused a focused-window key, so the
+planner is not asked to inject it.
+
+A navigator act is not written to the learned cache unless `navigator.learn`
+is true. The daemon answers the same phrase the same way, so the cache
+would only duplicate it, and a command that failed must not be replayed as
+a success. With `learn` on, a command that exited 0 is filed under the
+normalized phrase, with `confirm` as the short title. Replaying that entry
+still goes through `vet()`, including when the navigator is later turned
+off. A navigator-table argv that `vet()` would refuse stays in the file and
+does not run from the cache. A non-zero exit is never filed.
+
+The dispatcher reads the config on every utterance. Saving it is enough;
+the listener does not need a restart. The socket has to exist, which means
+the navigator daemon is running in this session.
+
 ### In the bar
 
 Enabled in [step 4](#4-the-bar-icon-optional). The icon says whether the wake
@@ -497,6 +647,8 @@ places - one is a room full of people, the other is a meeting.
     lib/omarchy_voice_ui.py        the animated progress notification, shared
     lib/omarchy_voice_agent.py     which coding agent answers, and how to ask it with no tools
     lib/omarchy_voice_vet.py       the one boundary a model-composed command must pass
+    lib/omarchy_voice_navigator.py optional local navigator, after the phrase table
+    lib/omarchy_voice_transcribe.py which engine transcribes, and how its stdout is read
     lib/omarchy_voice_rundir.py    the private runtime directory, established or refused
     lib/omarchy-voice-rundir.sh    the same, for the shell scripts
     tests/                         the boundary and the agent flags, as cases
@@ -787,6 +939,7 @@ not anything obtained from this project.
 | piper | MIT (its bundled espeak-ng is GPL-3.0) |
 | **en_GB-alan-medium voice** | **unclear — see below** |
 | PipeWire, jq, voxtype, Omarchy | MIT |
+| superwhisper (optional; not installed or redistributed by this project) | its own |
 | Quickshell (loads the bar widget) | LGPL-3.0-only |
 | coding agent CLIs | each vendor's own terms; run, never redistributed |
 
