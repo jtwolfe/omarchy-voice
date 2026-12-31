@@ -1,0 +1,212 @@
+[
+  {
+    "action_id": "display.hyprctl.dispatch.fullscreen",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "unclassified",
+    "taken": "window"
+  },
+  {
+    "action_id": "display.hyprctl.dispatch.fullscreen",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "display.wtype.k.f",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "display",
+    "taken": "display"
+  },
+  {
+    "action_id": "display.wtype.k.f",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.left",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "playback",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.left",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.m",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "playback",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.m",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.right",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "playback",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.right",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.space",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "playback",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.space",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audionext",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "unclassified",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audionext",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audioplay",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "playback",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audioplay",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audioprev",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "unclassified",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audioprev",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audiostop",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "playback",
+    "taken": "playback"
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audiostop",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "window.hyprctl.dispatch.killactive",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "window",
+    "taken": "window"
+  },
+  {
+    "action_id": "window.hyprctl.dispatch.killactive",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "playback.wtype.k.m",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.left",
+    "taken": false
+  },
+  {
+    "action_id": "playback.wtype.k.right",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.m",
+    "taken": false
+  },
+  {
+    "action_id": "playback.wtype.k.space",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.right",
+    "taken": false
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audionext",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.space",
+    "taken": false
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audioplay",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.xf86audionext",
+    "taken": false
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audioprev",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.xf86audioplay",
+    "taken": true
+  },
+  {
+    "action_id": "playback.wtype.k.xf86audiostop",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "playback.wtype.k.xf86audioprev",
+    "taken": false
+  },
+  {
+    "action_id": "window.hyprctl.dispatch.killactive",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "window.hyprctl.dispatch.focuswindow.classwindow",
+    "taken": false
+  }
+]

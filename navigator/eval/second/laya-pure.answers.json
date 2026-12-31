@@ -1,0 +1,23 @@
+[
+  {
+    "action_id": "window.hyprctl.dispatch.fullscreen",
+    "qtype": "choice",
+    "question": "Which category does `item` belong to?",
+    "label": "window",
+    "taken": "window"
+  },
+  {
+    "action_id": "window.hyprctl.dispatch.fullscreen",
+    "qtype": "score",
+    "question": "How often does `item` come up?",
+    "score": 0.0,
+    "taken": 0
+  },
+  {
+    "action_id": "window.hyprctl.dispatch.fullscreen",
+    "qtype": "noul",
+    "question": "Does `item` belong on the same branch as `previous`?",
+    "previous": "window.hyprctl.dispatch.focuswindow.classwindow",
+    "taken": false
+  }
+]

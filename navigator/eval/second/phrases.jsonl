@@ -1,0 +1,15 @@
+{"id": "firefox", "utterance": "open firefox", "gold_disposition": "act", "gold_argv": ["gtk-launch", "firefox.desktop"]}
+{"id": "kitty", "utterance": "launch the terminal", "gold_disposition": "act", "gold_argv": ["gtk-launch", "kitty.desktop"]}
+{"id": "vscode", "utterance": "open vscode", "gold_disposition": "act", "gold_argv": ["gtk-launch", "code.desktop"]}
+{"id": "gimp", "utterance": "start gimp", "gold_disposition": "act", "gold_argv": ["gtk-launch", "gimp.desktop"]}
+{"id": "steam", "utterance": "open steam", "gold_disposition": "act", "gold_argv": ["gtk-launch", "steam.desktop"]}
+{"id": "vlc", "utterance": "open vlc", "gold_disposition": "act", "gold_argv": ["gtk-launch", "vlc.desktop"]}
+{"id": "thunderbird", "utterance": "open thunderbird", "gold_disposition": "act", "gold_argv": ["gtk-launch", "thunderbird.desktop"]}
+{"id": "pause", "utterance": "pause", "gold_disposition": "act", "gold_argv": ["playerctl", "play-pause"]}
+{"id": "seek", "utterance": "skip 30 seconds", "gold_disposition": "act", "gold_argv": ["playerctl", "position", "30+"]}
+{"id": "volume", "utterance": "set volume to 40 percent", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "40%"]}
+{"id": "lock", "utterance": "lock the screen", "gold_disposition": "act", "gold_argv": ["loginctl", "lock-session"]}
+{"id": "workspace", "utterance": "go to workspace 2", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "2"]}
+{"id": "focus", "utterance": "focus left", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "l"]}
+{"id": "close", "utterance": "close this", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "fullscreen", "utterance": "make it fullscreen", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "fullscreen"]}

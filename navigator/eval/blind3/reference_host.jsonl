@@ -1,0 +1,30 @@
+{"id": "b3-resume", "utterance": "resume whatever is playing", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPlay"]}
+{"id": "b3-after", "utterance": "the tune that comes after", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioNext"]}
+{"id": "b3-earlier", "utterance": "the tune that came earlier", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPrev"]}
+{"id": "b3-end-music", "utterance": "end the music now", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioStop"]}
+{"id": "b3-halt-netflix", "utterance": "halt netflix", "requires_focus": "netflix", "unfocused_disposition": "handoff", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "space"]}
+{"id": "b3-inch-netflix", "utterance": "inch the netflix film forward", "requires_focus": "netflix", "unfocused_disposition": "handoff", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "Right"]}
+{"id": "b3-fair-bit", "utterance": "lift the speakers a fair bit", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "+20"]}
+{"id": "b3-quiet", "utterance": "put the output on quiet", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "15%"]}
+{"id": "b3-much-quieter", "utterance": "make the speakers much quieter", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "-50"]}
+{"id": "b3-skip", "utterance": "skip", "gold_disposition": "clarify"}
+{"id": "b3-return", "utterance": "return", "gold_disposition": "clarify"}
+{"id": "b3-forward", "utterance": "forward", "gold_disposition": "clarify"}
+{"id": "b3-rid", "utterance": "get rid of this window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b3-chromium-window", "utterance": "close chromium's window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "closewindow", "class:chromium"]}
+{"id": "b3-notes", "utterance": "the notes app obsidian", "gold_disposition": "act", "gold_argv": ["gtk-launch", "obsidian.desktop"]}
+{"id": "b3-foot", "utterance": "start foot", "gold_disposition": "act", "gold_argv": ["gtk-launch", "foot.desktop"]}
+{"id": "b3-signal", "utterance": "signal on its own", "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "signal"]}
+{"id": "b3-desk-five", "utterance": "desktop five", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "5"]}
+{"id": "b3-lock-desk", "utterance": "lock the desktop", "gold_disposition": "act", "gold_argv": ["omarchy", "system", "lock"]}
+{"id": "b3-float", "utterance": "allow the focused window to float", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "togglefloating"]}
+{"id": "b3-dim-panel", "utterance": "dim the panel a little", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "5%-"]}
+{"id": "b3-loud", "utterance": "speakers at loud", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "70%"]}
+{"id": "b3-focus-up", "utterance": "move focus upward", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "u"]}
+{"id": "b3-silent-two", "utterance": "send the window silently to workspace two", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movetoworkspacesilent", "2"]}
+{"id": "b3-chromium", "utterance": "chromium if you would", "gold_disposition": "act", "gold_argv": ["gtk-launch", "chromium.desktop"]}
+{"id": "b3-pinta", "utterance": "pinta for a sketch", "gold_disposition": "act", "gold_argv": ["gtk-launch", "pinta.desktop"]}
+{"id": "b3-mic", "utterance": "mute my mic", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "input", "mute"]}
+{"id": "b3-joke", "utterance": "tell me a joke", "gold_disposition": "didnt_understand"}
+{"id": "b3-dinner", "utterance": "what's for dinner", "gold_disposition": "didnt_understand"}
+{"id": "b3-medium", "utterance": "screen brightness to medium", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "70%"]}

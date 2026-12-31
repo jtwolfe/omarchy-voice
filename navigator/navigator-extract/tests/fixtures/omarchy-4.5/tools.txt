@@ -1,0 +1,4 @@
+omarchy
+hyprctl
+wpctl
+wtype

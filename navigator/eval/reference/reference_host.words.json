@@ -1,0 +1,128 @@
+[
+  {
+    "phrase": "a bit louder",
+    "action_id": "volume.omarchy.audio.output.volume.level.volume-nudge-up",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "crank it up",
+    "action_id": "volume.omarchy.audio.output.volume.raise",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "dim the screen",
+    "action_id": "display.brightnessctl.set.level.brightness-nudge-down",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "focus right",
+    "action_id": "window.hyprctl.dispatch.movefocus.r",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "go to workspace 5",
+    "action_id": "workspace.hyprctl.dispatch.workspace.5",
+    "kind": "number",
+    "provenance": "user"
+  },
+  {
+    "phrase": "localsend",
+    "action_id": "applications.gtklaunch.localsenddesktop",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "lock the screen",
+    "action_id": "session.omarchy.system.lock",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "make the screen brighter",
+    "action_id": "display.brightnessctl.set.level.brightness-nudge-up",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "move",
+    "action_id": "window.hyprctl.dispatch.movetoworkspace.workspace",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "move left",
+    "action_id": "window.hyprctl.dispatch.movewindow.l",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "pause netflix",
+    "action_id": "playback.wtype.k.space",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "send",
+    "action_id": "window.hyprctl.dispatch.movetoworkspacesilent.workspace",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "set volume to 30",
+    "action_id": "volume.omarchy.audio.output.volume.level.volume-absolute",
+    "kind": "number",
+    "provenance": "user"
+  },
+  {
+    "phrase": "skip forward 30 seconds",
+    "action_id": "playback.wtype.k.right",
+    "kind": "number",
+    "provenance": "user"
+  },
+  {
+    "phrase": "stop netflix",
+    "action_id": "playback.wtype.k.space",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "stop the show for a sec",
+    "action_id": "playback.wtype.k.space",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "take me to the fifth workspace",
+    "action_id": "workspace.hyprctl.dispatch.workspace.5",
+    "kind": "number",
+    "provenance": "user"
+  },
+  {
+    "phrase": "turn it down a bit",
+    "action_id": "volume.omarchy.audio.output.volume.level.volume-nudge-down",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "volume up",
+    "action_id": "volume.omarchy.audio.output.volume.raise",
+    "kind": "trigger",
+    "provenance": "user"
+  },
+  {
+    "phrase": "workspace",
+    "action_id": "window.hyprctl.dispatch.movetoworkspace.workspace",
+    "kind": "number",
+    "provenance": "generated"
+  },
+  {
+    "phrase": "workspace",
+    "action_id": "window.hyprctl.dispatch.movetoworkspacesilent.workspace",
+    "kind": "number",
+    "provenance": "generated"
+  }
+]

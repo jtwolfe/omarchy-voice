@@ -1,0 +1,19 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Path
+Target = usr/share/applications/*
+
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = hyprland
+Target = omarchy
+
+[Action]
+Description = Rebuild the omarchy voice navigator graph
+When = PostTransaction
+Exec = /usr/local/lib/omarchy-voice-navigator/rebuild-hook

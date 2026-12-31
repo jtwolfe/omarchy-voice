@@ -1,0 +1,16 @@
+{
+  "rules_sha256": "6b836d0466096526a051990990e68a8ea0cabe320df30af25b53a80e66533a8c",
+  "inventory_sha256": "a20509b60fcdadfd21d2ae9c12a4699c921a208c0202363fe626772702bce895",
+  "checkpoint": "english",
+  "tree_edit_algorithm": "selkow",
+  "leaf_placement_agreement": 0.9882352941176471,
+  "tree_edit_distance": 5,
+  "tree_edit_ratio": 0.042735042735042736,
+  "path_agreement": 1.0,
+  "traversal_accuracy_reference": 0.4,
+  "traversal_accuracy_candidate": 0.4,
+  "abstain_rate_reference": 1.0,
+  "abstain_rate_candidate": 1.0,
+  "validator_pass_reference": 0,
+  "validator_pass_candidate": 1
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Alacritty
+GenericName=Terminal
+Categories=System;TerminalEmulator;
+Exec=alacritty

@@ -1,0 +1,7 @@
+omarchy
+omarchy-window
+hyprctl
+playerctl
+brightnessctl
+wpctl
+pactl

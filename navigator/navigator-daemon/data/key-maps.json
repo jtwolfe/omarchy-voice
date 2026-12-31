@@ -1,0 +1,18 @@
+{
+  "maps": [
+    {
+      "class": "netflix",
+      "title": ["netflix"],
+      "seconds_per_press": 10,
+      "max_presses": 12,
+      "keys": {
+        "seek_forward": "Right",
+        "seek_back": "Left",
+        "play_pause": "space",
+        "mute": "m",
+        "fullscreen": "f"
+      },
+      "provenance": "user"
+    }
+  ]
+}

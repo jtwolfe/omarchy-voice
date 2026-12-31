@@ -1,0 +1,18 @@
+[package]
+name = "navigator-graph"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+description = "Navigation graph validator and deterministic reference builder"
+license = "Apache-2.0"
+
+[[bin]]
+name = "navigator-graph"
+path = "src/main.rs"
+
+[dependencies]
+jsonschema = "0.30"
+navigator-extract = { path = "../navigator-extract" }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"

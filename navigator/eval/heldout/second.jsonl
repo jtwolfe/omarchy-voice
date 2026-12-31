@@ -1,0 +1,20 @@
+{"id": "s-firefox", "utterance": "start firefox", "gold_disposition": "act", "gold_argv": ["gtk-launch", "firefox.desktop"]}
+{"id": "s-kitty", "utterance": "open kitty", "gold_disposition": "act", "gold_argv": ["gtk-launch", "kitty.desktop"]}
+{"id": "s-code", "utterance": "launch code", "gold_disposition": "act", "gold_argv": ["gtk-launch", "code.desktop"]}
+{"id": "s-gimp", "utterance": "run gimp", "gold_disposition": "act", "gold_argv": ["gtk-launch", "gimp.desktop"]}
+{"id": "s-steam", "utterance": "start up steam", "gold_disposition": "act", "gold_argv": ["gtk-launch", "steam.desktop"]}
+{"id": "s-vlc", "utterance": "open the video player", "gold_disposition": "act", "gold_argv": ["gtk-launch", "vlc.desktop"]}
+{"id": "s-mail", "utterance": "open my email", "gold_disposition": "act", "gold_argv": ["gtk-launch", "thunderbird.desktop"]}
+{"id": "s-toggle", "utterance": "toggle play", "gold_disposition": "act", "gold_argv": ["playerctl", "play-pause"]}
+{"id": "s-next", "utterance": "play the next song", "gold_disposition": "act", "gold_argv": ["playerctl", "next"]}
+{"id": "s-seek", "utterance": "skip ahead 15 seconds", "gold_disposition": "act", "gold_argv": ["playerctl", "position", "15+"]}
+{"id": "s-volume", "utterance": "set the loudness to 60 percent", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "60%"]}
+{"id": "s-up", "utterance": "turn the sound up", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%+"]}
+{"id": "s-down", "utterance": "turn the sound down", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-"]}
+{"id": "s-bright", "utterance": "brighten the screen a little", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "5%+"]}
+{"id": "s-lock", "utterance": "lock this machine", "gold_disposition": "act", "gold_argv": ["loginctl", "lock-session"]}
+{"id": "s-ws", "utterance": "head to workspace eight", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "8"]}
+{"id": "s-right", "utterance": "move focus right", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "r"]}
+{"id": "s-close", "utterance": "close the current window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "s-full", "utterance": "expand to fullscreen", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "fullscreen"]}
+{"id": "s-float", "utterance": "let this window float", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "togglefloating"]}

@@ -1,0 +1,20 @@
+[package]
+name = "navigator-query"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+description = "Send one utterance to the navigator daemon socket"
+license = "Apache-2.0"
+
+[[bin]]
+name = "navigator-query"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+navigator-daemon = { path = "../navigator-daemon", default-features = false }
+navigator-extract = { path = "../navigator-extract" }
+navigator-graph = { path = "../navigator-graph" }

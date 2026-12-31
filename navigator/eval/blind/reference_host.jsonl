@@ -1,0 +1,30 @@
+{"id": "b-hush", "utterance": "could you hush the speakers a tad", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "-5"]}
+{"id": "b-pump", "utterance": "pump the music way up", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "+50"]}
+{"id": "b-whisper", "utterance": "cut the speakers down to a whisper", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "15%"]}
+{"id": "b-blank", "utterance": "blank the screen and lock me out", "gold_disposition": "act", "gold_argv": ["omarchy", "system", "lock"]}
+{"id": "b-desk6", "utterance": "hop over to desktop six", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "6"]}
+{"id": "b-shove", "utterance": "shove this window across to desktop nine", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movetoworkspace", "9"]}
+{"id": "b-notes", "utterance": "pop obsidian open", "gold_disposition": "act", "gold_argv": ["gtk-launch", "obsidian.desktop"]}
+{"id": "b-shell", "utterance": "spin up a terminal", "gold_disposition": "act", "gold_argv": ["gtk-launch", "foot.desktop"]}
+{"id": "b-signal", "utterance": "i need signal on the screen", "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "signal"]}
+{"id": "b-pixels", "utterance": "the window should cover every pixel", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "fullscreen"]}
+{"id": "b-hover", "utterance": "let the window hover instead of tiling", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "togglefloating"]}
+{"id": "b-glance", "utterance": "glance toward the window on the right", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "r"]}
+{"id": "b-rid", "utterance": "get rid of the firefox window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "closewindow", "class:firefox"]}
+{"id": "b-song", "utterance": "skip the song that's playing", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioNext"]}
+{"id": "b-prior", "utterance": "go back one song", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPrev"]}
+{"id": "b-halt", "utterance": "halt whatever is playing", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioStop"]}
+{"id": "b-resume", "utterance": "resume the track", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPlay"]}
+{"id": "b-freeze", "utterance": "freeze the film for a moment", "requires_focus": true, "gold_disposition": "act", "gold_argv": ["wtype", "-k", "space"], "unfocused_disposition": "handoff"}
+{"id": "b-nudge", "utterance": "nudge the movie forward a little", "requires_focus": true, "gold_disposition": "act", "gold_argv": ["wtype", "-k", "Right"], "unfocused_disposition": "handoff"}
+{"id": "b-tapmute", "utterance": "tap mute on the film", "requires_focus": true, "gold_disposition": "act", "gold_argv": ["wtype", "-k", "m"], "unfocused_disposition": "handoff"}
+{"id": "b-medium", "utterance": "set the speakers to medium", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "40%"]}
+{"id": "b-brighter", "utterance": "make the display quite a bit brighter", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "20%+"]}
+{"id": "b-darken", "utterance": "darken the display a lot", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "20%-"]}
+{"id": "b-ten", "utterance": "workspace number ten please", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "10"]}
+{"id": "b-park", "utterance": "park this window on workspace one", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movetoworkspace", "1"]}
+{"id": "b-chromium", "utterance": "open the web browser chromium", "gold_disposition": "act", "gold_argv": ["gtk-launch", "chromium.desktop"]}
+{"id": "b-kill", "utterance": "kill the active window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b-lookup", "utterance": "look up one window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "u"]}
+{"id": "b-mic", "utterance": "turn the microphone off", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "input", "mute"]}
+{"id": "b-blast", "utterance": "put the speakers at full blast", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "100%"]}

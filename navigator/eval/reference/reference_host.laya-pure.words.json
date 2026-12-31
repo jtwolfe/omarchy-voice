@@ -1,0 +1,44 @@
+[
+  {
+    "phrase": "focus right",
+    "action_id": "window.hyprctl.dispatch.movefocus.r",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "localsend",
+    "action_id": "applications.gtklaunch.localsenddesktop",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "move",
+    "action_id": "window.hyprctl.dispatch.movetoworkspace.workspace",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "move left",
+    "action_id": "window.hyprctl.dispatch.movewindow.l",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "send",
+    "action_id": "window.hyprctl.dispatch.movetoworkspacesilent.workspace",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "workspace",
+    "action_id": "window.hyprctl.dispatch.movetoworkspace.workspace",
+    "kind": "number",
+    "provenance": "generated"
+  },
+  {
+    "phrase": "workspace",
+    "action_id": "window.hyprctl.dispatch.movetoworkspacesilent.workspace",
+    "kind": "number",
+    "provenance": "generated"
+  }
+]

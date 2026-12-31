@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Netflix
+Keywords=streaming;
+Exec=omarchy-launch-webapp https://www.netflix.com

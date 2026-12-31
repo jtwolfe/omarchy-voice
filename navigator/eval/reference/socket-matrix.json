@@ -1,0 +1,130 @@
+[
+  {
+    "system": "reference_host",
+    "graph": "laya-pure",
+    "seed": true,
+    "focused": false,
+    "summary": "accuracy 39/40 (97.5%)  false_acts 0  median_ms 10.5  phrases 40",
+    "exit": 0
+  },
+  {
+    "system": "reference_host",
+    "graph": "laya-pure",
+    "seed": true,
+    "focused": true,
+    "summary": "accuracy 39/40 (97.5%)  false_acts 0  median_ms 10.5  phrases 40",
+    "exit": 0
+  },
+  {
+    "system": "reference_host",
+    "graph": "laya-pure",
+    "seed": false,
+    "focused": false,
+    "summary": "accuracy 34/40 (85.0%)  false_acts 3  median_ms 84.3  phrases 40",
+    "exit": 1
+  },
+  {
+    "system": "reference_host",
+    "graph": "laya-pure",
+    "seed": false,
+    "focused": true,
+    "summary": "accuracy 28/40 (70.0%)  false_acts 3  median_ms 84.9  phrases 40",
+    "exit": 1
+  },
+  {
+    "system": "reference_host",
+    "graph": "grok",
+    "seed": true,
+    "focused": false,
+    "summary": "accuracy 40/40 (100.0%)  false_acts 0  median_ms 10.5  phrases 40",
+    "exit": 0
+  },
+  {
+    "system": "reference_host",
+    "graph": "grok",
+    "seed": true,
+    "focused": true,
+    "summary": "accuracy 40/40 (100.0%)  false_acts 0  median_ms 10.4  phrases 40",
+    "exit": 0
+  },
+  {
+    "system": "reference_host",
+    "graph": "grok",
+    "seed": false,
+    "focused": false,
+    "summary": "accuracy 35/40 (87.5%)  false_acts 3  median_ms 10.9  phrases 40",
+    "exit": 1
+  },
+  {
+    "system": "reference_host",
+    "graph": "grok",
+    "seed": false,
+    "focused": true,
+    "summary": "accuracy 30/40 (75.0%)  false_acts 3  median_ms 10.6  phrases 40",
+    "exit": 1
+  },
+  {
+    "system": "reference_host",
+    "graph": "keyword",
+    "seed": true,
+    "focused": false,
+    "summary": "accuracy 40/40 (100.0%)  false_acts 0  median_ms 10.4  phrases 40",
+    "exit": 0
+  },
+  {
+    "system": "reference_host",
+    "graph": "keyword",
+    "seed": true,
+    "focused": true,
+    "summary": "accuracy 40/40 (100.0%)  false_acts 0  median_ms 10.4  phrases 40",
+    "exit": 0
+  },
+  {
+    "system": "reference_host",
+    "graph": "keyword",
+    "seed": false,
+    "focused": false,
+    "summary": "accuracy 35/40 (87.5%)  false_acts 3  median_ms 10.7  phrases 40",
+    "exit": 1
+  },
+  {
+    "system": "reference_host",
+    "graph": "keyword",
+    "seed": false,
+    "focused": true,
+    "summary": "accuracy 29/40 (72.5%)  false_acts 3  median_ms 10.9  phrases 40",
+    "exit": 1
+  },
+  {
+    "system": "second",
+    "graph": "laya-pure",
+    "seed": true,
+    "focused": false,
+    "summary": "accuracy 15/15 false_acts 0 median_ms 10.3",
+    "exit": 0
+  },
+  {
+    "system": "second",
+    "graph": "laya-pure",
+    "seed": true,
+    "focused": true,
+    "summary": "accuracy 15/15 false_acts 0 median_ms 10.3",
+    "exit": 0
+  },
+  {
+    "system": "second",
+    "graph": "laya-pure",
+    "seed": false,
+    "focused": false,
+    "summary": "accuracy 11/15 false_acts 0 median_ms 10.3",
+    "exit": 0
+  },
+  {
+    "system": "second",
+    "graph": "laya-pure",
+    "seed": false,
+    "focused": true,
+    "summary": "accuracy 11/15 false_acts 0 median_ms 10.4",
+    "exit": 0
+  }
+]

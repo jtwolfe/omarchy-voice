@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Foot
+GenericName=Terminal
+Categories=System;TerminalEmulator;
+Exec=foot

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Chromium
+GenericName=Web Browser
+Keywords=browser;
+Categories=Network;WebBrowser;
+Exec=chromium %u

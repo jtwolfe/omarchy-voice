@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Example Browser
+Exec=example-browser %u
+
+[Desktop Action New]
+Name=New Window
+Exec=%u

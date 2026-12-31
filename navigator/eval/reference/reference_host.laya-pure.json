@@ -1,0 +1,1207 @@
+{
+  "version": 2,
+  "rules_sha256": "6b836d0466096526a051990990e68a8ea0cabe320df30af25b53a80e66533a8c",
+  "inventory_sha256": "a20509b60fcdadfd21d2ae9c12a4699c921a208c0202363fe626772702bce895",
+  "root": "choice/41f7d88da59bc465",
+  "nodes": {
+    "choice/051d803520ef3da5": {
+      "type": "choice",
+      "question": "Which focus does `transcript` ask for?",
+      "options": [
+        {
+          "label": "focus-down",
+          "description": "Focus down",
+          "target": "leaf/window.hyprctl.dispatch.movefocus.d"
+        },
+        {
+          "label": "focus-left",
+          "description": "Focus left",
+          "target": "leaf/window.hyprctl.dispatch.movefocus.l"
+        },
+        {
+          "label": "focus-right",
+          "description": "Focus right",
+          "target": "leaf/window.hyprctl.dispatch.movefocus.r"
+        },
+        {
+          "label": "focus-up",
+          "description": "Focus up",
+          "target": "leaf/window.hyprctl.dispatch.movefocus.u"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/06272464a06a1996": {
+      "type": "choice",
+      "question": "Which media does `transcript` ask for?",
+      "options": [
+        {
+          "label": "transport",
+          "description": "Play, pause, next, previous, or stop",
+          "target": "choice/f17fc2563c469321"
+        },
+        {
+          "label": "netflix",
+          "description": "Netflix play, pause, seek, and mute",
+          "target": "choice/0ba8cd797c901f25"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/0ba8cd797c901f25": {
+      "type": "choice",
+      "question": "Which media does `transcript` ask for?",
+      "options": [
+        {
+          "label": "netflix-play",
+          "description": "Play or pause Netflix",
+          "target": "leaf/playback.wtype.k.space"
+        },
+        {
+          "label": "netflix-forward",
+          "description": "Skip forward on Netflix, ten seconds a press",
+          "target": "leaf/playback.wtype.k.right"
+        },
+        {
+          "label": "netflix-back",
+          "description": "Skip back on Netflix, ten seconds a press",
+          "target": "leaf/playback.wtype.k.left"
+        },
+        {
+          "label": "netflix-mute",
+          "description": "Mute Netflix",
+          "target": "leaf/playback.wtype.k.m"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/2cc53f3861179e10": {
+      "type": "choice",
+      "question": "Which tools does `transcript` ask for?",
+      "options": [
+        {
+          "label": "btop",
+          "description": "btop",
+          "target": "leaf/applications.gtklaunch.btopdesktop"
+        },
+        {
+          "label": "1password",
+          "description": "Launch 1Password or start its installer when missing.",
+          "target": "leaf/applications.omarchy.launch.1password"
+        },
+        {
+          "label": "about",
+          "description": "Launch the fastfetch TUI that gives information about the current system.",
+          "target": "leaf/applications.omarchy.launch.about"
+        },
+        {
+          "label": "nautilus",
+          "description": "Launch Files",
+          "target": "leaf/applications.omarchy.launch.nautilus"
+        },
+        {
+          "label": "nautilus-2",
+          "description": "Launch Files in the active terminal's current directory",
+          "target": "leaf/applications.omarchy.launch.nautilus.cwd"
+        },
+        {
+          "label": "screensaver",
+          "description": "Launch the Omarchy screensaver in the default terminal on the system with the correct font configuration.",
+          "target": "leaf/applications.omarchy.launch.screensaver"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/2de3912498112f61": {
+      "type": "choice",
+      "question": "Which volume does `transcript` ask for?",
+      "options": [
+        {
+          "label": "output",
+          "description": "Raise, lower, or mute the speakers",
+          "target": "choice/867a3aa99d9b0d94"
+        },
+        {
+          "label": "set",
+          "description": "Set the volume to a level",
+          "target": "score/8910da6913282633"
+        },
+        {
+          "label": "nudge-up",
+          "description": "Raise the volume a little",
+          "target": "score/43bc0e2ff8e1e5d0"
+        },
+        {
+          "label": "nudge-down",
+          "description": "Lower the volume a little",
+          "target": "score/702f4d47b453a4bd"
+        },
+        {
+          "label": "devices",
+          "description": "Switch the audio output or choose the default device",
+          "target": "choice/d273d528f249b480"
+        },
+        {
+          "label": "input",
+          "description": "Microphone mute and the default microphone",
+          "target": "choice/f87bcfaf3111258b"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/3c98d895a7c3cf73": {
+      "type": "choice",
+      "question": "Which capture does `transcript` ask for?",
+      "options": [
+        {
+          "label": "qr",
+          "description": "Read a QR code from the screen",
+          "target": "leaf/display.omarchy.capture.qr"
+        },
+        {
+          "label": "with-desktop-audio",
+          "description": "Start or stop screen recording",
+          "target": "leaf/display.omarchy.capture.screenrecording.withdesktopaudio"
+        },
+        {
+          "label": "region",
+          "description": "Take a screenshot of a region",
+          "target": "leaf/display.omarchy.capture.screenshot.region"
+        },
+        {
+          "label": "text",
+          "description": "Read text from the screen",
+          "target": "leaf/display.omarchy.capture.text"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/41f7d88da59bc465": {
+      "type": "choice",
+      "question": "Which area does `transcript` ask for?",
+      "options": [
+        {
+          "label": "volume",
+          "description": "Change the volume",
+          "target": "choice/2de3912498112f61"
+        },
+        {
+          "label": "display",
+          "description": "Change the display",
+          "target": "choice/fe91a6b7b18feab8"
+        },
+        {
+          "label": "media",
+          "description": "Control playback",
+          "target": "choice/06272464a06a1996"
+        },
+        {
+          "label": "apps",
+          "description": "Open an application",
+          "target": "choice/80e90fdd30e1ce74"
+        },
+        {
+          "label": "windows",
+          "description": "Focus or close an open window",
+          "target": "choice/d84933466eae921b"
+        },
+        {
+          "label": "workspaces",
+          "description": "Switch workspace",
+          "target": "choice/4d3fd193fb3ed529"
+        },
+        {
+          "label": "system",
+          "description": "Lock or leave the session",
+          "target": "choice/926a445516996844"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/4d3fd193fb3ed529": {
+      "type": "choice",
+      "question": "Which workspaces does `transcript` ask for?",
+      "options": [
+        {
+          "label": "1-5",
+          "description": "Workspaces 1, 2, 3, 4, 5",
+          "target": "choice/971111af01e532d2"
+        },
+        {
+          "label": "6-10",
+          "description": "Workspaces 10, 6, 7, 8, 9",
+          "target": "choice/7e7c1b110ed1d188"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/57be9b903204924a": {
+      "type": "choice",
+      "question": "Which graphics does `transcript` ask for?",
+      "options": [
+        {
+          "label": "imv",
+          "description": "imv",
+          "target": "leaf/applications.gtklaunch.imvdesktop"
+        },
+        {
+          "label": "pinta",
+          "description": "Pinta",
+          "target": "leaf/applications.gtklaunch.pintadesktop"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/7e7c1b110ed1d188": {
+      "type": "choice",
+      "question": "Which workspace does `transcript` ask for?",
+      "options": [
+        {
+          "label": "10",
+          "description": "Switch to workspace 10",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.10"
+        },
+        {
+          "label": "6",
+          "description": "Switch to workspace 6",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.6"
+        },
+        {
+          "label": "7",
+          "description": "Switch to workspace 7",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.7"
+        },
+        {
+          "label": "8",
+          "description": "Switch to workspace 8",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.8"
+        },
+        {
+          "label": "9",
+          "description": "Switch to workspace 9",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.9"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/80e90fdd30e1ce74": {
+      "type": "choice",
+      "question": "Which apps does `transcript` ask for?",
+      "options": [
+        {
+          "label": "chat",
+          "description": "Web and chat: Chromium, LocalSend, discord, signal, Discord, Google Messages, WhatsApp",
+          "target": "choice/e6d1f855e8cbbfea"
+        },
+        {
+          "label": "dev",
+          "description": "Development: Foot",
+          "target": "leaf/applications.gtklaunch.footdesktop"
+        },
+        {
+          "label": "graphics",
+          "description": "Graphics: imv, Pinta",
+          "target": "choice/57be9b903204924a"
+        },
+        {
+          "label": "office",
+          "description": "Office: Evince, LibreOffice Writer, Obsidian, Google Contacts, Basecamp, Google Maps",
+          "target": "choice/ce04211cf5a61253"
+        },
+        {
+          "label": "tools",
+          "description": "System tools: btop, 1password, about, Launch Files, nautilus, screensaver",
+          "target": "choice/2cc53f3861179e10"
+        },
+        {
+          "label": "watch",
+          "description": "Video and music: Moonlight, spotify, Google Photos, Netflix, X, YouTube",
+          "target": "choice/dc2a64887e3894e0"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/867a3aa99d9b0d94": {
+      "type": "choice",
+      "question": "Which output does `transcript` ask for?",
+      "options": [
+        {
+          "label": "raise",
+          "description": "Raise the volume",
+          "target": "leaf/volume.omarchy.audio.output.volume.raise"
+        },
+        {
+          "label": "lower",
+          "description": "Lower the volume",
+          "target": "leaf/volume.omarchy.audio.output.volume.lower"
+        },
+        {
+          "label": "mute",
+          "description": "Mute or unmute the speakers",
+          "target": "leaf/volume.omarchy.audio.output.volume.mutetoggle"
+        },
+        {
+          "label": "1",
+          "description": "Raise the volume by one step",
+          "target": "leaf/volume.omarchy.audio.output.volume.1"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/926a445516996844": {
+      "type": "choice",
+      "question": "Which system does `transcript` ask for?",
+      "options": [
+        {
+          "label": "lock",
+          "description": "Lock the screen",
+          "target": "leaf/session.omarchy.system.lock"
+        },
+        {
+          "label": "network",
+          "description": "Change the network",
+          "target": "leaf/network.omarchy.bluetooth.device.connect.001122334455"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/971111af01e532d2": {
+      "type": "choice",
+      "question": "Which workspace does `transcript` ask for?",
+      "options": [
+        {
+          "label": "1",
+          "description": "Switch to workspace 1",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.1"
+        },
+        {
+          "label": "2",
+          "description": "Switch to workspace 2",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.2"
+        },
+        {
+          "label": "3",
+          "description": "Switch to workspace 3",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.3"
+        },
+        {
+          "label": "4",
+          "description": "Switch to workspace 4",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.4"
+        },
+        {
+          "label": "5",
+          "description": "Switch to workspace 5",
+          "target": "leaf/workspace.hyprctl.dispatch.workspace.5"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/9a3f3ea8db50e2e9": {
+      "type": "choice",
+      "question": "Which steps does `transcript` ask for?",
+      "options": [
+        {
+          "label": "5-minus",
+          "description": "Make the screen one step dimmer",
+          "target": "leaf/display.brightnessctl.set.5.minus"
+        },
+        {
+          "label": "5-plus",
+          "description": "Make the screen one step brighter",
+          "target": "leaf/display.brightnessctl.set.5.plus"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/9ecfb69515fd1c72": {
+      "type": "choice",
+      "question": "Which window does `transcript` ask for?",
+      "options_from": "open_windows",
+      "bind_slot": "window",
+      "target": "leaf/window.hyprctl.dispatch.closewindow.classwindow",
+      "none_target": "abstain"
+    },
+    "choice/abb75c9bcda65702": {
+      "type": "choice",
+      "question": "Which window does `transcript` ask for?",
+      "options_from": "open_windows",
+      "bind_slot": "window",
+      "target": "leaf/window.hyprctl.dispatch.focuswindow.classwindow",
+      "none_target": "abstain"
+    },
+    "choice/b8efd422b6aaa291": {
+      "type": "choice",
+      "question": "Which picture does `transcript` ask for?",
+      "options": [
+        {
+          "label": "toggle",
+          "description": "Toggle tiled fullscreen for the focused Hyprland window",
+          "target": "leaf/display.omarchy.hyprland.window.tiled.fullscreen.toggle"
+        },
+        {
+          "label": "netflix-fullscreen",
+          "description": "Fullscreen Netflix",
+          "target": "leaf/display.wtype.k.f"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/ce04211cf5a61253": {
+      "type": "choice",
+      "question": "Which office does `transcript` ask for?",
+      "options": [
+        {
+          "label": "evince",
+          "description": "Evince",
+          "target": "leaf/applications.gtklaunch.evincedesktop"
+        },
+        {
+          "label": "libreofficewriter",
+          "description": "LibreOffice Writer",
+          "target": "leaf/applications.gtklaunch.libreofficewriterdesktop"
+        },
+        {
+          "label": "obsidian",
+          "description": "Obsidian",
+          "target": "leaf/applications.gtklaunch.obsidiandesktop"
+        },
+        {
+          "label": "googlecontacts",
+          "description": "Google Contacts",
+          "target": "leaf/applications.omarchylaunchwebapp.httpscontactsgooglecom"
+        },
+        {
+          "label": "basecamp",
+          "description": "Basecamp",
+          "target": "leaf/applications.omarchylaunchwebapp.httpslaunchpad37signalscom"
+        },
+        {
+          "label": "googlemaps",
+          "description": "Google Maps",
+          "target": "leaf/applications.omarchylaunchwebapp.httpsmapsgooglecom"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/d273d528f249b480": {
+      "type": "choice",
+      "question": "Which devices does `transcript` ask for?",
+      "options": [
+        {
+          "label": "alsaoutputpci-0000001f3analog-st",
+          "description": "Set the default audio output and move active streams",
+          "target": "leaf/volume.omarchy.audio.output.set.default.42.alsaoutputpc-13a1de8c"
+        },
+        {
+          "label": "sink",
+          "description": "Print the sink whose volume and mute a given output really uses (sink)",
+          "target": "leaf/volume.omarchy.audio.output.sink"
+        },
+        {
+          "label": "omarchyspeakertuning",
+          "description": "Print the sink whose volume and mute a given output really uses (omarchyspeakertuning)",
+          "target": "leaf/volume.omarchy.audio.output.sink.omarchyspeakertuning"
+        },
+        {
+          "label": "switch",
+          "description": "Switch between audio outputs while preserving the mute status",
+          "target": "leaf/volume.omarchy.audio.output.switch"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/d84933466eae921b": {
+      "type": "choice",
+      "question": "Which windows does `transcript` ask for?",
+      "options": [
+        {
+          "label": "close",
+          "description": "Close the window",
+          "target": "leaf/window.hyprctl.dispatch.killactive"
+        },
+        {
+          "label": "close-app",
+          "description": "Close a window",
+          "target": "choice/9ecfb69515fd1c72"
+        },
+        {
+          "label": "focus-app",
+          "description": "Focus a window",
+          "target": "choice/abb75c9bcda65702"
+        },
+        {
+          "label": "float",
+          "description": "Float the window",
+          "target": "leaf/window.hyprctl.dispatch.togglefloating"
+        },
+        {
+          "label": "focus",
+          "description": "Focus down; Focus left; Focus right; Focus up",
+          "target": "choice/051d803520ef3da5"
+        },
+        {
+          "label": "move",
+          "description": "Move to workspace; Send to workspace; Move left; Move right",
+          "target": "choice/eac834a684c35285"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/dc2a64887e3894e0": {
+      "type": "choice",
+      "question": "Which watch does `transcript` ask for?",
+      "options": [
+        {
+          "label": "moonlight",
+          "description": "Moonlight",
+          "target": "leaf/applications.gtklaunch.moonlightdesktop"
+        },
+        {
+          "label": "spotify",
+          "description": "Launch Spotify or start its installer when missing.",
+          "target": "leaf/applications.omarchy.launch.spotify"
+        },
+        {
+          "label": "googlephotos",
+          "description": "Google Photos",
+          "target": "leaf/applications.omarchylaunchwebapp.httpsphotosgooglecom"
+        },
+        {
+          "label": "netflix",
+          "description": "Netflix",
+          "target": "leaf/applications.omarchylaunchwebapp.httpswwwnetflixcom"
+        },
+        {
+          "label": "x",
+          "description": "X",
+          "target": "leaf/applications.omarchylaunchwebapp.httpsxcom"
+        },
+        {
+          "label": "youtube",
+          "description": "YouTube",
+          "target": "leaf/applications.omarchylaunchwebapp.httpsyoutubecom"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/e6d1f855e8cbbfea": {
+      "type": "choice",
+      "question": "Which chat does `transcript` ask for?",
+      "options": [
+        {
+          "label": "chromium",
+          "description": "Chromium",
+          "target": "leaf/applications.gtklaunch.chromiumdesktop"
+        },
+        {
+          "label": "localsend",
+          "description": "LocalSend",
+          "target": "leaf/applications.gtklaunch.localsenddesktop"
+        },
+        {
+          "label": "discord",
+          "description": "Open the Omarchy Discord community in the Discord app or a browser.",
+          "target": "leaf/applications.omarchy.launch.discord.community"
+        },
+        {
+          "label": "signal",
+          "description": "Launch Signal or start its installer when missing.",
+          "target": "leaf/applications.omarchy.launch.signal"
+        },
+        {
+          "label": "discord-2",
+          "description": "Discord",
+          "target": "leaf/applications.omarchylaunchwebapp.httpsdiscordcomchannelsme"
+        },
+        {
+          "label": "googlemessages",
+          "description": "Google Messages",
+          "target": "leaf/applications.omarchylaunchwebapp.httpsmessagesgooglecom-ce09108b"
+        },
+        {
+          "label": "whatsapp",
+          "description": "WhatsApp",
+          "target": "leaf/applications.omarchylaunchwebapp.httpswebwhatsappcom"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/eac834a684c35285": {
+      "type": "choice",
+      "question": "Which move does `transcript` ask for?",
+      "options": [
+        {
+          "label": "move-window",
+          "description": "Move to workspace",
+          "target": "leaf/window.hyprctl.dispatch.movetoworkspace.workspace"
+        },
+        {
+          "label": "send-window",
+          "description": "Send to workspace",
+          "target": "leaf/window.hyprctl.dispatch.movetoworkspacesilent.workspace"
+        },
+        {
+          "label": "move-left",
+          "description": "Move left",
+          "target": "leaf/window.hyprctl.dispatch.movewindow.l"
+        },
+        {
+          "label": "move-right",
+          "description": "Move right",
+          "target": "leaf/window.hyprctl.dispatch.movewindow.r"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/f17fc2563c469321": {
+      "type": "choice",
+      "question": "Which media does `transcript` ask for?",
+      "options": [
+        {
+          "label": "play-pause",
+          "description": "Play or pause the focused player",
+          "target": "leaf/playback.wtype.k.xf86audioplay"
+        },
+        {
+          "label": "stop",
+          "description": "Stop playback",
+          "target": "leaf/playback.wtype.k.xf86audiostop"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/f87bcfaf3111258b": {
+      "type": "choice",
+      "question": "Which input does `transcript` ask for?",
+      "options": [
+        {
+          "label": "mute",
+          "description": "Mute or unmute the microphone",
+          "target": "leaf/volume.omarchy.audio.input.mute"
+        },
+        {
+          "label": "alsainputpci-0000001f3analog-ste",
+          "description": "Set the default audio input and move active streams",
+          "target": "leaf/volume.omarchy.audio.input.set.default.43.alsainputpci0-ae8b0a2e"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "choice/fe91a6b7b18feab8": {
+      "type": "choice",
+      "question": "Which display does `transcript` ask for?",
+      "options": [
+        {
+          "label": "brighter",
+          "description": "Make the screen brighter",
+          "target": "score/d5315cb7e3052f70"
+        },
+        {
+          "label": "dimmer",
+          "description": "Make the screen dimmer",
+          "target": "score/5df569bf8efb2843"
+        },
+        {
+          "label": "set",
+          "description": "Set the brightness to a level",
+          "target": "score/864d96eb238b8416"
+        },
+        {
+          "label": "capture",
+          "description": "Screenshot, on-screen text, QR code, or recording",
+          "target": "choice/3c98d895a7c3cf73"
+        },
+        {
+          "label": "picture",
+          "description": "Fullscreen and one-step brightness",
+          "target": "choice/b8efd422b6aaa291"
+        },
+        {
+          "label": "steps",
+          "description": "Brightness up or down by one step",
+          "target": "choice/9a3f3ea8db50e2e9"
+        },
+        {
+          "label": "none",
+          "description": "none of these",
+          "target": "abstain"
+        }
+      ]
+    },
+    "leaf/applications.gtklaunch.btopdesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.btopdesktop"
+    },
+    "leaf/applications.gtklaunch.chromiumdesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.chromiumdesktop"
+    },
+    "leaf/applications.gtklaunch.evincedesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.evincedesktop"
+    },
+    "leaf/applications.gtklaunch.footdesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.footdesktop"
+    },
+    "leaf/applications.gtklaunch.imvdesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.imvdesktop"
+    },
+    "leaf/applications.gtklaunch.libreofficewriterdesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.libreofficewriterdesktop"
+    },
+    "leaf/applications.gtklaunch.localsenddesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.localsenddesktop"
+    },
+    "leaf/applications.gtklaunch.moonlightdesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.moonlightdesktop"
+    },
+    "leaf/applications.gtklaunch.obsidiandesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.obsidiandesktop"
+    },
+    "leaf/applications.gtklaunch.pintadesktop": {
+      "type": "leaf",
+      "action_id": "applications.gtklaunch.pintadesktop"
+    },
+    "leaf/applications.omarchy.launch.1password": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.1password"
+    },
+    "leaf/applications.omarchy.launch.about": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.about"
+    },
+    "leaf/applications.omarchy.launch.discord.community": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.discord.community"
+    },
+    "leaf/applications.omarchy.launch.nautilus": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.nautilus"
+    },
+    "leaf/applications.omarchy.launch.nautilus.cwd": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.nautilus.cwd"
+    },
+    "leaf/applications.omarchy.launch.screensaver": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.screensaver"
+    },
+    "leaf/applications.omarchy.launch.signal": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.signal"
+    },
+    "leaf/applications.omarchy.launch.spotify": {
+      "type": "leaf",
+      "action_id": "applications.omarchy.launch.spotify"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpscontactsgooglecom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpscontactsgooglecom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpsdiscordcomchannelsme": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpsdiscordcomchannelsme"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpslaunchpad37signalscom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpslaunchpad37signalscom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpsmapsgooglecom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpsmapsgooglecom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpsmessagesgooglecom-ce09108b": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpsmessagesgooglecom-ce09108b"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpsphotosgooglecom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpsphotosgooglecom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpswebwhatsappcom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpswebwhatsappcom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpswwwnetflixcom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpswwwnetflixcom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpsxcom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpsxcom"
+    },
+    "leaf/applications.omarchylaunchwebapp.httpsyoutubecom": {
+      "type": "leaf",
+      "action_id": "applications.omarchylaunchwebapp.httpsyoutubecom"
+    },
+    "leaf/display.brightnessctl.set.5.minus": {
+      "type": "leaf",
+      "action_id": "display.brightnessctl.set.5.minus"
+    },
+    "leaf/display.brightnessctl.set.5.plus": {
+      "type": "leaf",
+      "action_id": "display.brightnessctl.set.5.plus"
+    },
+    "leaf/display.brightnessctl.set.level.brightness-absolute": {
+      "type": "leaf",
+      "action_id": "display.brightnessctl.set.level.brightness-absolute"
+    },
+    "leaf/display.brightnessctl.set.level.brightness-nudge-down": {
+      "type": "leaf",
+      "action_id": "display.brightnessctl.set.level.brightness-nudge-down"
+    },
+    "leaf/display.brightnessctl.set.level.brightness-nudge-up": {
+      "type": "leaf",
+      "action_id": "display.brightnessctl.set.level.brightness-nudge-up"
+    },
+    "leaf/display.omarchy.capture.qr": {
+      "type": "leaf",
+      "action_id": "display.omarchy.capture.qr"
+    },
+    "leaf/display.omarchy.capture.screenrecording.withdesktopaudio": {
+      "type": "leaf",
+      "action_id": "display.omarchy.capture.screenrecording.withdesktopaudio"
+    },
+    "leaf/display.omarchy.capture.screenshot.region": {
+      "type": "leaf",
+      "action_id": "display.omarchy.capture.screenshot.region"
+    },
+    "leaf/display.omarchy.capture.text": {
+      "type": "leaf",
+      "action_id": "display.omarchy.capture.text"
+    },
+    "leaf/display.omarchy.hyprland.window.tiled.fullscreen.toggle": {
+      "type": "leaf",
+      "action_id": "display.omarchy.hyprland.window.tiled.fullscreen.toggle"
+    },
+    "leaf/display.wtype.k.f": {
+      "type": "leaf",
+      "action_id": "display.wtype.k.f"
+    },
+    "leaf/network.omarchy.bluetooth.device.connect.001122334455": {
+      "type": "leaf",
+      "action_id": "network.omarchy.bluetooth.device.connect.001122334455"
+    },
+    "leaf/playback.wtype.k.left": {
+      "type": "leaf",
+      "action_id": "playback.wtype.k.left"
+    },
+    "leaf/playback.wtype.k.m": {
+      "type": "leaf",
+      "action_id": "playback.wtype.k.m"
+    },
+    "leaf/playback.wtype.k.right": {
+      "type": "leaf",
+      "action_id": "playback.wtype.k.right"
+    },
+    "leaf/playback.wtype.k.space": {
+      "type": "leaf",
+      "action_id": "playback.wtype.k.space"
+    },
+    "leaf/playback.wtype.k.xf86audioplay": {
+      "type": "leaf",
+      "action_id": "playback.wtype.k.xf86audioplay"
+    },
+    "leaf/playback.wtype.k.xf86audiostop": {
+      "type": "leaf",
+      "action_id": "playback.wtype.k.xf86audiostop"
+    },
+    "leaf/session.omarchy.system.lock": {
+      "type": "leaf",
+      "action_id": "session.omarchy.system.lock"
+    },
+    "leaf/volume.omarchy.audio.input.mute": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.input.mute"
+    },
+    "leaf/volume.omarchy.audio.input.set.default.43.alsainputpci0-ae8b0a2e": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.input.set.default.43.alsainputpci0-ae8b0a2e"
+    },
+    "leaf/volume.omarchy.audio.output.set.default.42.alsaoutputpc-13a1de8c": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.set.default.42.alsaoutputpc-13a1de8c"
+    },
+    "leaf/volume.omarchy.audio.output.sink": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.sink"
+    },
+    "leaf/volume.omarchy.audio.output.sink.omarchyspeakertuning": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.sink.omarchyspeakertuning"
+    },
+    "leaf/volume.omarchy.audio.output.switch": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.switch"
+    },
+    "leaf/volume.omarchy.audio.output.volume.1": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.1"
+    },
+    "leaf/volume.omarchy.audio.output.volume.level.volume-absolute": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.level.volume-absolute"
+    },
+    "leaf/volume.omarchy.audio.output.volume.level.volume-nudge-down": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.level.volume-nudge-down"
+    },
+    "leaf/volume.omarchy.audio.output.volume.level.volume-nudge-up": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.level.volume-nudge-up"
+    },
+    "leaf/volume.omarchy.audio.output.volume.lower": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.lower"
+    },
+    "leaf/volume.omarchy.audio.output.volume.mutetoggle": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.mutetoggle"
+    },
+    "leaf/volume.omarchy.audio.output.volume.raise": {
+      "type": "leaf",
+      "action_id": "volume.omarchy.audio.output.volume.raise"
+    },
+    "leaf/window.hyprctl.dispatch.closewindow.classwindow": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.closewindow.classwindow"
+    },
+    "leaf/window.hyprctl.dispatch.focuswindow.classwindow": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.focuswindow.classwindow"
+    },
+    "leaf/window.hyprctl.dispatch.killactive": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.killactive"
+    },
+    "leaf/window.hyprctl.dispatch.movefocus.d": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movefocus.d"
+    },
+    "leaf/window.hyprctl.dispatch.movefocus.l": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movefocus.l"
+    },
+    "leaf/window.hyprctl.dispatch.movefocus.r": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movefocus.r"
+    },
+    "leaf/window.hyprctl.dispatch.movefocus.u": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movefocus.u"
+    },
+    "leaf/window.hyprctl.dispatch.movetoworkspace.workspace": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movetoworkspace.workspace"
+    },
+    "leaf/window.hyprctl.dispatch.movetoworkspacesilent.workspace": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movetoworkspacesilent.workspace"
+    },
+    "leaf/window.hyprctl.dispatch.movewindow.l": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movewindow.l"
+    },
+    "leaf/window.hyprctl.dispatch.movewindow.r": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.movewindow.r"
+    },
+    "leaf/window.hyprctl.dispatch.togglefloating": {
+      "type": "leaf",
+      "action_id": "window.hyprctl.dispatch.togglefloating"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.1": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.1"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.10": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.10"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.2": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.2"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.3": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.3"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.4": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.4"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.5": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.5"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.6": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.6"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.7": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.7"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.8": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.8"
+    },
+    "leaf/workspace.hyprctl.dispatch.workspace.9": {
+      "type": "leaf",
+      "action_id": "workspace.hyprctl.dispatch.workspace.9"
+    },
+    "score/43bc0e2ff8e1e5d0": {
+      "type": "score",
+      "question": "How much volume does `transcript` ask for?",
+      "slot": "volume_nudge_up",
+      "target": "leaf/volume.omarchy.audio.output.volume.level.volume-nudge-up"
+    },
+    "score/5df569bf8efb2843": {
+      "type": "score",
+      "question": "How much brightness does `transcript` ask for?",
+      "slot": "brightness_nudge_down",
+      "target": "leaf/display.brightnessctl.set.level.brightness-nudge-down"
+    },
+    "score/702f4d47b453a4bd": {
+      "type": "score",
+      "question": "How much volume does `transcript` ask for?",
+      "slot": "volume_nudge_down",
+      "target": "leaf/volume.omarchy.audio.output.volume.level.volume-nudge-down"
+    },
+    "score/864d96eb238b8416": {
+      "type": "score",
+      "question": "How much brightness does `transcript` ask for?",
+      "slot": "brightness_absolute",
+      "target": "leaf/display.brightnessctl.set.level.brightness-absolute"
+    },
+    "score/8910da6913282633": {
+      "type": "score",
+      "question": "How much volume does `transcript` ask for?",
+      "slot": "volume_absolute",
+      "target": "leaf/volume.omarchy.audio.output.volume.level.volume-absolute"
+    },
+    "score/d5315cb7e3052f70": {
+      "type": "score",
+      "question": "How much brightness does `transcript` ask for?",
+      "slot": "brightness_nudge_up",
+      "target": "leaf/display.brightnessctl.set.level.brightness-nudge-up"
+    }
+  },
+  "unplaced": [
+    {
+      "action_id": "display.hyprctl.dispatch.fullscreen",
+      "reason": "unclassified"
+    },
+    {
+      "action_id": "playback.wtype.k.xf86audionext",
+      "reason": "unclassified"
+    },
+    {
+      "action_id": "playback.wtype.k.xf86audioprev",
+      "reason": "unclassified"
+    }
+  ]
+}

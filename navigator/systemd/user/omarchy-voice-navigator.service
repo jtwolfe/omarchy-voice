@@ -1,0 +1,22 @@
+[Unit]
+Description=Omarchy voice navigator
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/navigator-daemon
+RuntimeDirectory=omarchy-voice-navigator
+RuntimeDirectoryMode=0700
+Restart=on-failure
+# Exit 2 means the inventory or the graph cannot be loaded (for example
+# "depth is greater than 4"). Restarting would loop. Fix the file and start
+# the unit again. Any other non-zero exit may restart.
+RestartPreventExitStatus=2
+# The daemon locates omarchy_voice_vet.py itself. It checks
+# ~/src/omarchy-voice/lib/omarchy_voice_vet.py, the user and system
+# install paths, and then PYTHONPATH. If none of those exist it exits
+# with a message that names every path it tried. Set this only to override
+# that search. The unit does not install packages.
+# Environment=OMARCHY_VOICE_VET_MODULE=%h/src/omarchy-voice/lib/omarchy_voice_vet.py
+
+[Install]
+WantedBy=default.target

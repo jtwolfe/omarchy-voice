@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "commands": [
+    {
+      "route": "omarchy lock",
+      "summary": "Lock the display",
+      "args": "",
+      "examples": ["omarchy lock"],
+      "hidden": false,
+      "requires_sudo": false
+    },
+    {
+      "route": "omarchy font text-size",
+      "summary": "Change text size",
+      "args": "",
+      "examples": ["omarchy font text-size"]
+    },
+    {
+      "route": "omarchy screenrecord",
+      "summary": "Record the screen and system audio",
+      "args": "",
+      "examples": ["omarchy screenrecord"]
+    },
+    {
+      "route": "omarchy screenshot",
+      "summary": "Take a screenshot",
+      "args": "",
+      "examples": ["omarchy screenshot"]
+    },
+    {
+      "route": "omarchy font size",
+      "summary": "Set the font size",
+      "args": "",
+      "examples": ["omarchy font size"]
+    },
+    {
+      "route": "omarchy zoom",
+      "summary": "Zoom the desktop",
+      "args": "",
+      "examples": ["omarchy zoom"]
+    },
+    {
+      "route": "omarchy dpms off",
+      "summary": "Turn the display off",
+      "args": "",
+      "examples": ["omarchy dpms off"]
+    },
+    {
+      "route": "omarchy hidden-tool",
+      "summary": "Hidden command",
+      "args": "",
+      "examples": ["omarchy hidden-tool"],
+      "hidden": true
+    },
+    {
+      "route": "omarchy sudo-tool",
+      "summary": "Needs root",
+      "args": "",
+      "examples": ["omarchy sudo-tool"],
+      "requires_sudo": true
+    }
+  ]
+}

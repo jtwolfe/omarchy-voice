@@ -1,0 +1,6 @@
+[Unit]
+Description=Rebuild the omarchy voice navigator inventory and graph
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/navigator setup --rebuild

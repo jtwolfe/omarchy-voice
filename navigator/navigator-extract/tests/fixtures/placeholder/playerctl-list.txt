@@ -1,0 +1,3 @@
+SamplePlayer
+bad name
+mpv-example

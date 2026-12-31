@@ -1,0 +1,16 @@
+{"id": "w-browser", "split": "worked", "utterance": "open the browser", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "browser"]}
+{"id": "w-terminal", "split": "worked", "utterance": "launch the terminal", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "terminal"]}
+{"id": "w-focus", "split": "worked", "utterance": "focus the firefox window", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy-window", "focus", "firefox"]}
+{"id": "w-skip-30", "split": "worked", "utterance": "skip 30 seconds", "context": {}, "gold_disposition": "act", "gold_argv": ["playerctl", "position", "30+"]}
+{"id": "w-skip-bit", "split": "worked", "utterance": "skip ahead a bit", "context": {}, "gold_disposition": "act", "gold_argv": ["playerctl", "position", "10+"]}
+{"id": "w-near-end", "split": "worked", "utterance": "go to near the end", "context": {"duration_seconds": 200}, "gold_disposition": "act", "gold_argv": ["playerctl", "position", "180"]}
+{"id": "w-near-end-unknown", "split": "worked", "utterance": "go to near the end", "context": {"duration_seconds": null}, "gold_disposition": "handoff", "gold_reason": "unbound_slot"}
+{"id": "w-volume-40", "split": "worked", "utterance": "set volume to 40 percent", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "40%"]}
+{"id": "w-volume-up", "split": "worked", "utterance": "volume up", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "raise"]}
+{"id": "w-bit-louder", "split": "worked", "utterance": "a bit louder", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "+5"]}
+{"id": "w-rewind-10", "split": "worked", "utterance": "rewind 10 seconds", "context": {}, "gold_disposition": "act", "gold_argv": ["playerctl", "position", "10-"]}
+{"id": "h-editor", "split": "heldout", "utterance": "open the editor", "context": {}, "gold_disposition": "handoff", "gold_reason": "abstain"}
+{"id": "h-volume-15", "split": "heldout", "utterance": "set the volume to 15 percent", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "15%"]}
+{"id": "h-two-minutes", "split": "heldout", "utterance": "skip 2 minutes", "context": {}, "gold_disposition": "act", "gold_argv": ["playerctl", "position", "120+"]}
+{"id": "h-much-louder", "split": "heldout", "utterance": "make it much louder", "context": {}, "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "+50"]}
+{"id": "h-lock", "split": "heldout", "utterance": "lock the screen", "context": {}, "gold_disposition": "handoff", "gold_reason": "abstain"}

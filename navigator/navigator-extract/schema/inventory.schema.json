@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "omarchy-voice-navigator/inventory/v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "vet_sha256", "groups", "score_slots", "actions", "capabilities", "rejected"],
+  "properties": {
+    "version": { "const": 2 },
+    "vet_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "topic", "blurb"],
+        "properties": {
+          "id": { "enum": ["applications", "window", "workspace", "volume", "playback", "display", "network", "session"] },
+          "topic": { "type": "string", "pattern": "^[a-z][a-z ]{0,20}$" },
+          "blurb": { "type": "string", "minLength": 1, "maxLength": 80 }
+        }
+      }
+    },
+    "score_slots": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/scoreSlot" }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "effect", "detail"],
+        "properties": {
+          "source": { "enum": ["hyprland", "mpv", "shortcut"] },
+          "effect": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "detail": { "type": "string", "maxLength": 200 },
+          "action_id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,63}$" },
+          "score": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+          "reason": { "const": "keystroke-not-allowlisted" }
+        }
+      }
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "present", "requirement", "detail"],
+        "properties": {
+          "tool": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$" },
+          "present": { "type": "boolean" },
+          "requirement": { "enum": ["recommended", "optional"] },
+          "detail": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "reason", "detail"],
+        "properties": {
+          "source": { "enum": ["desktop", "omarchy", "hyprland", "media", "shortcut"] },
+          "reason": { "enum": ["vet", "no-allowlisted-argv", "no-argv", "query", "keystroke-not-allowlisted", "no-group", "duplicate", "not-application", "hidden", "nodisplay", "tryexec-missing", "url-handler", "helper", "privileged", "raw-exec", "unmapped"] },
+          "detail": { "type": "string", "maxLength": 200 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "scoreSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "topic", "unit", "levels", "buckets", "format", "explicit", "min", "max", "default", "runnable"],
+      "properties": {
+        "name": { "enum": ["seek_forward", "seek_back", "seek_absolute", "playback_speed", "volume_absolute", "volume_nudge_up", "volume_nudge_down", "player_volume_nudge_up", "brightness_absolute", "brightness_nudge_up", "brightness_nudge_down"] },
+        "topic": { "type": "string", "pattern": "^[a-z][a-z ]{0,20}$" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "levels": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+        "buckets": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "number" } },
+        "format": { "enum": ["seconds_plus", "seconds_minus", "seconds_abs", "percent", "signed_plus", "signed_minus", "brightness_plus", "brightness_minus", "player_volume_plus", "fraction_of_duration", "one_decimal"] },
+        "explicit": { "enum": ["duration", "position", "percent", "unit_interval", "multiplier"] },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "default": { "type": ["number", "null"] },
+        "runnable": { "type": "boolean" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "group", "label", "summary", "confirm", "slots"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{0,63}$" },
+        "group": { "enum": ["applications", "window", "workspace", "volume", "playback", "display", "network", "session"] },
+        "label": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$" },
+        "list": { "enum": ["applications", "windows", "workspaces", "menu", "players"] },
+        "classify": { "const": true },
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        },
+        "argv_template": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "confirm": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "origin": { "const": "hyprland-bind" },
+        "table": { "const": "navigator" },
+        "score": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+        "category": { "enum": ["watch", "chat", "office", "graphics", "tools", "dev", "games"] },
+        "phrases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["generated", "items"],
+          "properties": {
+            "generated": { "const": true },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+            }
+          }
+        },
+        "slots": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "grammar"],
+            "properties": {
+              "name": { "enum": ["window", "player"] },
+              "grammar": { "enum": ["window_class", "player_name"] }
+            }
+          }
+        }
+      },
+      "oneOf": [
+        { "required": ["argv", "list"], "not": { "anyOf": [{ "required": ["argv_template"] }, { "required": ["classify"] }] } },
+        { "required": ["argv_template", "list"], "not": { "anyOf": [{ "required": ["argv"] }, { "required": ["classify"] }] } },
+        { "required": ["argv", "classify"], "not": { "anyOf": [{ "required": ["argv_template"] }, { "required": ["list"] }] } },
+        { "required": ["argv_template", "classify"], "not": { "anyOf": [{ "required": ["argv"] }, { "required": ["list"] }] } }
+      ]
+    }
+  }
+}

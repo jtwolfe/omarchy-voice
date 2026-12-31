@@ -1,0 +1,6894 @@
+{
+  "version": 2,
+  "vet_sha256": "e10c4d9c052e15d6cc0e5147d2aaef21ea531642c2cb5d0c533f3307a0444258",
+  "groups": [
+    {
+      "id": "applications",
+      "topic": "applications",
+      "blurb": "Open an application"
+    },
+    {
+      "id": "display",
+      "topic": "display",
+      "blurb": "Change the display"
+    },
+    {
+      "id": "network",
+      "topic": "network",
+      "blurb": "Change the network"
+    },
+    {
+      "id": "playback",
+      "topic": "playback",
+      "blurb": "Control playback"
+    },
+    {
+      "id": "session",
+      "topic": "session",
+      "blurb": "Lock or leave the session"
+    },
+    {
+      "id": "volume",
+      "topic": "volume",
+      "blurb": "Change the volume"
+    },
+    {
+      "id": "window",
+      "topic": "window",
+      "blurb": "Focus or close an open window"
+    },
+    {
+      "id": "workspace",
+      "topic": "workspace",
+      "blurb": "Switch workspace"
+    }
+  ],
+  "score_slots": [
+    {
+      "name": "brightness_absolute",
+      "topic": "brightness",
+      "unit": "percent",
+      "levels": [
+        "dark",
+        "dim",
+        "medium",
+        "bright"
+      ],
+      "buckets": [
+        15,
+        40,
+        70,
+        100
+      ],
+      "format": "percent",
+      "explicit": "percent",
+      "min": 0,
+      "max": 100,
+      "default": null,
+      "runnable": true
+    },
+    {
+      "name": "brightness_nudge_down",
+      "topic": "brightness",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much dimmer"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        40
+      ],
+      "format": "brightness_minus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    },
+    {
+      "name": "brightness_nudge_up",
+      "topic": "brightness",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much brighter"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        40
+      ],
+      "format": "brightness_plus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    },
+    {
+      "name": "playback_speed",
+      "topic": "speed",
+      "unit": "multiplier",
+      "levels": [
+        "much slower",
+        "a bit slower",
+        "normal",
+        "a bit faster",
+        "fast",
+        "much faster"
+      ],
+      "buckets": [
+        0.5,
+        0.75,
+        1,
+        1.25,
+        1.5,
+        2
+      ],
+      "format": "one_decimal",
+      "explicit": "multiplier",
+      "min": 0.5,
+      "max": 2,
+      "default": null,
+      "runnable": false
+    },
+    {
+      "name": "player_volume_nudge_up",
+      "topic": "volume",
+      "unit": "fraction of full",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much louder"
+      ],
+      "buckets": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "format": "player_volume_plus",
+      "explicit": "unit_interval",
+      "min": 0.01,
+      "max": 1,
+      "default": 0.05,
+      "runnable": true
+    },
+    {
+      "name": "seek_absolute",
+      "topic": "seek",
+      "unit": "fraction of the track",
+      "levels": [
+        "the start",
+        "a little in",
+        "about a third",
+        "halfway",
+        "about two thirds",
+        "near the end"
+      ],
+      "buckets": [
+        0,
+        0.1,
+        0.33,
+        0.5,
+        0.67,
+        0.9
+      ],
+      "format": "fraction_of_duration",
+      "explicit": "position",
+      "min": 0,
+      "max": 86400,
+      "default": null,
+      "runnable": true
+    },
+    {
+      "name": "seek_back",
+      "topic": "seek",
+      "unit": "seconds",
+      "levels": [
+        "a little",
+        "a bit",
+        "a while",
+        "a long way",
+        "a very long way"
+      ],
+      "buckets": [
+        10,
+        30,
+        60,
+        180,
+        600
+      ],
+      "format": "seconds_minus",
+      "explicit": "duration",
+      "min": 1,
+      "max": 36000,
+      "default": 10,
+      "runnable": true
+    },
+    {
+      "name": "seek_forward",
+      "topic": "seek",
+      "unit": "seconds",
+      "levels": [
+        "a little",
+        "a bit",
+        "a while",
+        "a long way",
+        "a very long way"
+      ],
+      "buckets": [
+        10,
+        30,
+        60,
+        180,
+        600
+      ],
+      "format": "seconds_plus",
+      "explicit": "duration",
+      "min": 1,
+      "max": 36000,
+      "default": 10,
+      "runnable": true
+    },
+    {
+      "name": "volume_absolute",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": [
+        "quiet",
+        "medium",
+        "loud",
+        "full"
+      ],
+      "buckets": [
+        15,
+        40,
+        70,
+        100
+      ],
+      "format": "percent",
+      "explicit": "percent",
+      "min": 0,
+      "max": 100,
+      "default": null,
+      "runnable": true
+    },
+    {
+      "name": "volume_nudge_down",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much quieter"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "format": "signed_minus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    },
+    {
+      "name": "volume_nudge_up",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much louder"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "format": "signed_plus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "applications.gtklaunch.btopdesktop",
+      "group": "applications",
+      "label": "btop",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "btop.desktop"
+      ],
+      "summary": "btop",
+      "confirm": "btop",
+      "table": "navigator",
+      "category": "tools",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "btop"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.chromiumdesktop",
+      "group": "applications",
+      "label": "chromium",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "chromium.desktop"
+      ],
+      "summary": "Chromium",
+      "confirm": "Chromium",
+      "table": "navigator",
+      "category": "chat",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "chromium",
+          "browser"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.evincedesktop",
+      "group": "applications",
+      "label": "evince",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "evince.desktop"
+      ],
+      "summary": "Evince",
+      "confirm": "Evince",
+      "table": "navigator",
+      "category": "office",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "evince"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.footdesktop",
+      "group": "applications",
+      "label": "foot",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "foot.desktop"
+      ],
+      "summary": "Foot",
+      "confirm": "Foot",
+      "table": "navigator",
+      "category": "dev",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "foot",
+          "terminal"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.imvdesktop",
+      "group": "applications",
+      "label": "imv",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "imv.desktop"
+      ],
+      "summary": "imv",
+      "confirm": "imv",
+      "table": "navigator",
+      "category": "graphics",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "imv"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.libreofficewriterdesktop",
+      "group": "applications",
+      "label": "libreofficewriter",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "libreoffice-writer.desktop"
+      ],
+      "summary": "LibreOffice Writer",
+      "confirm": "LibreOffice Writer",
+      "table": "navigator",
+      "category": "office",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "libreoffice writer",
+          "libreoffice",
+          "writer"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.localsenddesktop",
+      "group": "applications",
+      "label": "localsend",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "localsend.desktop"
+      ],
+      "summary": "LocalSend",
+      "confirm": "LocalSend",
+      "table": "navigator",
+      "category": "chat",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "localsend"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.moonlightdesktop",
+      "group": "applications",
+      "label": "moonlight",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "moonlight.desktop"
+      ],
+      "summary": "Moonlight",
+      "confirm": "Moonlight",
+      "table": "navigator",
+      "category": "watch",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "moonlight"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.obsidiandesktop",
+      "group": "applications",
+      "label": "obsidian",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "obsidian.desktop"
+      ],
+      "summary": "Obsidian",
+      "confirm": "Obsidian",
+      "table": "navigator",
+      "category": "office",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "obsidian"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.gtklaunch.pintadesktop",
+      "group": "applications",
+      "label": "pinta",
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "pinta.desktop"
+      ],
+      "summary": "Pinta",
+      "confirm": "Pinta",
+      "table": "navigator",
+      "category": "graphics",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "pinta"
+        ]
+      },
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.1password",
+      "group": "applications",
+      "label": "1password",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "1password"
+      ],
+      "summary": "Launch 1Password or start its installer when missing.",
+      "confirm": "Launch 1Password or start",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.about",
+      "group": "applications",
+      "label": "about",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "about"
+      ],
+      "summary": "Launch the fastfetch TUI that gives information about the current system.",
+      "confirm": "Launch the fastfetch TUI",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.discord.community",
+      "group": "applications",
+      "label": "discord",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "discord",
+        "community"
+      ],
+      "summary": "Open the Omarchy Discord community in the Discord app or a browser.",
+      "confirm": "Open the Omarchy Discord",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.nautilus",
+      "group": "applications",
+      "label": "nautilus",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "nautilus"
+      ],
+      "summary": "Launch Files",
+      "confirm": "Launch Files",
+      "slots": [],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "files"
+        ]
+      }
+    },
+    {
+      "id": "applications.omarchy.launch.nautilus.cwd",
+      "group": "applications",
+      "label": "nautilus",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "nautilus",
+        "cwd"
+      ],
+      "summary": "Launch Files in the active terminal's current directory",
+      "confirm": "Launch Files in the",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.screensaver",
+      "group": "applications",
+      "label": "screensaver",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "screensaver"
+      ],
+      "summary": "Launch the Omarchy screensaver in the default terminal on the system with the correct font configuration.",
+      "confirm": "Launch the Omarchy screensaver",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.signal",
+      "group": "applications",
+      "label": "signal",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "signal"
+      ],
+      "summary": "Launch Signal or start its installer when missing.",
+      "confirm": "Launch Signal or start",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.spotify",
+      "group": "applications",
+      "label": "spotify",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "launch",
+        "spotify"
+      ],
+      "summary": "Launch Spotify or start its installer when missing.",
+      "confirm": "Launch Spotify or start",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpscontactsgooglecom",
+      "group": "applications",
+      "label": "googlecontacts",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://contacts.google.com/"
+      ],
+      "summary": "Google Contacts",
+      "confirm": "Google Contacts",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpsdiscordcomchannelsme",
+      "group": "applications",
+      "label": "discord",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://discord.com/channels/@me"
+      ],
+      "summary": "Discord",
+      "confirm": "Discord",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpslaunchpad37signalscom",
+      "group": "applications",
+      "label": "basecamp",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://launchpad.37signals.com"
+      ],
+      "summary": "Basecamp",
+      "confirm": "Basecamp",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpsmapsgooglecom",
+      "group": "applications",
+      "label": "googlemaps",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://maps.google.com"
+      ],
+      "summary": "Google Maps",
+      "confirm": "Google Maps",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpsmessagesgooglecom-ce09108b",
+      "group": "applications",
+      "label": "googlemessages",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://messages.google.com/web/conversations"
+      ],
+      "summary": "Google Messages",
+      "confirm": "Google Messages",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpsphotosgooglecom",
+      "group": "applications",
+      "label": "googlephotos",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://photos.google.com/"
+      ],
+      "summary": "Google Photos",
+      "confirm": "Google Photos",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpswebwhatsappcom",
+      "group": "applications",
+      "label": "whatsapp",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://web.whatsapp.com/"
+      ],
+      "summary": "WhatsApp",
+      "confirm": "WhatsApp",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpswwwnetflixcom",
+      "group": "applications",
+      "label": "netflix",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://www.netflix.com"
+      ],
+      "summary": "Netflix",
+      "confirm": "Netflix",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpsxcom",
+      "group": "applications",
+      "label": "x",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://x.com/"
+      ],
+      "summary": "X",
+      "confirm": "X",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchylaunchwebapp.httpsyoutubecom",
+      "group": "applications",
+      "label": "youtube",
+      "list": "applications",
+      "argv": [
+        "omarchy-launch-webapp",
+        "https://youtube.com/"
+      ],
+      "summary": "YouTube",
+      "confirm": "YouTube",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "display.brightnessctl.set.5.minus",
+      "group": "display",
+      "label": "5-minus",
+      "list": "menu",
+      "argv": [
+        "brightnessctl",
+        "set",
+        "5%-"
+      ],
+      "summary": "Brightness down one step",
+      "confirm": "Brightness down one step",
+      "slots": []
+    },
+    {
+      "id": "display.brightnessctl.set.5.plus",
+      "group": "display",
+      "label": "5-plus",
+      "list": "menu",
+      "argv": [
+        "brightnessctl",
+        "set",
+        "5%+"
+      ],
+      "summary": "Brightness up one step",
+      "confirm": "Brightness up one step",
+      "slots": []
+    },
+    {
+      "id": "display.brightnessctl.set.level.brightness-absolute",
+      "group": "display",
+      "label": "set",
+      "list": "menu",
+      "argv_template": [
+        "brightnessctl",
+        "set",
+        "{level}"
+      ],
+      "summary": "Set the brightness",
+      "confirm": "Brightness set",
+      "score": "brightness_absolute",
+      "slots": []
+    },
+    {
+      "id": "display.brightnessctl.set.level.brightness-nudge-down",
+      "group": "display",
+      "label": "nudge-down",
+      "list": "menu",
+      "argv_template": [
+        "brightnessctl",
+        "set",
+        "{level}"
+      ],
+      "summary": "Lower the brightness by an amount",
+      "confirm": "Brightness set",
+      "score": "brightness_nudge_down",
+      "slots": []
+    },
+    {
+      "id": "display.brightnessctl.set.level.brightness-nudge-up",
+      "group": "display",
+      "label": "nudge-up",
+      "list": "menu",
+      "argv_template": [
+        "brightnessctl",
+        "set",
+        "{level}"
+      ],
+      "summary": "Raise the brightness by an amount",
+      "confirm": "Brightness set",
+      "score": "brightness_nudge_up",
+      "slots": []
+    },
+    {
+      "id": "display.hyprctl.dispatch.fullscreen",
+      "group": "window",
+      "label": "fullscreen",
+      "classify": true,
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "fullscreen"
+      ],
+      "summary": "Fullscreen the window",
+      "confirm": "Fullscreen the window",
+      "slots": [],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "fullscreen"
+        ]
+      }
+    },
+    {
+      "id": "display.omarchy.capture.qr",
+      "group": "display",
+      "label": "qr",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "capture",
+        "qr"
+      ],
+      "summary": "Decode a QR code from a screenshot region",
+      "confirm": "Decode a QR code",
+      "slots": []
+    },
+    {
+      "id": "display.omarchy.capture.screenrecording.withdesktopaudio",
+      "group": "display",
+      "label": "with-desktop-audio",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "capture",
+        "screenrecording",
+        "--with-desktop-audio"
+      ],
+      "summary": "Start or stop screen recording",
+      "confirm": "Start or stop screen",
+      "slots": []
+    },
+    {
+      "id": "display.omarchy.capture.screenshot.region",
+      "group": "display",
+      "label": "region",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "capture",
+        "screenshot",
+        "region"
+      ],
+      "summary": "Take a screenshot",
+      "confirm": "Take a screenshot",
+      "slots": []
+    },
+    {
+      "id": "display.omarchy.capture.text",
+      "group": "display",
+      "label": "text",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "capture",
+        "text"
+      ],
+      "summary": "Extract text from a screenshot region with OCR",
+      "confirm": "Extract text from a",
+      "slots": []
+    },
+    {
+      "id": "display.omarchy.hyprland.window.tiled.fullscreen.toggle",
+      "group": "display",
+      "label": "toggle",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "hyprland",
+        "window",
+        "tiled",
+        "fullscreen",
+        "toggle"
+      ],
+      "summary": "Toggle tiled fullscreen for the focused Hyprland window",
+      "confirm": "Toggle tiled fullscreen for",
+      "slots": []
+    },
+    {
+      "id": "display.wtype.k.f",
+      "group": "display",
+      "label": "netflix-fullscreen",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "f"
+      ],
+      "summary": "Fullscreen Netflix",
+      "confirm": "Fullscreen Netflix",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "network.omarchy.bluetooth.device.connect.001122334455",
+      "group": "network",
+      "label": "001122334455",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "bluetooth",
+        "device",
+        "connect",
+        "00:11:22:33:44:55"
+      ],
+      "summary": "Control a Bluetooth device",
+      "confirm": "Control a Bluetooth device",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.left",
+      "group": "playback",
+      "label": "netflix-back",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "Left"
+      ],
+      "summary": "Seek back on Netflix",
+      "confirm": "Seek back on Netflix",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.m",
+      "group": "playback",
+      "label": "netflix-mute",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "m"
+      ],
+      "summary": "Mute Netflix",
+      "confirm": "Mute Netflix",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.right",
+      "group": "playback",
+      "label": "netflix-forward",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "Right"
+      ],
+      "summary": "Seek forward on Netflix",
+      "confirm": "Seek forward on Netflix",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.space",
+      "group": "playback",
+      "label": "netflix-play",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "space"
+      ],
+      "summary": "Play or pause Netflix",
+      "confirm": "Play or pause Netflix",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.xf86audionext",
+      "group": "playback",
+      "label": "next",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "XF86AudioNext"
+      ],
+      "summary": "Next track",
+      "confirm": "Next track",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.xf86audioplay",
+      "group": "playback",
+      "label": "play-pause",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "XF86AudioPlay"
+      ],
+      "summary": "Play or pause",
+      "confirm": "Play or pause",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.xf86audioprev",
+      "group": "playback",
+      "label": "previous",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "XF86AudioPrev"
+      ],
+      "summary": "Previous track",
+      "confirm": "Previous track",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "playback.wtype.k.xf86audiostop",
+      "group": "playback",
+      "label": "stop",
+      "classify": true,
+      "argv": [
+        "wtype",
+        "-k",
+        "XF86AudioStop"
+      ],
+      "summary": "Stop playback",
+      "confirm": "Stop playback",
+      "table": "navigator",
+      "slots": []
+    },
+    {
+      "id": "session.omarchy.system.lock",
+      "group": "session",
+      "label": "lock",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "system",
+        "lock"
+      ],
+      "summary": "Lock the computer and turn off the display",
+      "confirm": "Locking",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.input.mute",
+      "group": "volume",
+      "label": "mute",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "input",
+        "mute"
+      ],
+      "summary": "Toggle microphone mute. Drives the hardware mic-mute LED on laptops that expose one.",
+      "confirm": "Toggle microphone mute. Drives",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.input.set.default.43.alsainputpci0-ae8b0a2e",
+      "group": "volume",
+      "label": "alsainputpci-0000001f3analog-ste",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "input",
+        "set",
+        "default",
+        "43",
+        "alsa_input.pci-0000_00_1f.3.analog-stereo"
+      ],
+      "summary": "Set the default audio input and move active streams",
+      "confirm": "Set the default audio",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.set.default.42.alsaoutputpc-13a1de8c",
+      "group": "volume",
+      "label": "alsaoutputpci-0000001f3analog-st",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "set",
+        "default",
+        "42",
+        "alsa_output.pci-0000_00_1f.3.analog-stereo"
+      ],
+      "summary": "Set the default audio output and move active streams",
+      "confirm": "Set the default audio",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.sink",
+      "group": "volume",
+      "label": "sink",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "sink"
+      ],
+      "summary": "Print the sink whose volume and mute a given output really uses",
+      "confirm": "Print the sink whose",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.sink.omarchyspeakertuning",
+      "group": "volume",
+      "label": "omarchyspeakertuning",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "sink",
+        "omarchy_speaker_tuning"
+      ],
+      "summary": "Print the sink whose volume and mute a given output really uses",
+      "confirm": "Print the sink whose",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.switch",
+      "group": "volume",
+      "label": "switch",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "switch"
+      ],
+      "summary": "Switch between audio outputs while preserving the mute status",
+      "confirm": "Switch between audio outputs",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.1",
+      "group": "volume",
+      "label": "1",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "+1"
+      ],
+      "summary": "Adjust output volume and show the Omarchy OSD",
+      "confirm": "Adjust output volume and",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.level.volume-absolute",
+      "group": "volume",
+      "label": "set",
+      "list": "menu",
+      "argv_template": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "{level}"
+      ],
+      "summary": "Set the output volume",
+      "confirm": "Volume set",
+      "score": "volume_absolute",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.level.volume-nudge-down",
+      "group": "volume",
+      "label": "nudge-down",
+      "list": "menu",
+      "argv_template": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "{level}"
+      ],
+      "summary": "Lower the output volume by an amount",
+      "confirm": "Volume down",
+      "score": "volume_nudge_down",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.level.volume-nudge-up",
+      "group": "volume",
+      "label": "nudge-up",
+      "list": "menu",
+      "argv_template": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "{level}"
+      ],
+      "summary": "Raise the output volume by an amount",
+      "confirm": "Volume up",
+      "score": "volume_nudge_up",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.lower",
+      "group": "volume",
+      "label": "lower",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "lower"
+      ],
+      "summary": "Adjust output volume and show the Omarchy OSD",
+      "confirm": "Volume down",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.mutetoggle",
+      "group": "volume",
+      "label": "mute",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "mute-toggle"
+      ],
+      "summary": "Adjust output volume and show the Omarchy OSD",
+      "confirm": "Mute toggled",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.raise",
+      "group": "volume",
+      "label": "raise",
+      "list": "menu",
+      "argv": [
+        "omarchy",
+        "audio",
+        "output",
+        "volume",
+        "raise"
+      ],
+      "summary": "Adjust output volume and show the Omarchy OSD",
+      "confirm": "Volume up",
+      "slots": []
+    },
+    {
+      "id": "window.hyprctl.dispatch.closewindow.classwindow",
+      "group": "window",
+      "label": "close-app",
+      "summary": "Close a window",
+      "confirm": "Close a window",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "close"
+        ]
+      },
+      "slots": [
+        {
+          "name": "window",
+          "grammar": "window_class"
+        }
+      ],
+      "list": "windows",
+      "argv_template": [
+        "hyprctl",
+        "dispatch",
+        "closewindow",
+        "class:{window}"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.focuswindow.classwindow",
+      "group": "window",
+      "label": "focus-app",
+      "summary": "Focus a window",
+      "confirm": "Focus a window",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus",
+          "switch"
+        ]
+      },
+      "slots": [
+        {
+          "name": "window",
+          "grammar": "window_class"
+        }
+      ],
+      "list": "windows",
+      "argv_template": [
+        "hyprctl",
+        "dispatch",
+        "focuswindow",
+        "class:{window}"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.killactive",
+      "group": "window",
+      "label": "killactive",
+      "classify": true,
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "killactive"
+      ],
+      "summary": "Close the window",
+      "confirm": "Close the window",
+      "slots": [],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.d",
+      "group": "window",
+      "label": "focus-down",
+      "summary": "Focus down",
+      "confirm": "Focus down",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus down"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "d"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.l",
+      "group": "window",
+      "label": "focus-left",
+      "summary": "Focus left",
+      "confirm": "Focus left",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus left"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "l"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.r",
+      "group": "window",
+      "label": "focus-right",
+      "summary": "Focus right",
+      "confirm": "Focus right",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus right"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "r"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.u",
+      "group": "window",
+      "label": "focus-up",
+      "summary": "Focus up",
+      "confirm": "Focus up",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus up"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "u"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movetoworkspace.workspace",
+      "group": "window",
+      "label": "move-window",
+      "summary": "Move to workspace",
+      "confirm": "Move to workspace",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "move"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movetoworkspace",
+        "{workspace}"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movetoworkspacesilent.workspace",
+      "group": "window",
+      "label": "send-window",
+      "summary": "Send to workspace",
+      "confirm": "Send to workspace",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "send"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movetoworkspacesilent",
+        "{workspace}"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movewindow.l",
+      "group": "window",
+      "label": "move-left",
+      "summary": "Move left",
+      "confirm": "Move left",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "move left"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movewindow",
+        "l"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.movewindow.r",
+      "group": "window",
+      "label": "move-right",
+      "summary": "Move right",
+      "confirm": "Move right",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "move right"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movewindow",
+        "r"
+      ]
+    },
+    {
+      "id": "window.hyprctl.dispatch.togglefloating",
+      "group": "window",
+      "label": "float",
+      "summary": "Float the window",
+      "confirm": "Float the window",
+      "table": "navigator",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "float"
+        ]
+      },
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "togglefloating"
+      ]
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.1",
+      "group": "workspace",
+      "label": "1",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "1"
+      ],
+      "summary": "Switch to workspace 1",
+      "confirm": "Workspace 1",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.10",
+      "group": "workspace",
+      "label": "10",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "10"
+      ],
+      "summary": "Switch to workspace 10",
+      "confirm": "Workspace 10",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.2",
+      "group": "workspace",
+      "label": "2",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "2"
+      ],
+      "summary": "Switch to workspace 2",
+      "confirm": "Workspace 2",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.3",
+      "group": "workspace",
+      "label": "3",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "3"
+      ],
+      "summary": "Switch to workspace 3",
+      "confirm": "Workspace 3",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.4",
+      "group": "workspace",
+      "label": "4",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "4"
+      ],
+      "summary": "Switch to workspace 4",
+      "confirm": "Workspace 4",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.5",
+      "group": "workspace",
+      "label": "5",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "5"
+      ],
+      "summary": "Switch to workspace 5",
+      "confirm": "Workspace 5",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.6",
+      "group": "workspace",
+      "label": "6",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "6"
+      ],
+      "summary": "Switch to workspace 6",
+      "confirm": "Workspace 6",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.7",
+      "group": "workspace",
+      "label": "7",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "7"
+      ],
+      "summary": "Switch to workspace 7",
+      "confirm": "Workspace 7",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.8",
+      "group": "workspace",
+      "label": "8",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "8"
+      ],
+      "summary": "Switch to workspace 8",
+      "confirm": "Workspace 8",
+      "slots": []
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.9",
+      "group": "workspace",
+      "label": "9",
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "9"
+      ],
+      "summary": "Switch to workspace 9",
+      "confirm": "Workspace 9",
+      "slots": []
+    }
+  ],
+  "capabilities": [
+    {
+      "source": "mpv",
+      "effect": "seek_relative",
+      "detail": "mpv IPC seek is not an allowlisted argv. The runnable form is playerctl position.",
+      "score": "seek_forward"
+    },
+    {
+      "source": "mpv",
+      "effect": "set_speed",
+      "detail": "Playback speed is not an allowlisted argv yet.",
+      "score": "playback_speed"
+    },
+    {
+      "source": "shortcut",
+      "effect": "fullscreen",
+      "detail": "F toggles fullscreen.",
+      "action_id": "display.omarchy.hyprland.window.tiled.fullscreen.toggle"
+    },
+    {
+      "source": "shortcut",
+      "effect": "jump_start",
+      "detail": "Home or 0 jumps to the start.",
+      "reason": "keystroke-not-allowlisted"
+    },
+    {
+      "source": "shortcut",
+      "effect": "mute",
+      "detail": "M toggles mute.",
+      "action_id": "volume.omarchy.audio.output.volume.mutetoggle"
+    },
+    {
+      "source": "shortcut",
+      "effect": "play_pause",
+      "detail": "Space or K plays or pauses.",
+      "reason": "keystroke-not-allowlisted"
+    },
+    {
+      "source": "shortcut",
+      "effect": "seek_back",
+      "detail": "Left or J seeks back 10 seconds.",
+      "reason": "keystroke-not-allowlisted"
+    },
+    {
+      "source": "shortcut",
+      "effect": "seek_forward",
+      "detail": "Right or L seeks forward 10 seconds.",
+      "reason": "keystroke-not-allowlisted"
+    },
+    {
+      "source": "shortcut",
+      "effect": "volume_down",
+      "detail": "Down lowers the volume one step.",
+      "action_id": "volume.omarchy.audio.output.volume.lower"
+    },
+    {
+      "source": "shortcut",
+      "effect": "volume_up",
+      "detail": "Up raises the volume one step.",
+      "action_id": "volume.omarchy.audio.output.volume.raise"
+    }
+  ],
+  "probes": [
+    {
+      "tool": "brightnessctl",
+      "present": true,
+      "requirement": "optional",
+      "detail": "brightnessctl is available"
+    },
+    {
+      "tool": "dotool",
+      "present": false,
+      "requirement": "optional",
+      "detail": "optional: dotool \u2014 key injection when wtype and ydotool are absent"
+    },
+    {
+      "tool": "omarchy-window",
+      "present": false,
+      "requirement": "optional",
+      "detail": "optional: omarchy-window \u2014 focus and close a window by class; not part of Omarchy 4.5"
+    },
+    {
+      "tool": "playerctl",
+      "present": false,
+      "requirement": "recommended",
+      "detail": "recommended: playerctl \u2014 enables precise seek and media control for any player"
+    },
+    {
+      "tool": "wpctl",
+      "present": true,
+      "requirement": "optional",
+      "detail": "wpctl is available"
+    },
+    {
+      "tool": "wtype",
+      "present": true,
+      "requirement": "optional",
+      "detail": "wtype is available"
+    },
+    {
+      "tool": "ydotool",
+      "present": false,
+      "requirement": "optional",
+      "detail": "optional: ydotool \u2014 key injection when wtype is absent"
+    }
+  ],
+  "rejected": [
+    {
+      "source": "desktop",
+      "reason": "helper",
+      "detail": "fcitx5-configtool.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "helper",
+      "detail": "gcr-prompter.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "helper",
+      "detail": "libreoffice-startcenter.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "hidden",
+      "detail": "hidden-tool.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "nodisplay",
+      "detail": "org.gnome.Software.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "privileged",
+      "detail": "pkexec-settings.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "tryexec-missing",
+      "detail": "missing-tryexec.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "url-handler",
+      "detail": "chromium-url-handler.desktop"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "chromium is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "chromium is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "disktree is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "evince is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "foot is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "libreoffice is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "nautilus is not on the allowlist"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch aether is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch basecamp is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch btop is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch chromium is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch cliamp is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch cmake-gui is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch com.github.pintaproject.pinta is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch com.moonlight_stream.moonlight is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch cups is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch discord: too few arguments"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch disktree is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch fcitx5-configtool is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch fcitx5-wayland-launcher is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch foot is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch foot-server is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch footclient is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch gcr-prompter is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch gcr-viewer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch gliff is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch gnome-disk-image-mounter is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch gnome-disk-image-writer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch google contacts is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch google maps is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch google messages is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch google photos is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch grok-bot is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch hey is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch hype is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch imv is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch imv-dir is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch li.oever.aether.url-handler is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-base is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-calc is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-draw is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-impress is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-math is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-startcenter is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-writer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch libreoffice-xsltfilter is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch limine-snapper-restore is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch localsend is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch monologue is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch mpv is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch nautilus-autorun-software is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch netflix is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch nvim is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch obsidian is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch omacalc is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch omacut is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch omarchy-browser is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch omasnap is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch omawrite is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.fcitx.fcitx5 is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.fcitx.fcitx5-qt5-gui-wrapper is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.fcitx.fcitx5-qt6-gui-wrapper is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.freedesktop.xwayland is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.diskutility is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.evince is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.evince-previewer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.nautilus is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.nautiluspreviewer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.papers is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnome.papers-previewer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.gnupg.pinentry-qt is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch org.quickshell is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch qv4l2 is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch qvidcap is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch signed is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch superwhisper is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch superwhisper-url is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch system-config-printer is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch user-dirs-update-gtk is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch uuctl is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch whatsapp is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch x is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch xdg-desktop-portal-gtk is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch youtube is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "omarchy launch zoom is not available to voice"
+    },
+    {
+      "source": "desktop",
+      "reason": "vet",
+      "detail": "papers is not on the allowlist"
+    },
+    {
+      "source": "hyprland",
+      "reason": "no-group",
+      "detail": "[\"hyprctl\",\"dispatch\",\"centerwindow\"]"
+    },
+    {
+      "source": "hyprland",
+      "reason": "no-group",
+      "detail": "[\"hyprctl\",\"dispatch\",\"cyclenext\"]"
+    },
+    {
+      "source": "hyprland",
+      "reason": "no-group",
+      "detail": "[\"hyprctl\",\"dispatch\",\"pin\"]"
+    },
+    {
+      "source": "hyprland",
+      "reason": "no-group",
+      "detail": "[\"hyprctl\",\"dispatch\",\"togglefloating\"]"
+    },
+    {
+      "source": "hyprland",
+      "reason": "no-group",
+      "detail": "[\"hyprctl\",\"dispatch\",\"togglesplit\"]"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch __lua is not available to voice"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch dpms: too few arguments"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch focusmonitor: too few arguments"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch focuswindow: too few arguments"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch movefocus: too few arguments"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch movetoworkspace: too few arguments"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl dispatch movetoworkspacesilent: too few arguments"
+    },
+    {
+      "source": "hyprland",
+      "reason": "vet",
+      "detail": "hyprctl keyword is not available to voice"
+    },
+    {
+      "source": "media",
+      "reason": "duplicate",
+      "detail": "[\"omarchy\",\"audio\",\"output\",\"volume\",\"lower\"]"
+    },
+    {
+      "source": "media",
+      "reason": "duplicate",
+      "detail": "[\"omarchy\",\"audio\",\"output\",\"volume\",\"mute-toggle\"]"
+    },
+    {
+      "source": "media",
+      "reason": "duplicate",
+      "detail": "[\"omarchy\",\"audio\",\"output\",\"volume\",\"raise\"]"
+    },
+    {
+      "source": "media",
+      "reason": "query",
+      "detail": "brightnessctl get"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": ""
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": ""
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": ""
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "add migration"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "app"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "app"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "aur add"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "browser"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "captive portal"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "clone"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "config"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "disable"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "dismiss"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "display ddc"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "done"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "editor"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "enabled"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "file"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "floating terminal with presentation"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "font"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "handler hey"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "handler zoom"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "herdr keybindings"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "images"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "info"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "install"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "install"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "install"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "keyboard"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "keyboard mute"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "list"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "list"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "match"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "match device tree"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "missing"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "monitor focused apple"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "monitor internal"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "monitor internal mirror"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "openclaw"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "or focus"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "or focus tui"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "or focus webapp"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "password"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "plugin"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "power"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "present"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "preview"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "prompt"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "qr"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "remove"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "remove"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "remove"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "remove"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "restart"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "select"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "send"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "set"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "sink availability"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "speedtest"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "speedtest"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "stats"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "status"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "status"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "superwhisper"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "terminal"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "tmux keybindings"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "toggle"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "toggle disabled"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "toggle enabled"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "touchpad"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "touchscreen"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "tui"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "unlink"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "update"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "voxtype"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "webapp"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "window close all"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "window minimize"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "window pop"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "workspace layout current"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-argv",
+      "detail": "workspace layout toggle"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"battery\",\"present\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"display\",\"text\",\"size\",\"16\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"display\",\"text\",\"size\",\"reset\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"display\",\"text\",\"size\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"focus\",\"app\",\"Slack\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"monitor\",\"scaling\",\"1.6\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"monitor\",\"scaling\",\"down\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"monitor\",\"scaling\",\"up\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"monitor\",\"scaling\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"window\",\"gaps\",\"toggle\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"window\",\"single\",\"square\",\"aspect\",\"toggle\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"window\",\"transparency\",\"toggle\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"hyprland\",\"window\",\"width\",\"save\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"reminder\",\"5\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"reminder\",\"clear\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"reminder\",\"show\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"theme\",\"bg\",\"current\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"theme\",\"bg\",\"next\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"theme\",\"current\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"theme\",\"list\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"theme\",\"list\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"toggle\",\"animations\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"toggle\",\"bar\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"toggle\",\"idle\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"toggle\",\"nightlight\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"toggle\",\"screensaver\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"toggle\",\"suspend\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "no-group",
+      "detail": "[\"omarchy\",\"version\"]"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent account exec"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent account home"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent account state"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent account transfer"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage agy"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage claude"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage codex"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage copilot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage cursor"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage deepseek"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage devin"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage fireworks"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage grok"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage grokbot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage hermes"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage kimchi"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage kimi"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage local"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage minimax"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage muse"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage ollama"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage opencode"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage openrouter"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage qwen"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage synthetic"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage vibe"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy agent usage zai"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy apply hardware"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy apply lock"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy apply n1x gpu memory"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy apply pacman"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy apply system"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy bar text color"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy battery low"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy boot direct"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy branding about-animation"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy capture region"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy capture screenrecording process"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy capture webcam list"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy channel set"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy chromium add feature"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy chromium copy url host"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy chromium ytdlp host"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy clipboard open"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy clipboard paste file"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy clipboard paste text"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy cmd browser handoff"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy cmd default browser"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy cmd terminal cwd"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy crash watch"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy dev install ydoo"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy dev notification demo"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy dictation use"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy done"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy drive password"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy git url check"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hibernation remove"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hibernation setup"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hw apple silicon"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hw clamshell"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hw fingerprint"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hw laptop closed"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hw n1x"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hw wait camera access"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hyprland monitor clamshell"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hyprland monitor external active"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hyprland monitor modeless"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hyprland reload guard"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hyprland session lock stranded"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy hyprland session locked"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy i18n"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy input method"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install ai chatgpt"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install ai claude"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install ai hermes"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install ai openclaw"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install ai t3 code"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install chromium claude"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install dev-env"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install dictation superwhisper"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install dictation voxtype"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install docker dbs"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install gaming battlenet"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install gaming gpu-lib32"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install gaming heroic"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install gaming lutris"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install gaming steam"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install gaming xbox-controllers"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install hermes cli"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install openclaw cli"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install preinstalls"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service 1password"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service dropbox"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service nordvpn"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service once"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service signal"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service spotify"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service sunshine"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install service tailscale"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install t3code app"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy install terminal"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy installed service dropbox"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy installed service tailscale"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy kernel"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy launch docker tui"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy launch shell"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy lifecycle dispatch"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy locale generate"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy menu emoji insert"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy mise default tools"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy n1x probe"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy network wifi connected"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy notification wait"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy pkg add"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy pkg aur install"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy pkg defaults"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy pkg drop"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy pkg install"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy pkg remove"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy plugin catalog"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy plymouth reset"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy plymouth set"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy plymouth set by theme"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy provision first run"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy provision hardware"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy provision owner"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy provision user"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy refresh limine"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy refresh pacman"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy refresh plymouth"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy refresh sddm"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy reinstall"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy reinstall pkgs"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai amp"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai chatgpt"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai claude"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai grok bot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai hermes"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai lm studio"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai ollama"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai openclaw"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai perplexity"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove ai t3 code"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove browser"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove dev env"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove dictation superwhisper"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove dictation voxtype"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove gaming heroic"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove gaming lutris"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove gaming minecraft"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove gaming retroarch"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove gaming steam"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove gaming xbox-controllers"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove launcher entry"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove security fido2"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove security fingerprint"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove security sshd"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove security sudoless docker"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove service 1password"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove service dropbox"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove service sunshine"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy remove service tailscale"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy restart gum"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy restart trackpad"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy security functions"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup direct boot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup factory reset"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup input"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup security fido2"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup security fingerprint"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup security sshd"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy setup security sudoless docker"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy shell config"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy sleep disabled"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy snapshot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy state"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy sudo docker"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy sudo keepalive"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy sudo passwordless"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy system factory reset finish"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy system lid close"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy system lid inhibit"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy system sleep lock"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy system sleep monitor"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme bg boot intro"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme color"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme colors from alacritty"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme osc"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set browser"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set browser policy"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set claude"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set fcitx5"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set foot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set glass"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set gnome"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set herdr machines"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set hermes"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set hunk"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set keyboard"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set keyboard asus rog"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set keyboard f16"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set obsidian"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set pi"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set t3code"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set templates"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set tmux"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy theme set vscode"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy toggle hybrid gpu"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy toggle input device"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update boot"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update firmware"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update keyring"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update lock"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update orphan pkgs"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update pacman"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update pacman guard"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update pkg prune"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update requires free space"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update status"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update stay awake"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update system pkgs"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update system pkgs when conflicted"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update time"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy update user notify"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy upgrade to quattro"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy version branch"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy webapp window class"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy windows key"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "hidden or sudo: omarchy windows vm"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "logout is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent --inline is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent account is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent crash is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent usage-update is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent usage-update is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy agent usage-update is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy ascii Omarchy is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy audio source is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy audio tuning is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy audio tuning is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy audio tuning is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy bar move is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy bar put is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy bar set is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy bar use is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy branding about is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy branding about is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy branding about is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy branding screensaver is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy branding screensaver is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy branding screensaver is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy brightness display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy capture screenrecording-with-webcam is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy capture webcam is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy channel current is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy cmd missing is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy cmd present is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy crash mute is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy crash mute is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy crash mute is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy crash mute is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default agent is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default agent is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default agent is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default browser is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default browser is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default dictation is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default dictation is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default terminal is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy default terminal is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev benchmark is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev benchmark is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev benchmark is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev benchmark is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev font is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev font is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev link is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev pkg-test is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev pkg-test is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev status is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev theme-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev theme-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev theme-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev ui-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev ui-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev ui-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dev ui-preview is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dictation start is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dictation toggle is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dns Cloudflare is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dns Custom is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dns is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dock pin is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy dock position is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy drive select is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy font cjk is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy font cjk is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy font cjk is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy font current is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy font list is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy font list is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy games retro is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy games retro is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hibernation available is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hook install is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw aarch64 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw aarch64 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw aarch64 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw aarch64 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw aarch64 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw asus is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw asus is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw asus is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw dell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw dell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw dell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw dell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw display is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw elgato is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw external is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw framework16 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw hybrid is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw intel is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw intel is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw intel is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw laptop is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw nvidia is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw nvidia is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw nvidia is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw nvidia is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw platform is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw recover is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw surface is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw touchpad is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw touchscreen is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw vm is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw vulkan is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw webcam is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hw x86 is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland corners is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland corners is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland monitor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland monitor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland monitor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland window is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland window is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland workspace is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy hyprland workspace is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install and is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install browser is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install browser is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install camera is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install chromium is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install chromium is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install chromium is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install gaming is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install gaming is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install gaming is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install service is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy install video is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy language da is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy language is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy language list is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy launch battlenet is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy launch battlenet is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy launch config-editor is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy launch terminal: unexpected argument 'herdr'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy launch terminal: unexpected argument 'tmux'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu clipboard is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu emoji is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu input is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu keybindings is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu refresh is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu select is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu summon is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu timezone is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy menu toggle is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy migrate notify is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy monitor state is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy network band is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy network band is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy network band is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy notification battery is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy notification time is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy notification weather is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy openclaw onboard is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy osd -i is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy pkg aur is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy plugin add is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy plugin enable is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy plugin validate is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy plymouth current is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy plymouth list is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy plymouth switcher is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy power present is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy powerprofiles init is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh applications is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh chromium is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh herdr is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh hyprland is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh hyprsunset is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh shell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy refresh tmux is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy reinstall configs is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy reminder show: unexpected argument '--json'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy reminder: unexpected argument '-i'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy remove gaming is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy remove gaming is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy remove gaming is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy remove preinstalls is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy remove service is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy remove service is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart audio is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart bluetooth is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart btop is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart helix is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart herdr is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart hyprctl is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart hyprsunset is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart opencode is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart shell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart terminal is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart tmux is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart wifi is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy restart xcompose is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy screenrecord is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy screensaver is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy screenshot is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy setup git is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy setup keyboard is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy setup security is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy share clipboard is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy share file is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy shell shell is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy show logo is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy system wake is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy tailscale receive is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy tailscale receive is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy tailscale send is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy tailscale send is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme bg-switcher is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme bg: unexpected argument 'cache'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme bg: unexpected argument 'disable'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme bg: unexpected argument 'install'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme bg: unexpected argument 'toggle'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme bg: unexpected argument '~/Pictures/background.png'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme dir is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme extras is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme install is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme refresh is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme switcher is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy theme update is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'capture'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'desktop'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'desktop'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'desktop'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'off'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'off'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'on'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'on'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'silencing'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'stay-awake'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy toggle: unexpected argument 'sync'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy transcode --path is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy transcode ascii is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy transcode ascii is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy transcode is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy transcode ~/Pictures/background.heic is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy transcode ~/Videos/demo.mov is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy tui remove is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy update analyze is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy update aur is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy update available is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy update confirm is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy update dev is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy update mise is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy version: unexpected argument 'channel'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy version: unexpected argument 'pkgs'"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy voxtype config is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy voxtype model is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy weather icon is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy weather location is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy weather status is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "omarchy webapp remove is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "reboot is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "shutdown is not available to voice"
+    },
+    {
+      "source": "omarchy",
+      "reason": "vet",
+      "detail": "unexpected argument 'with'"
+    }
+  ]
+}

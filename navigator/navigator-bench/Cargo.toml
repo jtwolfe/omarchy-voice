@@ -1,0 +1,19 @@
+[package]
+name = "navigator-bench"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+description = "CPU latency benchmark for classic Laya checkpoints"
+license = "Apache-2.0"
+
+[[bin]]
+name = "navigator-bench"
+path = "src/main.rs"
+
+[dependencies]
+bench-core = { path = "../bench-core" }
+# crates.io has no `laya-onnx` release. The 0.1.0 package lives in the upstream
+# repo under laya-rust/; Cargo.lock pins the fetched commit.
+laya-onnx = { git = "https://github.com/NandhaKishorM/laya", version = "0.1.0" }
+serde_json = "1"

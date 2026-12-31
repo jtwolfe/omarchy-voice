@@ -1,0 +1,20 @@
+{"id": "b2s-firefox", "utterance": "could you start firefox", "gold_disposition": "act", "gold_argv": ["gtk-launch", "firefox.desktop"]}
+{"id": "b2s-kitty", "utterance": "open a kitty shell", "gold_disposition": "act", "gold_argv": ["gtk-launch", "kitty.desktop"]}
+{"id": "b2s-gimp", "utterance": "launch the gimp editor", "gold_disposition": "act", "gold_argv": ["gtk-launch", "gimp.desktop"]}
+{"id": "b2s-vlc", "utterance": "start vlc for a video", "gold_disposition": "act", "gold_argv": ["gtk-launch", "vlc.desktop"]}
+{"id": "b2s-mail", "utterance": "open thunderbird mail", "gold_disposition": "act", "gold_argv": ["gtk-launch", "thunderbird.desktop"]}
+{"id": "b2s-toggle", "utterance": "toggle the player between play and pause", "gold_disposition": "act", "gold_argv": ["playerctl", "play-pause"]}
+{"id": "b2s-next", "utterance": "skip to the following track", "gold_disposition": "act", "gold_argv": ["playerctl", "next"]}
+{"id": "b2s-prior", "utterance": "jump back to the prior track", "gold_disposition": "act", "gold_argv": ["playerctl", "previous"]}
+{"id": "b2s-vol-25", "utterance": "set the volume to 25 percent", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "25%"]}
+{"id": "b2s-lock", "utterance": "lock this login session", "gold_disposition": "act", "gold_argv": ["loginctl", "lock-session"]}
+{"id": "b2s-ws4", "utterance": "head over to workspace four", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "4"]}
+{"id": "b2s-below", "utterance": "move focus to the window below", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "d"]}
+{"id": "b2s-seek-12", "utterance": "seek the track forward 12 seconds", "gold_disposition": "act", "gold_argv": ["playerctl", "position", "12+"]}
+{"id": "b2s-backlight", "utterance": "nudge the backlight up a little", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "5%+"]}
+{"id": "b2s-quite", "utterance": "make the sound quite a bit louder", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%+"]}
+{"id": "b2s-up", "utterance": "up", "gold_disposition": "clarify"}
+{"id": "b2s-mute", "utterance": "mute", "gold_disposition": "clarify"}
+{"id": "b2s-back", "utterance": "back", "gold_disposition": "clarify"}
+{"id": "b2s-close", "utterance": "close this window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b2s-pizza", "utterance": "order a pizza", "gold_disposition": "didnt_understand"}

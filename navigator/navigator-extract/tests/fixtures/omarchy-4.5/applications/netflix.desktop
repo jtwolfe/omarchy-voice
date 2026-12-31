@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Netflix
+Exec=chromium --app=https://www.netflix.com

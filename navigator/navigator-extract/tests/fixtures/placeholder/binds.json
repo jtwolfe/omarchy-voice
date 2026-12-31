@@ -1,0 +1,5 @@
+[
+  {"dispatcher": "fullscreen", "arg": "", "key": "F"},
+  {"dispatcher": "exec", "arg": "widget", "key": "X"},
+  {"dispatcher": "workspace", "arg": "1", "key": "1"}
+]

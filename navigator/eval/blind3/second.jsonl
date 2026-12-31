@@ -1,0 +1,20 @@
+{"id": "b3s-firefox", "utterance": "firefox if you please", "gold_disposition": "act", "gold_argv": ["gtk-launch", "firefox.desktop"]}
+{"id": "b3s-kitty", "utterance": "a fresh kitty", "gold_disposition": "act", "gold_argv": ["gtk-launch", "kitty.desktop"]}
+{"id": "b3s-gimp", "utterance": "gimp if you please", "gold_disposition": "act", "gold_argv": ["gtk-launch", "gimp.desktop"]}
+{"id": "b3s-mail", "utterance": "thunderbird if you please", "gold_disposition": "act", "gold_argv": ["gtk-launch", "thunderbird.desktop"]}
+{"id": "b3s-vlc", "utterance": "vlc if you please", "gold_disposition": "act", "gold_argv": ["gtk-launch", "vlc.desktop"]}
+{"id": "b3s-alternate", "utterance": "alternate play and pause", "gold_disposition": "act", "gold_argv": ["playerctl", "play-pause"]}
+{"id": "b3s-coming", "utterance": "the song coming up next", "gold_disposition": "act", "gold_argv": ["playerctl", "next"]}
+{"id": "b3s-earlier", "utterance": "the earlier song", "gold_disposition": "act", "gold_argv": ["playerctl", "previous"]}
+{"id": "b3s-eighty", "utterance": "volume at 80 percent", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "80%"]}
+{"id": "b3s-seat", "utterance": "lock this seat", "gold_disposition": "act", "gold_argv": ["loginctl", "lock-session"]}
+{"id": "b3s-nine", "utterance": "desktop nine", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "9"]}
+{"id": "b3s-upward", "utterance": "aim focus upward", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "u"]}
+{"id": "b3s-seek8", "utterance": "seek back 8 seconds", "gold_disposition": "act", "gold_argv": ["playerctl", "position", "8-"]}
+{"id": "b3s-fair", "utterance": "lift the output a fair bit", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%+"]}
+{"id": "b3s-skip", "utterance": "skip", "gold_disposition": "clarify"}
+{"id": "b3s-reverse", "utterance": "reverse", "gold_disposition": "clarify"}
+{"id": "b3s-discard", "utterance": "discard this window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b3s-quit", "utterance": "quit the focused window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b3s-table", "utterance": "book a table", "gold_disposition": "didnt_understand"}
+{"id": "b3s-steam", "utterance": "steam if you please", "gold_disposition": "act", "gold_argv": ["gtk-launch", "steam.desktop"]}

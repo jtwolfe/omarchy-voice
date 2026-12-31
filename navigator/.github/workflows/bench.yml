@@ -1,0 +1,118 @@
+name: bench
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["bench-v0.1.0"]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - name: Unit tests
+        run: cargo test -p bench-core --locked
+      - name: Runner script
+        run: |
+          bash -n scripts/run-bench.sh
+          bash scripts/run-bench.sh --dry-run
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - name: Build packages
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config g++
+      - uses: Swatinem/rust-cache@v2
+      - name: Release binary
+        run: |
+          gcc_lib="$(dirname "$(g++ -print-file-name=libstdc++.so)")"
+          export LIBRARY_PATH="${gcc_lib}${LIBRARY_PATH:+:$LIBRARY_PATH}"
+          cargo build --release --locked -p navigator-bench
+      - name: Package portable binary
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp target/release/navigator-bench dist/navigator-bench
+          chmod +x dist/navigator-bench
+          echo "dynamic dependencies:"
+          ldd dist/navigator-bench
+          nm dist/navigator-bench | grep ' T OrtGetApiBase$' > /tmp/ort-symbol.txt || true
+          if [[ ! -s /tmp/ort-symbol.txt ]]; then
+            echo "ONNX Runtime was not linked into navigator-bench" >&2
+            exit 1
+          fi
+          while read -r name path; do
+            case "${name}" in
+              linux-vdso*|libc.so*|libm.so*|libdl.so*|librt.so*|libpthread.so*|libgcc_s.so*|libstdc++.so*)
+                continue
+                ;;
+            esac
+            if [[ -z "${path}" || ! -e "${path}" ]]; then
+              echo "a required shared library was not bundled: ${name}" >&2
+              ldd dist/navigator-bench >&2
+              exit 1
+            fi
+            cp -L "${path}" "dist/${name}"
+          done < <(ldd dist/navigator-bench | awk '/=>/ { print $1, $3 }')
+          shopt -s nullglob
+          for shared in target/release/*.so*; do
+            cp -L "${shared}" "dist/$(basename "${shared}")"
+          done
+          ldd dist/navigator-bench > /tmp/navigator-bench.ldd
+          if grep -q 'not found' /tmp/navigator-bench.ldd; then
+            echo "a required shared library was not bundled" >&2
+            cat /tmp/navigator-bench.ldd >&2
+            exit 1
+          fi
+          cp scripts/run-bench.sh dist/run-bench.sh
+          chmod +x dist/run-bench.sh
+          (
+            cd dist
+            shopt -s nullglob
+            files=(navigator-bench run-bench.sh)
+            files+=(./*.so ./*.so.*)
+            sha256sum "${files[@]}" > SHA256SUMS
+          )
+          echo "dist contents:"
+          ls -l dist
+          ./dist/navigator-bench --list-cases > /dev/null
+          ./dist/navigator-bench --help > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: navigator-bench-dist
+          path: dist
+          if-no-files-found: error
+
+  release:
+    if: github.ref == 'refs/tags/bench-v0.1.0'
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: navigator-bench-dist
+          path: dist
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          chmod +x dist/navigator-bench dist/run-bench.sh
+          gh release create bench-v0.1.0 dist/* \
+            --title "navigator-bench 0.1.0" \
+            --verify-tag \
+            --notes-file .github/release-notes.md

@@ -1,0 +1,13 @@
+{
+  "display.hyprctl.dispatch.fullscreen": "window",
+  "display.wtype.k.f": "playback",
+  "playback.wtype.k.left": "playback",
+  "playback.wtype.k.m": "playback",
+  "playback.wtype.k.right": "playback",
+  "playback.wtype.k.space": "playback",
+  "playback.wtype.k.xf86audionext": "playback",
+  "playback.wtype.k.xf86audioplay": "playback",
+  "playback.wtype.k.xf86audioprev": "playback",
+  "playback.wtype.k.xf86audiostop": "playback",
+  "window.hyprctl.dispatch.killactive": "window"
+}

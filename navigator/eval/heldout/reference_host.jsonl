@@ -1,0 +1,21 @@
+{"id": "sample-raise", "utterance": "raise the volume", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "raise"]}
+{"id": "sample-quieter", "utterance": "lower the volume a little", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "-5"]}
+{"id": "sample-quarter", "utterance": "set the sound to 25 percent", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "25%"]}
+{"id": "sample-much", "utterance": "make the sound much louder", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "+50"]}
+{"id": "sample-brighten", "utterance": "brighten the display a little", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "5%+"]}
+{"id": "sample-darker", "utterance": "make the screen darker", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "5%-"]}
+{"id": "sample-lock", "utterance": "lock the computer", "gold_disposition": "act", "gold_argv": ["omarchy", "system", "lock"]}
+{"id": "sample-ws4", "utterance": "switch to workspace four", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "4"]}
+{"id": "sample-slide", "utterance": "slide this window onto workspace 7", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movetoworkspace", "7"]}
+{"id": "sample-chromium", "utterance": "open chromium", "gold_disposition": "act", "gold_argv": ["gtk-launch", "chromium.desktop"]}
+{"id": "sample-files", "utterance": "open the file manager", "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "nautilus"]}
+{"id": "sample-signal", "utterance": "launch signal", "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "signal"]}
+{"id": "sample-fill", "utterance": "fill the screen", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "fullscreen"]}
+{"id": "sample-float", "utterance": "make this window float", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "togglefloating"]}
+{"id": "sample-above", "utterance": "focus the window above", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "u"]}
+{"id": "sample-spotify", "utterance": "close the spotify window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "closewindow", "class:spotify"]}
+{"id": "sample-next", "utterance": "next track", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioNext"]}
+{"id": "sample-prev", "utterance": "previous track", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPrev"]}
+{"id": "sample-hold", "utterance": "hold the movie", "requires_focus": true, "gold_disposition": "act", "gold_argv": ["wtype", "-k", "space"], "unfocused_disposition": "handoff"}
+{"id": "sample-minute", "utterance": "jump ahead a minute", "requires_focus": true, "gold_disposition": "act", "gold_argv": ["wtype", "-k", "Right", "-k", "Right", "-k", "Right", "-k", "Right", "-k", "Right", "-k", "Right"], "unfocused_disposition": "handoff"}
+{"id": "sample-mute", "utterance": "mute the player", "requires_focus": true, "gold_disposition": "act", "gold_argv": ["wtype", "-k", "m"], "unfocused_disposition": "handoff"}

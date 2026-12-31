@@ -1,0 +1,20 @@
+[
+  {
+    "name": "audio",
+    "description": "Change audio output volume",
+    "argv": ["omarchy", "audio", "output", "volume", "raise"]
+  },
+  {
+    "name": "system",
+    "description": "Lock the session",
+    "argv": ["omarchy", "system", "lock"]
+  },
+  {
+    "name": "example",
+    "description": "A marker command",
+    "argv": ["omarchy", "example", "marker"]
+  },
+  {
+    "description": "missing a command"
+  }
+]

@@ -1,0 +1,30 @@
+{"id": "b2-drop-little", "utterance": "please drop the speakers a little", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "-5"]}
+{"id": "b2-speakers-full", "utterance": "set the speakers all the way to full", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "100%"]}
+{"id": "b2-lock-computer", "utterance": "please lock this computer", "gold_disposition": "act", "gold_argv": ["omarchy", "system", "lock"]}
+{"id": "b2-workspace-three", "utterance": "take me to workspace three", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "3"]}
+{"id": "b2-start-obsidian", "utterance": "could you start obsidian", "gold_disposition": "act", "gold_argv": ["gtk-launch", "obsidian.desktop"]}
+{"id": "b2-bring-chromium", "utterance": "bring up chromium", "gold_disposition": "act", "gold_argv": ["gtk-launch", "chromium.desktop"]}
+{"id": "b2-signal-running", "utterance": "i'd like signal running", "gold_disposition": "act", "gold_argv": ["omarchy", "launch", "signal"]}
+{"id": "b2-next-song", "utterance": "advance to the next song", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioNext"]}
+{"id": "b2-previous-song", "utterance": "go to the previous song", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPrev"]}
+{"id": "b2-stop-playback", "utterance": "stop the current playback", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioStop"]}
+{"id": "b2-toggle-audio", "utterance": "toggle play on the audio", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "XF86AudioPlay"]}
+{"id": "b2-focus-left", "utterance": "shift focus to the left window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "l"]}
+{"id": "b2-float", "utterance": "unpin this window so it can float", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "togglefloating"]}
+{"id": "b2-fullscreen", "utterance": "fullscreen the focused window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "fullscreen"]}
+{"id": "b2-bright", "utterance": "set the screen brightness to bright", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "100%"]}
+{"id": "b2-move-four", "utterance": "move the window onto workspace four", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movetoworkspace", "4"]}
+{"id": "b2-send-eight", "utterance": "send this window over to workspace eight quietly", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movetoworkspacesilent", "8"]}
+{"id": "b2-mic", "utterance": "silence the microphone", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "input", "mute"]}
+{"id": "b2-pinta", "utterance": "please launch pinta", "gold_disposition": "act", "gold_argv": ["gtk-launch", "pinta.desktop"]}
+{"id": "b2-brighter-little", "utterance": "raise the brightness a little", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "5%+"]}
+{"id": "b2-netflix-pause", "utterance": "pause the netflix video", "requires_focus": "netflix", "unfocused_disposition": "handoff", "gold_disposition": "act", "gold_argv": ["wtype", "-k", "space"]}
+{"id": "b2-quite-a-bit", "utterance": "make the speakers quite a bit louder", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "+20"]}
+{"id": "b2-whisper", "utterance": "drop the volume to a whisper", "gold_disposition": "act", "gold_argv": ["omarchy", "audio", "output", "volume", "15%"]}
+{"id": "b2-turn-it-up", "utterance": "turn it up", "gold_disposition": "clarify"}
+{"id": "b2-mute-that", "utterance": "mute that", "gold_disposition": "clarify"}
+{"id": "b2-go-back", "utterance": "go back", "gold_disposition": "clarify"}
+{"id": "b2-close-window", "utterance": "close this window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b2-kill-focused", "utterance": "please kill the focused window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "killactive"]}
+{"id": "b2-close-firefox", "utterance": "close the firefox window", "gold_disposition": "confirm", "gold_argv": ["hyprctl", "dispatch", "closewindow", "class:firefox"]}
+{"id": "b2-cake", "utterance": "bake me a cake", "gold_disposition": "didnt_understand"}

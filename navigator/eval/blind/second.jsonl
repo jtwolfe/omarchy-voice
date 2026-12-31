@@ -1,0 +1,20 @@
+{"id": "b-firefox", "utterance": "could you get firefox going", "gold_disposition": "act", "gold_argv": ["gtk-launch", "firefox.desktop"]}
+{"id": "b-kitty", "utterance": "i want a shell, kitty will do", "gold_disposition": "act", "gold_argv": ["gtk-launch", "kitty.desktop"]}
+{"id": "b-code", "utterance": "pull up visual studio code", "gold_disposition": "act", "gold_argv": ["gtk-launch", "code.desktop"]}
+{"id": "b-gimp", "utterance": "time to retouch a photo in gimp", "gold_disposition": "act", "gold_argv": ["gtk-launch", "gimp.desktop"]}
+{"id": "b-vlc", "utterance": "watch a video in vlc", "gold_disposition": "act", "gold_argv": ["gtk-launch", "vlc.desktop"]}
+{"id": "b-mail", "utterance": "check thunderbird for new mail", "gold_disposition": "act", "gold_argv": ["gtk-launch", "thunderbird.desktop"]}
+{"id": "b-pause", "utterance": "pause whatever music is going", "gold_disposition": "act", "gold_argv": ["playerctl", "play-pause"]}
+{"id": "b-next", "utterance": "advance to the following track", "gold_disposition": "act", "gold_argv": ["playerctl", "next"]}
+{"id": "b-prev", "utterance": "replay the prior track", "gold_disposition": "act", "gold_argv": ["playerctl", "previous"]}
+{"id": "b-stop", "utterance": "stop the music entirely", "gold_disposition": "act", "gold_argv": ["playerctl", "stop"]}
+{"id": "b-forward", "utterance": "jump the song forward by 45 seconds", "gold_disposition": "act", "gold_argv": ["playerctl", "position", "45+"]}
+{"id": "b-back", "utterance": "roll the track back 20 seconds", "gold_disposition": "act", "gold_argv": ["playerctl", "position", "20-"]}
+{"id": "b-full", "utterance": "set the speakers to full", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "100%"]}
+{"id": "b-hair", "utterance": "raise the output a hair", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%+"]}
+{"id": "b-ease", "utterance": "ease the volume down", "gold_disposition": "act", "gold_argv": ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-"]}
+{"id": "b-bright", "utterance": "brighten things a lot", "gold_disposition": "act", "gold_argv": ["brightnessctl", "set", "20%+"]}
+{"id": "b-lock", "utterance": "lock me out of this session", "gold_disposition": "act", "gold_argv": ["loginctl", "lock-session"]}
+{"id": "b-desk", "utterance": "switch desks to number six", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "workspace", "6"]}
+{"id": "b-down", "utterance": "slide focus downward", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "movefocus", "d"]}
+{"id": "b-untile", "utterance": "untile the window", "gold_disposition": "act", "gold_argv": ["hyprctl", "dispatch", "togglefloating"]}

@@ -1,0 +1,23 @@
+[package]
+name = "navigator-daemon"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+description = "Warm Laya daemon that walks a navigation graph over a Unix socket"
+license = "Apache-2.0"
+
+[[bin]]
+name = "navigator-daemon"
+path = "src/main.rs"
+
+[features]
+default = ["onnx"]
+onnx = ["dep:laya-onnx"]
+
+[dependencies]
+laya-onnx = { git = "https://github.com/NandhaKishorM/laya", version = "0.1.0", optional = true }
+navigator-extract = { path = "../navigator-extract" }
+navigator-graph = { path = "../navigator-graph" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

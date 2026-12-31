@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch apps, Omarchy, and Hyprland for navigator rebuilds
+
+[Path]
+PathChanged=%h/.local/share/applications
+PathChanged=%h/.config/hypr
+PathChanged=/usr/share/applications
+PathChanged=/usr/local/share/applications
+PathChanged=/usr/share/omarchy
+Unit=omarchy-voice-navigator-rebuild.service
+
+[Install]
+WantedBy=default.target

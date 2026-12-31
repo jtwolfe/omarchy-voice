@@ -1,0 +1,74 @@
+[
+  {
+    "phrase": "6",
+    "action_id": "workspace.hyprctl.dispatch.workspace.6",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "7",
+    "action_id": "workspace.hyprctl.dispatch.workspace.7",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "8",
+    "action_id": "workspace.hyprctl.dispatch.workspace.8",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "9",
+    "action_id": "workspace.hyprctl.dispatch.workspace.9",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "close this",
+    "action_id": "window.hyprctl.dispatch.killactive",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "focus right",
+    "action_id": "window.hyprctl.dispatch.movefocus.r",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "gimp",
+    "action_id": "applications.gtklaunch.gimp",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "lock",
+    "action_id": "session.loginctl.locksession",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "play pause",
+    "action_id": "playback.playerctl.play-pause",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "vlc",
+    "action_id": "applications.gtklaunch.vlc",
+    "kind": "keyword",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "workspace 2",
+    "action_id": "workspace.hyprctl.dispatch.workspace.2",
+    "kind": "trigger",
+    "provenance": "laya"
+  },
+  {
+    "phrase": "workspace 3",
+    "action_id": "workspace.hyprctl.dispatch.workspace.3",
+    "kind": "trigger",
+    "provenance": "laya"
+  }
+]

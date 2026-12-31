@@ -1,0 +1,13 @@
+#!/bin/sh
+# Optional. Setup does not install this. It runs navigator setup --rebuild
+# as the user who owns each navigator config. A missing navigator is skipped.
+set -eu
+for home in /home/*; do
+  config="$home/.config/omarchy-voice-navigator/config.json"
+  nav="$home/.local/bin/navigator"
+  if [ -f "$config" ] && [ -x "$nav" ]; then
+    user=$(stat -c '%U' "$config")
+    runuser -u "$user" -- "$nav" setup --rebuild || true
+  fi
+done
+exit 0

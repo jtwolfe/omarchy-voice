@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Example Noise
+Exec=example-noise %f

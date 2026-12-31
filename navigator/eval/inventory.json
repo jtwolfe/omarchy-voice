@@ -1,0 +1,271 @@
+{
+  "version": 2,
+  "vet_sha256": "5a802a6af05de813a383a1e66c9d0676903b55f20e3ba20c75ede51d1a0e7add",
+  "groups": [
+    {
+      "id": "applications",
+      "topic": "applications",
+      "blurb": "Open an application"
+    },
+    {
+      "id": "display",
+      "topic": "display",
+      "blurb": "Change the display"
+    },
+    {
+      "id": "network",
+      "topic": "network",
+      "blurb": "Change the network"
+    },
+    {
+      "id": "playback",
+      "topic": "playback",
+      "blurb": "Control playback"
+    },
+    {
+      "id": "session",
+      "topic": "session",
+      "blurb": "Lock or leave the session"
+    },
+    {
+      "id": "volume",
+      "topic": "volume",
+      "blurb": "Change the volume"
+    },
+    {
+      "id": "window",
+      "topic": "window",
+      "blurb": "Focus or close an open window"
+    },
+    {
+      "id": "workspace",
+      "topic": "workspace",
+      "blurb": "Switch workspace"
+    }
+  ],
+  "score_slots": [
+    {
+      "name": "playback_speed",
+      "topic": "speed",
+      "unit": "multiplier",
+      "levels": ["much slower", "a bit slower", "normal", "a bit faster", "fast", "much faster"],
+      "buckets": [0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+      "format": "one_decimal",
+      "explicit": "multiplier",
+      "min": 0.5,
+      "max": 2.0,
+      "default": null,
+      "runnable": false
+    },
+    {
+      "name": "seek_absolute",
+      "topic": "seek",
+      "unit": "fraction of the track",
+      "levels": ["the start", "a little in", "about a third", "halfway", "about two thirds", "near the end"],
+      "buckets": [0, 0.1, 0.33, 0.5, 0.67, 0.9],
+      "format": "fraction_of_duration",
+      "explicit": "position",
+      "min": 0,
+      "max": 86400,
+      "default": null,
+      "runnable": true
+    },
+    {
+      "name": "seek_back",
+      "topic": "seek",
+      "unit": "seconds",
+      "levels": ["a little", "a bit", "a while", "a long way", "a very long way"],
+      "buckets": [10, 30, 60, 180, 600],
+      "format": "seconds_minus",
+      "explicit": "duration",
+      "min": 1,
+      "max": 36000,
+      "default": 10,
+      "runnable": true
+    },
+    {
+      "name": "seek_forward",
+      "topic": "seek",
+      "unit": "seconds",
+      "levels": ["a little", "a bit", "a while", "a long way", "a very long way"],
+      "buckets": [10, 30, 60, 180, 600],
+      "format": "seconds_plus",
+      "explicit": "duration",
+      "min": 1,
+      "max": 36000,
+      "default": 10,
+      "runnable": true
+    },
+    {
+      "name": "volume_absolute",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": ["quiet", "medium", "loud", "full"],
+      "buckets": [15, 40, 70, 100],
+      "format": "percent",
+      "explicit": "percent",
+      "min": 0,
+      "max": 100,
+      "default": null,
+      "runnable": true
+    },
+    {
+      "name": "volume_nudge_up",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": ["a little", "some", "a lot", "much louder"],
+      "buckets": [5, 10, 20, 50],
+      "format": "signed_plus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "applications.omarchy.launch.browser",
+      "group": "applications",
+      "label": "browser",
+      "list": "applications",
+      "argv": ["omarchy", "launch", "browser"],
+      "summary": "Open the browser",
+      "confirm": "Open the browser",
+      "slots": []
+    },
+    {
+      "id": "applications.omarchy.launch.terminal",
+      "group": "applications",
+      "label": "terminal",
+      "list": "applications",
+      "argv": ["omarchy", "launch", "terminal"],
+      "summary": "Open the terminal",
+      "confirm": "Open the terminal",
+      "slots": []
+    },
+    {
+      "id": "display.hyprctl.dispatch.fullscreen",
+      "group": "display",
+      "label": "fullscreen",
+      "classify": true,
+      "argv": ["hyprctl", "dispatch", "fullscreen"],
+      "summary": "Toggle fullscreen",
+      "confirm": "Toggle fullscreen",
+      "slots": []
+    },
+    {
+      "id": "playback.playerctl.position.seconds.minus.seek-back",
+      "group": "playback",
+      "label": "seek-back",
+      "list": "players",
+      "argv_template": ["playerctl", "position", "{seconds}-"],
+      "summary": "Seek backward",
+      "confirm": "Rewound",
+      "score": "seek_back",
+      "slots": []
+    },
+    {
+      "id": "playback.playerctl.position.seconds.plus.seek-forward",
+      "group": "playback",
+      "label": "seek-forward",
+      "list": "players",
+      "argv_template": ["playerctl", "position", "{seconds}+"],
+      "summary": "Seek forward",
+      "confirm": "Skipped ahead",
+      "score": "seek_forward",
+      "slots": []
+    },
+    {
+      "id": "playback.playerctl.position.seconds.seek-absolute",
+      "group": "playback",
+      "label": "jump",
+      "list": "players",
+      "argv_template": ["playerctl", "position", "{seconds}"],
+      "summary": "Jump to a position",
+      "confirm": "Position set",
+      "score": "seek_absolute",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.level.volume-absolute",
+      "group": "volume",
+      "label": "set",
+      "list": "menu",
+      "argv_template": ["omarchy", "audio", "output", "volume", "{level}"],
+      "summary": "Set the volume",
+      "confirm": "Volume set",
+      "score": "volume_absolute",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.level.volume-nudge-up",
+      "group": "volume",
+      "label": "nudge-up",
+      "list": "menu",
+      "argv_template": ["omarchy", "audio", "output", "volume", "{level}"],
+      "summary": "Raise the volume by an amount",
+      "confirm": "Volume up",
+      "score": "volume_nudge_up",
+      "slots": []
+    },
+    {
+      "id": "volume.omarchy.audio.output.volume.raise",
+      "group": "volume",
+      "label": "raise",
+      "list": "menu",
+      "argv": ["omarchy", "audio", "output", "volume", "raise"],
+      "summary": "Raise the volume one step",
+      "confirm": "Volume up",
+      "slots": []
+    },
+    {
+      "id": "window.omarchywindow.focus.window",
+      "group": "window",
+      "label": "focus",
+      "list": "windows",
+      "argv_template": ["omarchy-window", "focus", "{window}"],
+      "summary": "Focus a window",
+      "confirm": "Focusing window",
+      "slots": [
+        {
+          "name": "window",
+          "grammar": "window_class"
+        }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "source": "mpv",
+      "effect": "seek_relative",
+      "detail": "mpv IPC seek is not an allowlisted argv. The runnable form is playerctl position.",
+      "score": "seek_forward"
+    },
+    {
+      "source": "mpv",
+      "effect": "set_speed",
+      "detail": "Playback speed is not an allowlisted argv yet.",
+      "score": "playback_speed"
+    },
+    {
+      "source": "shortcut",
+      "effect": "seek_back",
+      "detail": "Netflix Left or J seeks back 10 seconds.",
+      "action_id": "playback.playerctl.position.seconds.minus.seek-back"
+    },
+    {
+      "source": "shortcut",
+      "effect": "seek_forward",
+      "detail": "Netflix Right or L seeks forward 10 seconds.",
+      "action_id": "playback.playerctl.position.seconds.plus.seek-forward"
+    }
+  ],
+  "rejected": [
+    {
+      "source": "media",
+      "reason": "query",
+      "detail": "playerctl status"
+    }
+  ]
+}

@@ -1,0 +1,1019 @@
+{
+  "version": 2,
+  "vet_sha256": "e10c4d9c052e15d6cc0e5147d2aaef21ea531642c2cb5d0c533f3307a0444258",
+  "groups": [
+    {
+      "id": "applications",
+      "topic": "applications",
+      "blurb": "Open an application"
+    },
+    {
+      "id": "display",
+      "topic": "display",
+      "blurb": "Change the display"
+    },
+    {
+      "id": "network",
+      "topic": "network",
+      "blurb": "Change the network"
+    },
+    {
+      "id": "playback",
+      "topic": "playback",
+      "blurb": "Control playback"
+    },
+    {
+      "id": "session",
+      "topic": "session",
+      "blurb": "Lock or leave the session"
+    },
+    {
+      "id": "volume",
+      "topic": "volume",
+      "blurb": "Change the volume"
+    },
+    {
+      "id": "window",
+      "topic": "window",
+      "blurb": "Focus or close an open window"
+    },
+    {
+      "id": "workspace",
+      "topic": "workspace",
+      "blurb": "Switch workspace"
+    }
+  ],
+  "score_slots": [
+    {
+      "name": "volume_absolute",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": [
+        "quiet",
+        "medium",
+        "loud",
+        "full"
+      ],
+      "buckets": [
+        15,
+        40,
+        70,
+        100
+      ],
+      "format": "percent",
+      "explicit": "percent",
+      "min": 0,
+      "max": 100,
+      "default": null,
+      "runnable": true
+    },
+    {
+      "name": "volume_nudge_up",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much louder"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "format": "signed_plus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    },
+    {
+      "name": "volume_nudge_down",
+      "topic": "volume",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much quieter"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "format": "signed_minus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    },
+    {
+      "name": "seek_forward",
+      "topic": "seek",
+      "unit": "seconds",
+      "levels": [
+        "a little",
+        "a bit",
+        "a while",
+        "a long way",
+        "a very long way"
+      ],
+      "buckets": [
+        10,
+        30,
+        60,
+        180,
+        600
+      ],
+      "format": "seconds_plus",
+      "explicit": "duration",
+      "min": 1,
+      "max": 36000,
+      "default": 10,
+      "runnable": true
+    },
+    {
+      "name": "seek_back",
+      "topic": "seek",
+      "unit": "seconds",
+      "levels": [
+        "a little",
+        "a bit",
+        "a while",
+        "a long way",
+        "a very long way"
+      ],
+      "buckets": [
+        10,
+        30,
+        60,
+        180,
+        600
+      ],
+      "format": "seconds_minus",
+      "explicit": "duration",
+      "min": 1,
+      "max": 36000,
+      "default": 10,
+      "runnable": true
+    },
+    {
+      "name": "brightness_nudge_up",
+      "topic": "brightness",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much brighter"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        40
+      ],
+      "format": "brightness_plus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    },
+    {
+      "name": "brightness_nudge_down",
+      "topic": "brightness",
+      "unit": "percent",
+      "levels": [
+        "a little",
+        "some",
+        "a lot",
+        "much dimmer"
+      ],
+      "buckets": [
+        5,
+        10,
+        20,
+        40
+      ],
+      "format": "brightness_minus",
+      "explicit": "percent",
+      "min": 1,
+      "max": 100,
+      "default": 5,
+      "runnable": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "applications.gtklaunch.firefox",
+      "group": "applications",
+      "label": "firefox",
+      "summary": "Firefox",
+      "confirm": "Open Firefox",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "firefox.desktop"
+      ],
+      "category": "chat",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "firefox",
+          "browser"
+        ]
+      }
+    },
+    {
+      "id": "applications.gtklaunch.kitty",
+      "group": "applications",
+      "label": "kitty",
+      "summary": "Kitty",
+      "confirm": "Open Kitty",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "kitty.desktop"
+      ],
+      "category": "dev",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "kitty",
+          "terminal"
+        ]
+      }
+    },
+    {
+      "id": "applications.gtklaunch.code",
+      "group": "applications",
+      "label": "code",
+      "summary": "Visual Studio Code",
+      "confirm": "Open Visual Studio Code",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "code.desktop"
+      ],
+      "category": "dev",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "vscode",
+          "code"
+        ]
+      }
+    },
+    {
+      "id": "applications.gtklaunch.gimp",
+      "group": "applications",
+      "label": "gimp",
+      "summary": "GIMP",
+      "confirm": "Open GIMP",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "gimp.desktop"
+      ],
+      "category": "graphics",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "gimp"
+        ]
+      }
+    },
+    {
+      "id": "applications.gtklaunch.steam",
+      "group": "applications",
+      "label": "steam",
+      "summary": "Steam",
+      "confirm": "Open Steam",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "steam.desktop"
+      ],
+      "category": "games",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "steam"
+        ]
+      }
+    },
+    {
+      "id": "applications.gtklaunch.vlc",
+      "group": "applications",
+      "label": "vlc",
+      "summary": "VLC",
+      "confirm": "Open VLC",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "vlc.desktop"
+      ],
+      "category": "watch",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "vlc"
+        ]
+      }
+    },
+    {
+      "id": "applications.gtklaunch.thunderbird",
+      "group": "applications",
+      "label": "thunderbird",
+      "summary": "Thunderbird",
+      "confirm": "Open Thunderbird",
+      "slots": [],
+      "list": "applications",
+      "argv": [
+        "gtk-launch",
+        "thunderbird.desktop"
+      ],
+      "category": "chat",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "thunderbird"
+        ]
+      }
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.1",
+      "group": "workspace",
+      "label": "1",
+      "summary": "Switch to workspace 1",
+      "confirm": "Workspace 1",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "1"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "workspace 1"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.2",
+      "group": "workspace",
+      "label": "2",
+      "summary": "Switch to workspace 2",
+      "confirm": "Workspace 2",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "2"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "workspace 2"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.3",
+      "group": "workspace",
+      "label": "3",
+      "summary": "Switch to workspace 3",
+      "confirm": "Workspace 3",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "3"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "workspace 3"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.4",
+      "group": "workspace",
+      "label": "4",
+      "summary": "Switch to workspace 4",
+      "confirm": "Workspace 4",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "4"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "workspace 4"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.5",
+      "group": "workspace",
+      "label": "5",
+      "summary": "Switch to workspace 5",
+      "confirm": "Workspace 5",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "5"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "workspace 5"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.6",
+      "group": "workspace",
+      "label": "6",
+      "summary": "Switch to workspace 6",
+      "confirm": "Workspace 6",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "6"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "6"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.7",
+      "group": "workspace",
+      "label": "7",
+      "summary": "Switch to workspace 7",
+      "confirm": "Workspace 7",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "7"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "7"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.8",
+      "group": "workspace",
+      "label": "8",
+      "summary": "Switch to workspace 8",
+      "confirm": "Workspace 8",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "8"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "8"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.9",
+      "group": "workspace",
+      "label": "9",
+      "summary": "Switch to workspace 9",
+      "confirm": "Workspace 9",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "9"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "9"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "workspace.hyprctl.dispatch.workspace.10",
+      "group": "workspace",
+      "label": "10",
+      "summary": "Switch to workspace 10",
+      "confirm": "Workspace 10",
+      "slots": [],
+      "list": "workspaces",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "workspace",
+        "10"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "10"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.l",
+      "group": "window",
+      "label": "focus-left",
+      "summary": "Focus left",
+      "confirm": "Focus left",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "l"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus left"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.r",
+      "group": "window",
+      "label": "focus-right",
+      "summary": "Focus right",
+      "confirm": "Focus right",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "r"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus right"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.u",
+      "group": "window",
+      "label": "focus-up",
+      "summary": "Focus up",
+      "confirm": "Focus up",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "u"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus up"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.movefocus.d",
+      "group": "window",
+      "label": "focus-down",
+      "summary": "Focus down",
+      "confirm": "Focus down",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "movefocus",
+        "d"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus down"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.killactive",
+      "group": "window",
+      "label": "close",
+      "summary": "Close the focused window",
+      "confirm": "Close the window",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "killactive"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "close",
+          "close this"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.fullscreen",
+      "group": "window",
+      "label": "fullscreen",
+      "summary": "Fullscreen the focused window",
+      "confirm": "Fullscreen",
+      "slots": [],
+      "classify": true,
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "fullscreen"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "fullscreen"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.togglefloating",
+      "group": "window",
+      "label": "float",
+      "summary": "Float the window",
+      "confirm": "Float the window",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "hyprctl",
+        "dispatch",
+        "togglefloating"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "float"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.focuswindow.classwindow",
+      "group": "window",
+      "label": "focus-app",
+      "summary": "Focus a window",
+      "confirm": "Focus a window",
+      "slots": [
+        {
+          "name": "window",
+          "grammar": "window_class"
+        }
+      ],
+      "list": "windows",
+      "argv_template": [
+        "hyprctl",
+        "dispatch",
+        "focuswindow",
+        "class:{window}"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "focus",
+          "switch"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "window.hyprctl.dispatch.closewindow.classwindow",
+      "group": "window",
+      "label": "close-app",
+      "summary": "Close a window",
+      "confirm": "Close a window",
+      "slots": [
+        {
+          "name": "window",
+          "grammar": "window_class"
+        }
+      ],
+      "list": "windows",
+      "argv_template": [
+        "hyprctl",
+        "dispatch",
+        "closewindow",
+        "class:{window}"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "close"
+        ]
+      },
+      "table": "navigator"
+    },
+    {
+      "id": "playback.playerctl.play-pause",
+      "group": "playback",
+      "label": "play-pause",
+      "summary": "Play or pause",
+      "confirm": "Play or pause",
+      "slots": [],
+      "list": "players",
+      "argv": [
+        "playerctl",
+        "play-pause"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "play pause"
+        ]
+      }
+    },
+    {
+      "id": "playback.playerctl.next",
+      "group": "playback",
+      "label": "next",
+      "summary": "Next track",
+      "confirm": "Next track",
+      "slots": [],
+      "list": "players",
+      "argv": [
+        "playerctl",
+        "next"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "next"
+        ]
+      }
+    },
+    {
+      "id": "playback.playerctl.previous",
+      "group": "playback",
+      "label": "previous",
+      "summary": "Previous track",
+      "confirm": "Previous track",
+      "slots": [],
+      "list": "players",
+      "argv": [
+        "playerctl",
+        "previous"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "previous"
+        ]
+      }
+    },
+    {
+      "id": "playback.playerctl.stop",
+      "group": "playback",
+      "label": "stop",
+      "summary": "Stop playback",
+      "confirm": "Stop playback",
+      "slots": [],
+      "list": "players",
+      "argv": [
+        "playerctl",
+        "stop"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "stop"
+        ]
+      }
+    },
+    {
+      "id": "playback.playerctl.position.seconds.plus",
+      "group": "playback",
+      "label": "seek-forward",
+      "summary": "Seek forward",
+      "confirm": "Seek forward",
+      "slots": [],
+      "list": "players",
+      "argv_template": [
+        "playerctl",
+        "position",
+        "{seconds}+"
+      ],
+      "score": "seek_forward",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "skip",
+          "seek forward"
+        ]
+      }
+    },
+    {
+      "id": "playback.playerctl.position.seconds.minus",
+      "group": "playback",
+      "label": "seek-back",
+      "summary": "Seek backward",
+      "confirm": "Seek backward",
+      "slots": [],
+      "list": "players",
+      "argv_template": [
+        "playerctl",
+        "position",
+        "{seconds}-"
+      ],
+      "score": "seek_back",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "rewind"
+        ]
+      }
+    },
+    {
+      "id": "volume.wpctl.setvolume.level",
+      "group": "volume",
+      "label": "set",
+      "summary": "Set the output volume",
+      "confirm": "Set volume",
+      "slots": [],
+      "list": "menu",
+      "argv_template": [
+        "wpctl",
+        "set-volume",
+        "@DEFAULT_AUDIO_SINK@",
+        "{level}"
+      ],
+      "score": "volume_absolute",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "volume",
+          "set volume"
+        ]
+      }
+    },
+    {
+      "id": "volume.wpctl.setvolume.raise",
+      "group": "volume",
+      "label": "raise",
+      "summary": "Raise the output volume",
+      "confirm": "Volume up",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "wpctl",
+        "set-volume",
+        "@DEFAULT_AUDIO_SINK@",
+        "5%+"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "volume up"
+        ]
+      }
+    },
+    {
+      "id": "volume.wpctl.setvolume.lower",
+      "group": "volume",
+      "label": "lower",
+      "summary": "Lower the output volume",
+      "confirm": "Volume down",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "wpctl",
+        "set-volume",
+        "@DEFAULT_AUDIO_SINK@",
+        "5%-"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "volume down"
+        ]
+      }
+    },
+    {
+      "id": "display.brightnessctl.set.level.up",
+      "group": "display",
+      "label": "brighter",
+      "summary": "Raise the brightness",
+      "confirm": "Brighter",
+      "slots": [],
+      "list": "menu",
+      "argv_template": [
+        "brightnessctl",
+        "set",
+        "{level}"
+      ],
+      "score": "brightness_nudge_up",
+      "phrases": {
+        "generated": true,
+        "items": [
+          "brighter"
+        ]
+      }
+    },
+    {
+      "id": "session.loginctl.locksession",
+      "group": "session",
+      "label": "lock",
+      "summary": "Lock the session",
+      "confirm": "Lock",
+      "slots": [],
+      "list": "menu",
+      "argv": [
+        "loginctl",
+        "lock-session"
+      ],
+      "phrases": {
+        "generated": true,
+        "items": [
+          "lock"
+        ]
+      }
+    }
+  ],
+  "capabilities": [],
+  "rejected": [],
+  "probes": [
+    {
+      "tool": "playerctl",
+      "present": true,
+      "requirement": "recommended",
+      "detail": "playerctl is available for precise seek and media control"
+    }
+  ]
+}

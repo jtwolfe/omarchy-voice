@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+    "bench-core",
+    "navigator-bench",
+    "navigator-extract",
+    "navigator-graph",
+    "navigator-daemon",
+    "navigator-query",
+    "navigator",
+]
